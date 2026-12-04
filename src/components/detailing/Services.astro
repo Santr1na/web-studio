@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { money } from '../../utils/format';
+import { services } from '../../data/detailing';
+const img = siteImages('detailing');
+---
+<section class="lg-section lg-services" id="services" aria-labelledby="lg-services-h">
+  <div class="lg-sec-head">
+    <span class="lg-sec-head__i" aria-hidden="true">01</span>
+    <h2 id="lg-services-h">Услуги</h2>
+    <p>Семь работ, которые мы делаем в своём боксе. Выберите услугу — справа состав, сроки и цена для компактного автомобиля.</p>
+  </div>
+
+  <div class="lg-svc" data-tabs>
+    <div class="lg-svc__index" role="tablist" aria-label="Услуги студии" aria-orientation="vertical">
+      {services.map((s, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`lg-tab-${s.id}`}
+          aria-controls={`lg-panel-${s.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-value={s.id}
+        >
+          <span class="lg-svc__name">{s.title}</span>
+          <span class="lg-svc__from">от {money(s.priceFrom)}</span>
+        </button>
+      ))}
+    </div>
+
+    {services.map((s, i) => (
+      <div class="lg-svc__panel" role="tabpanel" id={`lg-panel-${s.id}`} aria-labelledby={`lg-tab-${s.id}`} hidden={i !== 0} tabindex="0">
+        <figure class="lg-svc__fig lg-sheen">
+          <Image
+            src={img[s.photo]}
+            alt={`${s.title}: ${s.frame.toLowerCase()}`}
+            widths={[480, 800, 1100]}
+            sizes="(min-width: 1100px) 46vw, 100vw"
+            style={s.photoPos ? `object-position:${s.photoPos}` : undefined}
+          />
+          <figcaption class="lg-cap"><span>{s.short}</span><span>{s.frame}</span><span class="lg-cap__end">иллюстрация</span></figcaption>
+        </figure>
+        <div class="lg-svc__body">
+          <h3>{s.title}</h3>
+          <p class="lg-svc__lead">{s.lead}</p>
+          <dl class="lg-svc__facts">
+            <div><dt>Срок</dt><dd>{s.duration}</dd></div>
+            <div><dt>Цена</dt><dd>от {money(s.priceFrom)}</dd></div>
+          </dl>
+          <p class="lg-svc__inc-h">Что входит</p>
+          <ul class="lg-svc__inc">
+            {s.includes.map((x) => <li>{x}</li>)}
+          </ul>
+          <div class="lg-svc__act">
+            <button type="button" class="lg-btn lg-btn--line" data-calc-add={`${s.calc.group}:${s.calc.option}`}>Добавить в расчёт</button>
+            <a class="lg-link" href={url('#booking')}>Записаться</a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

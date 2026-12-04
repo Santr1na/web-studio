@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+---
+<footer class="ob-foot">
+  <div class="ob-foot__in">
+    <Logo />
+    <p class="ob-foot__txt">«Охра» — вымышленный салон. Демонстрационный сайт: мастера, цены и адрес придуманы, фотографии — стоковые иллюстрации, форма ничего не отправляет.</p>
+    <nav class="ob-foot__nav" aria-label="Разделы в подвале">
+      <a href={url('#services')}>Услуги и цены</a>
+      <a href={url('#masters')}>Мастера</a>
+      <a href={url('#booking')}>Запись</a>
+      <a href={url('#contacts')}>Контакты</a>
+    </nav>
+    <p class="ob-foot__made">Дизайн и разработка — <a href={url('/')}>Santrina Studio</a></p>
+  </div>
+</footer>

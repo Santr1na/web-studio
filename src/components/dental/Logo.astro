@@ -1,0 +1,14 @@
+---
+/** Знак «Тридцать два»: верхний и нижний зубные ряды из 16 мягких сегментов каждый. */
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<span class:list={['dn-logo', { 'dn-logo--light': light }]}>
+  <svg class="dn-logo__mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M6 18C6 9.5 12 4.5 20 4.5S34 9.5 34 18" pathLength="16" stroke-dasharray="0.08 0.92" stroke-dashoffset="-0.46" />
+      <path d="M6 22.5C6 31 12 35.5 20 35.5S34 31 34 22.5" pathLength="16" stroke-dasharray="0.08 0.92" stroke-dashoffset="-0.46" />
+    </g>
+  </svg>
+  <span class="dn-logo__word">Тридцать два<small>стоматология</small></span>
+</span>

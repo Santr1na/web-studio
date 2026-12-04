@@ -1,0 +1,11 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { url } from '../utils/url';
+---
+<PortfolioLayout title="Страница не найдена" description="Такой страницы нет.">
+  <section class="pf-hero"><div class="pf-wrap">
+    <h1 class="pf-display" style="max-width: 10em">Такой страницы нет</h1>
+    <p class="pf-lede" style="margin: 24px 0 36px">Возможно, ссылка устарела. Все работы собраны в каталоге.</p>
+    <div class="pf-actions"><a class="pf-btn" href={url('projects/')}>Все работы</a><a class="pf-link" href={url('/')}>На главную</a></div>
+  </div></section>
+</PortfolioLayout>

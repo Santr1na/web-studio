@@ -1,0 +1,105 @@
+---
+import { url } from '../../utils/url';
+import { categories, works, carClasses, basePrice, RATE } from '../../data/auto-service';
+import { money } from '../../utils/format';
+const nh = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+---
+<section class="as-sec as-price" id="price" aria-labelledby="as-price-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 3</span>
+    <h2 id="as-price-h">Прайс и смета</h2>
+    <p>Цена = нормо-часы × {money(RATE)}. Отметьте работы — справа соберётся наряд-заказ с учётом класса автомобиля.</p>
+  </header>
+
+  <div class="as-price__grid">
+    <div class="as-price__main" data-filter-root id="as-price-root">
+      <div class="as-price__tools">
+        <label class="as-price__search">
+          <span class="as-sr">Поиск по прайсу</span>
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <input type="search" data-filter-search placeholder="Работа, код или симптом: «стук», «ТО-03»" autocomplete="off" />
+        </label>
+        <div class="as-chips" role="group" aria-label="Раздел прайса">
+          <button type="button" class="as-chip" data-filter-btn data-group="cat" data-value="all" aria-pressed="true">Все</button>
+          {categories.map((c) => (
+            <button type="button" class="as-chip" data-filter-btn data-group="cat" data-value={c.id} aria-pressed="false">
+              <code>{c.code}</code>{c.name}
+            </button>
+          ))}
+        </div>
+        <p class="as-price__count" aria-live="polite">Показано <b data-work-count>{works.length}</b> из {works.length}</p>
+      </div>
+
+      <table class="as-table">
+        <caption class="as-sr">Прайс-лист работ: код, название, нормо-часы, цена для легкового автомобиля</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="as-table__chk">В смету</th>
+            <th scope="col">Код</th>
+            <th scope="col">Работа</th>
+            <th scope="col" class="as-num">Н-ч</th>
+            <th scope="col" class="as-num">Цена, легк.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {categories.map((c) => {
+            const list = works.filter((w) => w.cat === c.id);
+            return [
+              <tr class="as-table__grp" data-filter-item data-cat={c.id} data-search={`${c.name} ${list.map((w) => `${w.code} ${w.name} ${w.kw ?? ''}`).join(' ')}`}>
+                <th scope="rowgroup" colspan="5"><code>{c.code}</code>{c.name}</th>
+              </tr>,
+              ...list.map((w) => (
+            <tr id={`w-${w.code}`} data-work-row data-filter-item data-cat={w.cat} data-search={`${w.code} ${w.name} ${w.kw ?? ''} ${categories.find((c) => c.id === w.cat)!.name}`}>
+              <td class="as-table__chk">
+                <input type="checkbox" class="as-check" id={`chk-${w.code}`} value={w.code} data-work aria-label={`Добавить в смету: ${w.name}`} />
+              </td>
+              <td class="as-table__code"><code>{w.code}</code></td>
+              <td class="as-table__name"><label for={`chk-${w.code}`}>{w.name}</label></td>
+              <td class="as-num as-table__nh"><span class="as-table__k">н-ч </span>{nh(w.nh)}</td>
+              <td class="as-num as-table__pr">{money(basePrice(w))}</td>
+            </tr>
+              )),
+            ];
+          })}
+        </tbody>
+      </table>
+      <div class="as-price__empty" data-filter-empty hidden>
+        <p>Такой работы в прайсе нет. Опишите проблему в заявке — мастер подберёт позиции после диагностики.</p>
+        <a class="as-btn as-btn--line" href={url('demos/auto-service/#request')}>Перейти к заявке</a>
+      </div>
+    </div>
+
+    <div class="as-order-backdrop" data-order-backdrop hidden></div>
+    <aside class="as-order" id="as-order" aria-labelledby="as-order-h" data-open="false">
+      <div class="as-order__head">
+        <h3 id="as-order-h">Наряд-заказ <span>черновик</span></h3>
+        <button type="button" class="as-order__close" data-order-close aria-label="Свернуть смету">
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+      <fieldset class="as-order__class">
+        <legend>Класс автомобиля</legend>
+        <div class="as-seg">
+          {carClasses.map((c, i) => (
+            <label title={c.hint}>
+              <input type="radio" name="car-class" value={c.id} checked={i === 0} data-class />
+              <span>{c.label}<small>×{c.k.toLocaleString('ru-RU')}</small></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <ol class="as-order__lines" data-order-lines aria-live="polite"></ol>
+      <p class="as-order__empty" data-order-empty>Строк пока нет. Отметьте работы в прайсе или найдите их через поиск.</p>
+      <dl class="as-order__sum">
+        <div><dt>Нормо-часов</dt><dd data-order-hours>0,0</dd></div>
+        <div><dt>Коэффициент класса</dt><dd data-order-k>×1</dd></div>
+        <div class="as-order__total"><dt>Работы, итого</dt><dd data-order-total data-testid="estimate-total">0 ₽</dd></div>
+      </dl>
+      <p class="as-order__note">Запчасти и расходники в смету не входят — их подбираем после диагностики и согласуем отдельно. Расчёт предварительный.</p>
+      <div class="as-order__actions">
+        <a class="as-btn as-btn--sig" href={url('demos/auto-service/#request')} data-order-submit>Оформить заявку</a>
+        <button type="button" class="as-btn as-btn--line" data-order-clear>Очистить</button>
+      </div>
+    </aside>
+  </div>
+</section>

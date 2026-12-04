@@ -1,0 +1,27 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+const img = siteImages('restaurant');
+const items = [
+  { key: 'hall', cap: 'Зал: печь в глубине, столы вдоль окон', cls: 'g-a' },
+  { key: 'bar', cap: 'Бар у огня: стойка напротив открытой кухни', cls: 'g-b' },
+  { key: 'table-spread', cap: 'Общий стол: блюда приносят по мере готовности', cls: 'g-c' },
+  { key: 'terrace', cap: 'Терраса с жаровнями, открыта с мая по сентябрь', cls: 'g-d' },
+  { key: 'fine-plate', cap: 'Вечерняя подача', cls: 'g-e' },
+];
+const big = await Promise.all(items.map((i) => getImage({ src: img[i.key], width: 1920, format: 'webp' })));
+---
+<div class="zl-gallery">
+  {items.map((it, i) => (
+    <figure class:list={['zl-gallery__item', it.cls]}>
+      <a href={big[i].src} data-lightbox="interior" data-caption={`Рис. ${i + 1}. ${it.cap}. Иллюстрация.`}>
+        <Image src={img[it.key]} widths={[480, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 60vw' : '(max-width: 760px) 100vw, 35vw'} alt={it.cap} loading="lazy" />
+      </a>
+      <figcaption><span>рис. {i + 1}</span> {it.cap}</figcaption>
+    </figure>
+  ))}
+</div>
+<script>
+  import { initLightbox } from '../../scripts/lightbox';
+  initLightbox();
+</script>

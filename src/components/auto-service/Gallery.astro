@@ -1,0 +1,31 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+const img = siteImages('auto-service');
+const shots = [
+  { k: 'bays', t: 'Зона подъёмников' },
+  { k: 'tool-wall', t: 'Инструментальная стена' },
+  { k: 'under-hood', t: 'Работа в подкапотном пространстве' },
+  { k: 'restoration', t: 'Кузовной участок' },
+  { k: 'hood-open', t: 'Приёмка: осмотр двигателя' },
+  { k: 'wrench-hands', t: 'Слесарный пост' },
+];
+const big = await Promise.all(shots.map((s) => getImage({ src: img[s.k], width: 1600, format: 'webp' })));
+---
+<section class="as-sec as-gal" id="workshop" aria-labelledby="as-gal-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 6</span>
+    <h2 id="as-gal-h">Мастерская</h2>
+    <p>Шесть постов, подъёмники, отдельный кузовной участок. Снимки ниже — стоковые иллюстрации, не фото реального сервиса.</p>
+  </header>
+  <ul class="as-gal__grid">
+    {shots.map((s, i) => (
+      <li class={`as-gal__it as-gal__it--${i + 1}`}>
+        <a href={big[i].src} data-lightbox="as-workshop" data-caption={`${s.t} — иллюстрация`}>
+          <Image src={img[s.k]} alt={`${s.t} (иллюстрация)`} widths={[400, 640, 960]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" loading="lazy" />
+          <span class="as-gal__cap"><code>Кадр {String(i + 1).padStart(2, '0')}</code>{s.t}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

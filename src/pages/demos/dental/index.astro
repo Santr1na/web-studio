@@ -1,0 +1,221 @@
+---
+import '@fontsource/rubik/cyrillic-400.css';
+import '@fontsource/rubik/latin-400.css';
+import '@fontsource/rubik/cyrillic-500.css';
+import '@fontsource/rubik/latin-500.css';
+import '@fontsource/rubik/cyrillic-600.css';
+import '@fontsource/rubik/latin-600.css';
+import '../../../styles/dental.css';
+import { Picture } from 'astro:assets';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/dental/Header.astro';
+import Logo from '../../../components/dental/Logo.astro';
+import Arch from '../../../components/dental/Arch.astro';
+import Booking from '../../../components/dental/Booking.astro';
+import { siteImages } from '../../../utils/images';
+import { money } from '../../../utils/format';
+import { clinic, categories, directions, prices, doctors, firstVisit, bring, payment, access, faq } from '../../../data/dental';
+const img = siteImages('dental');
+const catPhotos = [
+  { cat: 'all', src: img['consultation'], alt: 'Врач показывает пациентке снимок на мониторе' },
+  { cat: 'prevention', src: img['brushes'], alt: 'Бамбуковые зубные щётки в стакане' },
+  { cat: 'treatment', src: img['scan-tablet'], alt: 'Врач показывает на планшете трёхмерный снимок челюсти' },
+  { cat: 'ortho', src: img['aligner'], alt: 'Человек надевает прозрачную капу-элайнер' },
+  { cat: 'implant', src: img['implant-model'], alt: 'Учебная модель зубов с имплантом' },
+  { cat: 'surgery', src: img['xray'], alt: 'Врач рассматривает рентгеновские снимки на просвет' },
+  { cat: 'kids', src: img['model'], alt: 'Руки врача держат учебную модель челюсти' },
+];
+const catLabel = (id: string) => categories.find((c) => c.id === id)!.label;
+const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !== 'checkup') || d.directions[0];
+---
+<DemoLayout slug="dental" title="Тридцать два — стоматологическая клиника" description="Спокойная стоматология: схема зубного ряда, понятные цены, вымышленные врачи и запись на приём. Демо-сайт." themeColor="#F7F4EE" bodyClass="site-dental">
+  <Header />
+  <main id="main">
+    <section class="dn-hero" aria-labelledby="dn-h1">
+      <div class="dn-hero__text">
+        <p class="dn-hero__place">Стоматология в Тихом переулке</p>
+        <h1 id="dn-h1" class="dn-hero__title">Сначала объясним. Потом лечим.</h1>
+        <p class="dn-hero__lead">Покажите на схеме, что беспокоит, — подскажем, к какому врачу записаться и сколько стоит первый приём. План лечения с ценами вы забираете домой и решаете без спешки.</p>
+        <div class="dn-hero__actions">
+          <a class="dn-btn dn-btn--pine" href="#booking">Записаться на приём</a>
+          <a class="dn-link" href="#visit">Как проходит первый визит</a>
+        </div>
+      </div>
+      <div class="dn-hero__tool">
+        <Arch />
+      </div>
+    </section>
+
+    <section class="dn-sec dn-dirsec" id="directions" aria-labelledby="dn-dir-h" data-filter-root>
+      <div class="dn-sec__head">
+        <h2 id="dn-dir-h" class="dn-h2">Направления</h2>
+        <p class="dn-lead">Шесть разделов — от профилактики до детского приёма. Если не знаете, что выбрать, начните с осмотра.</p>
+      </div>
+      <div class="dn-tabs" role="group" aria-label="Фильтр направлений">
+        <button type="button" class="dn-pill" data-filter-btn data-group="cat" data-value="all" aria-pressed="true">Все</button>
+        {categories.map((c) => <button type="button" class="dn-pill" data-filter-btn data-group="cat" data-value={c.id} aria-pressed="false">{c.label}</button>)}
+      </div>
+      <div class="dn-dirsec__grid">
+        <div class="dn-dirsec__photo" data-cat-photos>
+          {catPhotos.map((p, i) => (
+            <figure data-photo-cat={p.cat} hidden={i !== 0}>
+              <Picture fallbackFormat="webp" src={p.src} widths={[420, 720]} sizes="(max-width: 900px) 100vw, 34vw" formats={['avif', 'webp']} alt={p.alt} loading="lazy" />
+              <figcaption>Иллюстрация</figcaption>
+            </figure>
+          ))}
+        </div>
+        <ul class="dn-dirlist">
+          {directions.map((d) => (
+            <li class="dn-dir" data-filter-item data-cat={d.cat} data-search={`${d.name} ${d.text}`}>
+              <p class="dn-dir__cat">{catLabel(d.cat)}</p>
+              <h3 class="dn-dir__name">{d.name}</h3>
+              <p class="dn-dir__text">{d.text}</p>
+              <p class="dn-dir__meta"><span>от <b>{money(d.from)}</b></span><span>{d.visit}</span></p>
+              <button type="button" class="dn-dir__book" data-book-dir={d.id}>Записаться</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="dn-sec dn-prices" id="prices" aria-labelledby="dn-pr-h" data-filter-root>
+      <div class="dn-prices__side">
+        <h2 id="dn-pr-h" class="dn-h2">Цены</h2>
+        <p class="dn-lead">Все цены на этом сайте — демонстрационные. В настоящей клинике итог фиксируется в плане лечения после осмотра.</p>
+        <label class="dn-search">
+          <span class="dn-search__label">Поиск по прайсу</span>
+          <input type="search" data-filter-search placeholder="Например: каналы, снимок" />
+        </label>
+        <div class="dn-tabs dn-tabs--wrap" role="group" aria-label="Раздел прайса">
+          <button type="button" class="dn-pill dn-pill--sm" data-filter-btn data-group="cat" data-value="all" aria-pressed="true">Все</button>
+          {categories.map((c) => <button type="button" class="dn-pill dn-pill--sm" data-filter-btn data-group="cat" data-value={c.id} aria-pressed="false">{c.label}</button>)}
+        </div>
+        <p class="dn-count">Найдено: <b data-filter-count>{prices.length}</b></p>
+      </div>
+      <div class="dn-prices__list">
+        <ul class="dn-plist">
+          {prices.map((p) => (
+            <li data-filter-item data-cat={p.cat} data-search={`${p.name} ${catLabel(p.cat)}`}>
+              <span class="dn-plist__name">{p.name}<small>{catLabel(p.cat)}</small></span>
+              <span class="dn-plist__price">{p.from ? 'от ' : ''}{money(p.price)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="dn-empty" data-filter-empty hidden>Ничего не нашли. Попробуйте другое слово или позвоните — администратор подскажет.</p>
+      </div>
+    </section>
+
+    <section class="dn-sec dn-doctors" id="doctors" aria-labelledby="dn-doc-h">
+      <div class="dn-sec__head">
+        <h2 id="dn-doc-h" class="dn-h2">Врачи</h2>
+        <p class="dn-lead">Специалисты вымышленные — это демо. Вместо регалий мы пишем, как каждый врач работает с пациентом.</p>
+      </div>
+      <div class="dn-doctors__wrap" data-tabs>
+        <div class="dn-doctors__list" role="tablist" aria-label="Врачи клиники">
+          {doctors.map((d, i) => (
+            <button type="button" role="tab" id={`dn-tab-${d.id}`} aria-controls={`dn-doc-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} class="dn-doctab">
+              <i class="dn-mono" aria-hidden="true">{d.initials}</i>
+              <span><b>{d.name}</b><small>{d.role}</small></span>
+            </button>
+          ))}
+        </div>
+        {doctors.map((d, i) => (
+          <div class="dn-doc" role="tabpanel" id={`dn-doc-${d.id}`} aria-labelledby={`dn-tab-${d.id}`} hidden={i !== 0}>
+            <div class="dn-doc__mono" aria-hidden="true">{d.initials}</div>
+            <div class="dn-doc__body">
+              <p class="dn-doc__tag">Вымышленный специалист</p>
+              <h3 class="dn-doc__name">{d.name}</h3>
+              <p class="dn-doc__role">{d.role}</p>
+              <p class="dn-doc__approach">{d.approach}</p>
+              <p class="dn-doc__sub">С чем приходят</p>
+              <ul class="dn-doc__focus">{d.focus.map((f) => <li>{f}</li>)}</ul>
+              <button type="button" class="dn-btn dn-btn--pine" data-book-doc={d.id} data-book-dir={primaryDir(d)}>Записаться к врачу</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="dn-sec dn-visit" id="visit" aria-labelledby="dn-visit-h">
+      <div class="dn-visit__photo">
+        <Picture fallbackFormat="webp" src={img['bright-room']} widths={[500, 900, 1200]} sizes="(max-width: 900px) 100vw, 42vw" formats={['avif', 'webp']} alt="Светлый стоматологический кабинет с двумя креслами" loading="lazy" />
+        <p class="dn-cap">Иллюстрация, не кабинет клиники</p>
+      </div>
+      <div class="dn-visit__body">
+        <h2 id="dn-visit-h" class="dn-h2">Первый визит</h2>
+        <p class="dn-lead">Первый приём — это разговор и осмотр. Ничего не будут делать без вашего согласия.</p>
+        <ol class="dn-visit__steps">
+          {firstVisit.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+        <div class="dn-visit__cols">
+          <div><h3 class="dn-h3">Что взять с собой</h3><ul class="dn-dots">{bring.map((b) => <li>{b}</li>)}</ul></div>
+          <div><h3 class="dn-h3">Оплата</h3><ul class="dn-dots">{payment.map((b) => <li>{b}</li>)}</ul></div>
+          <div><h3 class="dn-h3">Доступность</h3><ul class="dn-dots">{access.map((b) => <li>{b}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dn-booksec" id="booking" aria-labelledby="dn-book-h">
+      <div class="dn-booksec__head">
+        <h2 id="dn-book-h" class="dn-h2">Запись на приём</h2>
+        <p class="dn-lead">Четыре шага. Администратор перезвонит, чтобы подтвердить время, — в демо-версии звонка не будет.</p>
+      </div>
+      <Booking />
+    </section>
+
+    <section class="dn-sec dn-faq" aria-labelledby="dn-faq-h">
+      <h2 id="dn-faq-h" class="dn-h2">Частые вопросы</h2>
+      <div class="dn-faq__list">
+        {faq.map((f) => (<details class="dn-faq__item"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </section>
+
+    <section class="dn-contacts" id="contacts" aria-labelledby="dn-ct-h">
+      <div class="dn-contacts__body">
+        <h2 id="dn-ct-h" class="dn-h2">Контакты</h2>
+        <dl class="dn-contacts__dl">
+          <div><dt>Адрес</dt><dd>{clinic.address}<small>Вход со двора, у входа — вывеска с кольцом из точек</small></dd></div>
+          <div><dt>Телефон</dt><dd><a href={clinic.phoneHref}>{clinic.phone}</a><small>Демо-номер: звонок никуда не попадёт</small></dd></div>
+          <div><dt>Часы работы</dt><dd>{clinic.hours.map((h) => <span class="dn-hours"><span>{h.d}</span><span>{h.h}</span></span>)}</dd></div>
+        </dl>
+      </div>
+      <div class="dn-contacts__photo">
+        <Picture fallbackFormat="webp" src={img['clinic-hall']} widths={[500, 900, 1300]} sizes="(max-width: 900px) 100vw, 50vw" formats={['avif', 'webp']} alt="Просторный светлый зал стоматологической клиники" loading="lazy" />
+        <p class="dn-cap">Иллюстрация</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dn-footer">
+    <div class="dn-footer__in">
+      <Logo light />
+      <p class="dn-footer__disc">Информация на сайте не является медицинской рекомендацией и не заменяет осмотр врача. Клиника, врачи и цены вымышлены — это демонстрационный проект. Фотографии — иллюстрации из фотобанка.</p>
+      <nav class="dn-footer__nav" aria-label="Разделы в подвале">
+        <a href="#directions">Направления</a><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#booking">Запись</a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="dn-mbar" aria-label="Быстрые действия на телефоне">
+    <a href={clinic.phoneHref}>Позвонить</a>
+    <a class="dn-mbar__main" href="#booking">Записаться</a>
+  </nav>
+</DemoLayout>
+
+<script>
+  import { initNav } from '../../../scripts/nav';
+  import { initFilters } from '../../../scripts/filter';
+  import { initTabs } from '../../../scripts/tabs';
+  initNav();
+  initFilters();
+  initTabs();
+  // Фото раздела меняется вместе с фильтром направлений
+  const dirRoot = document.querySelector<HTMLElement>('#directions');
+  dirRoot?.addEventListener('filter:change', (e) => {
+    const cat = (e as CustomEvent).detail.state.cat as string;
+    dirRoot.querySelectorAll<HTMLElement>('[data-photo-cat]').forEach((f) => { f.hidden = f.dataset.photoCat !== cat; });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-book-dir]').forEach((b) => b.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('dental:book', { detail: { direction: b.dataset.bookDir, doctor: b.dataset.bookDoc } }));
+  }));
+</script>

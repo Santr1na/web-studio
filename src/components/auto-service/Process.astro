@@ -1,0 +1,25 @@
+---
+import { process } from '../../data/auto-service';
+---
+<section class="as-sec as-proc" id="process" aria-labelledby="as-proc-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 4</span>
+    <h2 id="as-proc-h">Порядок работы</h2>
+    <p>Пять шагов от ворот до ворот. Решение о ремонте всегда принимаете вы.</p>
+  </header>
+  <ol class="as-flow">
+    {process.map((s, i) => (
+      <li class:list={['as-flow__step', { 'is-decision': s.decision }]}>
+        <div class="as-flow__node">
+          <span class="as-flow__n">{i + 1}</span>
+          <h3>{s.t}</h3>
+          <span class="as-flow__time">{s.time}</span>
+        </div>
+        <p>{s.d}</p>
+        {s.decision && (
+          <p class="as-flow__branch"><b>Нет</b> — забираете автомобиль, оплачиваете только диагностику. <b>Да</b> — переходим к ремонту.</p>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>

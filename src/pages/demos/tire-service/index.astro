@@ -1,0 +1,204 @@
+---
+import '@fontsource/oswald/cyrillic-500.css';
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/oswald/cyrillic-600.css';
+import '@fontsource/oswald/latin-600.css';
+import '@fontsource/oswald/cyrillic-700.css';
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource/golos-text/cyrillic-400.css';
+import '@fontsource/golos-text/latin-400.css';
+import '@fontsource/golos-text/cyrillic-500.css';
+import '@fontsource/golos-text/latin-500.css';
+import '@fontsource/golos-text/cyrillic-600.css';
+import '@fontsource/golos-text/latin-600.css';
+import '../../../styles/tire-service.css';
+import { Picture } from 'astro:assets';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/tire-service/Header.astro';
+import Footer from '../../../components/tire-service/Footer.astro';
+import Icon from '../../../components/tire-service/Icon.astro';
+import Tread from '../../../components/tire-service/Tread.astro';
+import PriceBoard from '../../../components/tire-service/PriceBoard.astro';
+import BranchMap from '../../../components/tire-service/BranchMap.astro';
+import SizeDiagram from '../../../components/tire-service/SizeDiagram.astro';
+import { siteImages } from '../../../utils/images';
+import { url } from '../../../utils/url';
+import { money } from '../../../utils/format';
+import { services, serviceGroups, unitPrice, diameters, storageSetPrice, storageSteps, storageTerms, fleetPoints, faq, formatDuration } from '../../../data/tire-service';
+const img = siteImages('tire-service');
+const calc = 'demos/tire-service/calculator/';
+const unitLabel = { wheel: 'за колесо', once: 'за прокол', season: 'колесо / сезон' } as const;
+---
+<DemoLayout slug="tire-service" title="Протектор — сеть шиномонтажных мастерских" description="Шиномонтаж с ценой до приезда: прайс по диаметрам R13–R22, калькулятор, карта филиалов и запись на свободное время. Демо-сайт." themeColor="#1B1B1A" bodyClass="site-tire-service">
+  <Header page="home" />
+  <main id="main">
+    <section class="ts-hero" aria-labelledby="ts-h1">
+      <div class="ts-hero__sign">
+        <p class="ts-hero__kicker">Шиномонтаж в четырёх районах города, ежедневно с 8:00</p>
+        <h1 id="ts-h1" class="ts-hero__title">Шиномонтаж с&nbsp;ценой до&nbsp;приезда</h1>
+        <p class="ts-hero__lead">Выберите диаметр и услуги — калькулятор покажет итог и время работы. Потом займите свободный пост в ближайшем филиале.</p>
+        <div class="ts-slot" data-hero-slot>
+          <div class="ts-slot__time" data-slot-time>--:--</div>
+          <div class="ts-slot__txt">
+            <p class="ts-slot__label">Ближайшее свободное окно</p>
+            <p class="ts-slot__where"><span data-slot-day>сегодня</span> — филиал <b data-slot-branch>Северный</b></p>
+          </div>
+          <a class="ts-btn ts-btn--yellow ts-slot__btn" data-slot-link href={url(`${calc}#booking`)}>Занять окно <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="ts-hero__photo">
+        <Picture fallbackFormat="webp" src={img['wheel-wrench']} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 45vw" formats={['avif', 'webp']} alt="Мастер затягивает болты колеса пневмогайковёртом" loading="eager" fetchpriority="high" />
+        <Tread tone="yellow" class="ts-hero__tread" />
+        <p class="ts-hero__cap">Фото — иллюстрация</p>
+      </div>
+      <nav class="ts-quick" aria-label="Быстрые действия">
+        <a href={url(calc)}><Icon name="calc" /><span><b>Рассчитать</b><small>цена за 1 минуту</small></span></a>
+        <a href={url(`${calc}#booking`)}><Icon name="calendar" /><span><b>Записаться</b><small>дата и свободный пост</small></span></a>
+        <a href="#branches"><Icon name="pin" /><span><b>Филиалы</b><small>4 точки на схеме</small></span></a>
+        <a href="#storage"><Icon name="stack" /><span><b>Хранение</b><small>шины на сезон</small></span></a>
+      </nav>
+    </section>
+
+    <section class="ts-sec ts-sec--price" id="price" aria-labelledby="ts-price-h">
+      <div class="ts-sec__head ts-sec__head--split">
+        <div>
+          <h2 id="ts-price-h" class="ts-h2">Прайс по диаметру</h2>
+          <p class="ts-sec__lead">Цена зависит от двух вещей: размера колеса и типа машины. Выберите оба — таблица пересчитается.</p>
+        </div>
+        <SizeDiagram />
+      </div>
+      <PriceBoard />
+    </section>
+
+    <Tread />
+
+    <section class="ts-sec ts-services" id="services" aria-labelledby="ts-svc-h" data-filter-root>
+      <div class="ts-services__side">
+        <h2 id="ts-svc-h" class="ts-h2">Услуги</h2>
+        <p class="ts-sec__lead">Всё, что делаем на посту. Цены «от» — для легкового на R13; точная сумма — в калькуляторе.</p>
+        <div class="ts-chips" role="group" aria-label="Фильтр услуг">
+          <button type="button" class="ts-chip" data-filter-btn data-group="group" data-value="all" aria-pressed="true">Все</button>
+          {serviceGroups.map((g) => <button type="button" class="ts-chip" data-filter-btn data-group="group" data-value={g.id} aria-pressed="false">{g.label}</button>)}
+        </div>
+        <label class="ts-search">
+          <span class="ts-sr">Поиск по услугам</span>
+          <input type="search" data-filter-search placeholder="Найти услугу: прокол, балансировка…" />
+        </label>
+        <div class="ts-services__photo">
+          <Picture fallbackFormat="webp" src={img['tire-stack']} widths={[400, 700]} sizes="(max-width: 900px) 100vw, 30vw" formats={['avif', 'webp']} alt="Стопки зимних шин на складе" loading="lazy" />
+        </div>
+      </div>
+      <div class="ts-services__list">
+        <p class="ts-services__count" aria-live="polite">Показано: <b data-filter-count>{services.length}</b></p>
+        <ul class="ts-svc">
+          {services.map((s) => (
+            <li class="ts-svc__item" data-filter-item data-group={s.group} data-search={`${s.name} ${s.text}`}>
+              <div class="ts-svc__main">
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </div>
+              <p class="ts-svc__time">{s.minutes ? <><Icon name="clock" />{formatDuration(s.minutes)}{s.unit === 'wheel' ? ' / колесо' : ''}</> : <span>&nbsp;</span>}</p>
+              <p class="ts-svc__price"><small>от</small> {money(unitPrice(s.id, 'car', 13))}<small>{unitLabel[s.unit]}</small></p>
+            </li>
+          ))}
+        </ul>
+        <p class="ts-empty" data-filter-empty hidden>Такой услуги нет в списке. Позвоните — подскажем, сделаем ли её на посту.</p>
+        <a class="ts-btn ts-btn--yellow" href={url(calc)}>Собрать свой набор услуг <Icon name="arrow" /></a>
+      </div>
+    </section>
+
+    <section class="ts-sec ts-sec--branches" id="branches" aria-labelledby="ts-br-h">
+      <div class="ts-sec__head">
+        <h2 id="ts-br-h" class="ts-h2">Филиалы</h2>
+        <p class="ts-sec__lead">Нажмите на точку или строку списка: покажем адрес, часы, число постов и ближайшее свободное время.</p>
+      </div>
+      <BranchMap />
+    </section>
+
+    <section class="ts-fleet" aria-labelledby="ts-fleet-h">
+      <div class="ts-fleet__photo">
+        <Picture fallbackFormat="webp" src={img['cars-row']} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 55vw" formats={['avif', 'webp']} alt="Ряд припаркованных легковых автомобилей" loading="lazy" />
+        <p class="ts-hero__cap">Фото — иллюстрация</p>
+      </div>
+      <div class="ts-fleet__txt">
+        <h2 id="ts-fleet-h" class="ts-h2">Для автопарков</h2>
+        <p>Курьерские машины, такси, фургоны бригад. Переобуваем весь парк по графику, чтобы машины не простаивали в сезонной очереди.</p>
+        <ul class="ts-ticks">{fleetPoints.map((p) => <li><Icon name="check" />{p}</li>)}</ul>
+        <a class="ts-btn ts-btn--dark" href={url(`${calc}`) + `?type=van&branch=ring`}>Расчёт для фургона <Icon name="arrow" /></a>
+      </div>
+    </section>
+
+    <section class="ts-storage" id="storage" aria-labelledby="ts-st-h">
+      <div class="ts-storage__in">
+        <div class="ts-storage__intro">
+          <h2 id="ts-st-h" class="ts-h2">Сезонное хранение</h2>
+          <p class="ts-sec__lead">Не возите колёса в багажнике и не занимайте балкон. Сдайте комплект при переобувке — заберём, отмоем и поставим обратно через полгода.</p>
+        </div>
+        <ol class="ts-steps">
+          {storageSteps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+        <div class="ts-storage__grid">
+          <div class="ts-storage__photo">
+            <Picture fallbackFormat="webp" src={img['garage-racks']} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" formats={['avif', 'webp']} alt="Мастерская со стеллажами шин вдоль стен" loading="lazy" />
+            <p class="ts-hero__cap">Фото — иллюстрация, не склад компании</p>
+          </div>
+          <div class="ts-storage__prices">
+            <h3 class="ts-h3">Цена за сезон, комплект из 4 колёс</h3>
+            <table class="ts-stable">
+              <caption class="ts-sr">Стоимость хранения комплекта за сезон по диаметрам</caption>
+              <thead><tr><th scope="col">Диаметр</th><th scope="col">За сезон</th></tr></thead>
+              <tbody>{diameters.map((d) => <tr><th scope="row">R{d}</th><td>{money(storageSetPrice(d))}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <div class="ts-storage__terms">
+            <h3 class="ts-h3">Условия</h3>
+            <ul class="ts-ticks">{storageTerms.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+            <a class="ts-btn ts-btn--yellow" href={url(`${calc}`) + `?storage=1`}>Добавить хранение в расчёт <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-sec ts-faq" id="faq" aria-labelledby="ts-faq-h">
+      <h2 id="ts-faq-h" class="ts-h2">Вопросы перед визитом</h2>
+      <div class="ts-faq__list">
+        {faq.map((f, i) => (
+          <details class="ts-faq__item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="ts-cta" aria-labelledby="ts-cta-h">
+      <h2 id="ts-cta-h" class="ts-cta__title">Сколько стоит ваша переобувка?</h2>
+      <p>Тип машины, диаметр, количество колёс — и сумма готова. Запись — на той же странице.</p>
+      <a class="ts-btn ts-btn--dark ts-btn--lg" href={url(calc)}>Открыть калькулятор <Icon name="arrow" /></a>
+    </section>
+  </main>
+  <Footer />
+
+  <nav class="ts-mbar" aria-label="Быстрые действия на телефоне">
+    <a href="#price"><Icon name="tag" /><span>Цены</span></a>
+    <a href="#branches"><Icon name="pin" /><span>Филиалы</span></a>
+    <a class="ts-mbar__main" href={url(`${calc}#booking`)}><Icon name="calendar" /><span>Записаться</span></a>
+  </nav>
+</DemoLayout>
+
+<script>
+  import { initNav } from '../../../scripts/nav';
+  import { initFilters } from '../../../scripts/filter';
+  import { nearestSlot, dayWord } from '../../../data/tire-service';
+  import { url } from '../../../utils/url';
+  initNav();
+  initFilters();
+  const box = document.querySelector<HTMLElement>('[data-hero-slot]');
+  const n = nearestSlot(new Date());
+  if (box && n) {
+    box.querySelector('[data-slot-time]')!.textContent = n.time;
+    box.querySelector('[data-slot-day]')!.textContent = dayWord(n.dayOffset);
+    box.querySelector('[data-slot-branch]')!.textContent = n.branch.name;
+    box.querySelector<HTMLAnchorElement>('[data-slot-link]')!.href = url(`demos/tire-service/calculator/`) + `?branch=${n.branch.id}&date=${n.date}&time=${n.time}#booking`;
+  }
+</script>

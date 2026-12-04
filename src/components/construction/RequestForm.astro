@@ -1,0 +1,33 @@
+---
+import { houses } from '../../data/construction';
+---
+<form class="rf-form" data-demo-form data-request aria-label="Заявка на консультацию">
+  <p class="rf-form__estimate" data-estimate-box hidden>Расчёт приложен к заявке: <b></b></p>
+  <input type="hidden" id="rq-estimate" name="estimate" data-summary="Расчёт" />
+  <div class="rf-form__grid">
+    <div class="rf-field"><label for="rq-name">Как к вам обращаться</label><input id="rq-name" name="name" required minlength="2" autocomplete="name" data-summary="Имя" /></div>
+    <div class="rf-field"><label for="rq-phone">Телефон</label><input id="rq-phone" name="phone" type="tel" required pattern="\+?[\d\s\(\)\-]{10,}" autocomplete="tel" placeholder="+7 900 000-00-00" data-summary="Телефон" /></div>
+    <div class="rf-field">
+      <label for="rq-project">Проект</label>
+      <select id="rq-project" name="project" data-summary="Проект">
+        <option value="Индивидуальный проект" data-slug="custom">Индивидуальный проект</option>
+        {houses.map((h) => <option value={`«${h.name}», ${h.area} м²`} data-slug={h.slug}>«{h.name}», {h.area} м²</option>)}
+      </select>
+    </div>
+    <fieldset class="rf-field rf-field--radios field">
+      <legend>Участок</legend>
+      <label><input type="radio" name="plot" value="yes" data-label="Есть участок" data-summary="Участок" required /> есть</label>
+      <label><input type="radio" name="plot" value="deal" data-label="Оформляем" data-summary="Участок" /> оформляем</label>
+      <label><input type="radio" name="plot" value="search" data-label="Ищем участок" data-summary="Участок" /> ищем</label>
+    </fieldset>
+    <div class="rf-field rf-field--wide"><label for="rq-comment">Что важно в доме <span>(необязательно)</span></label><textarea id="rq-comment" name="comment" rows="3" placeholder="Состав семьи, сроки, что не нравится в нынешнем жилье" data-summary="Комментарий"></textarea></div>
+  </div>
+  <label class="rf-consent"><input type="checkbox" name="consent" required /> Согласен на обработку данных для ответа на заявку</label>
+  <button class="rf-btn rf-btn--moss" type="submit">Отправить заявку</button>
+  <div class="rf-result" data-demo-result data-title="Заявка сформирована" hidden></div>
+</form>
+<script>
+  import { initDemoForms } from '../../scripts/demo-form';
+  const f = document.querySelector<HTMLFormElement>('[data-request]');
+  if (f) initDemoForms(f.parentElement!);
+</script>

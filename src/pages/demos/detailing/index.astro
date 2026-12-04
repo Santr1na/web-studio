@@ -1,0 +1,84 @@
+---
+import '@fontsource/tektur/cyrillic-500.css';
+import '@fontsource/tektur/latin-500.css';
+import '@fontsource/tektur/cyrillic-600.css';
+import '@fontsource/tektur/latin-600.css';
+import '@fontsource/manrope/cyrillic-400.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/cyrillic-500.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/cyrillic-700.css';
+import '@fontsource/manrope/latin-700.css';
+import '../../../styles/detailing.css';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/detailing/Header.astro';
+import Hero from '../../../components/detailing/Hero.astro';
+import Services from '../../../components/detailing/Services.astro';
+import BeforeAfter from '../../../components/detailing/BeforeAfter.astro';
+import Works from '../../../components/detailing/Works.astro';
+import Process from '../../../components/detailing/Process.astro';
+import Calculator from '../../../components/detailing/Calculator.astro';
+import Booking from '../../../components/detailing/Booking.astro';
+import Faq from '../../../components/detailing/Faq.astro';
+import Contacts from '../../../components/detailing/Contacts.astro';
+import Footer from '../../../components/detailing/Footer.astro';
+import { url } from '../../../utils/url';
+---
+<DemoLayout
+  slug="detailing"
+  title="Lumen Garage — студия детейлинга и защиты кузова"
+  description="Защитная плёнка, полировка, керамика и детейлинг салона. Расчёт стоимости по классу автомобиля и онлайн-запись. Демонстрационный сайт."
+  themeColor="#141619"
+  bodyClass="site-detailing"
+>
+  <a class="lg-skip" href={url('#main')}>К содержанию</a>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Services />
+    <BeforeAfter />
+    <Works />
+    <Process />
+    <Calculator />
+    <Booking />
+    <Faq />
+    <Contacts />
+  </main>
+  <Footer />
+  <nav class="lg-dock" aria-label="Быстрые действия">
+    <a class="lg-btn lg-btn--line" href={url('#calc')}>Рассчитать</a>
+    <a class="lg-btn lg-btn--amber" href={url('#booking')}>Записаться</a>
+  </nav>
+</DemoLayout>
+
+<script>
+  import { initNav } from '../../../scripts/nav';
+  import { initTabs } from '../../../scripts/tabs';
+  import { initFilters } from '../../../scripts/filter';
+  import { initLightbox } from '../../../scripts/lightbox';
+  import { initBeforeAfter } from '../../../scripts/before-after';
+
+  initNav();
+  initTabs();
+  initFilters();
+  initLightbox();
+  initBeforeAfter();
+
+  // Ссылки на услуги из первого экрана открывают нужную вкладку
+  document.querySelectorAll<HTMLAnchorElement>('[data-open-svc]').forEach((a) =>
+    a.addEventListener('click', () => document.getElementById(`lg-tab-${a.dataset.openSvc}`)?.click()),
+  );
+
+  // Вертикальный список услуг: дополнительно ↑/↓
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.lg-svc [role="tab"]')];
+  tabs.forEach((t, i) =>
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!n) return;
+      e.preventDefault();
+      const next = tabs[(i + n + tabs.length) % tabs.length];
+      next.click();
+      next.focus();
+    }),
+  );
+</script>

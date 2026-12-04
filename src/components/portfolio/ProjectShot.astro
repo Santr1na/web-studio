@@ -1,0 +1,32 @@
+---
+/**
+ * Скриншот демо-сайта. Если npm run screenshots ещё не запускался — показывает ключевое фото проекта.
+ */
+import { Image } from 'astro:assets';
+import { screen, siteImages } from '../../utils/images';
+import { fallbackShot } from '../../data/portfolio';
+import { getProject } from '../../data/projects';
+interface Props {
+  slug: string;
+  kind?: 'desktop' | 'mobile' | 'full' | 'mobile-full';
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  alt?: string;
+}
+const { slug, kind = 'desktop', widths = [480, 800, 1200, 1600], sizes = '(max-width: 860px) 100vw, 60vw', eager = false, alt } = Astro.props;
+const p = getProject(slug);
+const src = screen(slug, kind) ?? siteImages(slug)[fallbackShot[slug]];
+const label = alt ?? `${p.name} — ${kind.startsWith('mobile') ? 'мобильная версия' : 'главная страница'} демо-сайта`;
+---
+<Image
+  src={src}
+  alt={label}
+  widths={widths.filter((w) => w <= src.width)}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  format="webp"
+  quality={78}
+/>

@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { brand, branches } from '../../data/tire-service';
+---
+<footer class="ts-footer">
+  <div class="ts-hazard" aria-hidden="true"></div>
+  <div class="ts-footer__in">
+    <div class="ts-footer__brand">
+      <Logo inverse />
+      <p>Сеть шиномонтажных мастерских. Четыре филиала, {brand.hours}.</p>
+      <a class="ts-footer__phone" href={brand.phoneHref}>{brand.phone}</a>
+      <p class="ts-footer__muted">Номер демонстрационный, звонок никуда не попадёт.</p>
+    </div>
+    <ul class="ts-footer__branches" aria-label="Филиалы">
+      {branches.map((b) => (
+        <li><b>{b.name}</b><span>{b.address}</span><span>{String(b.open).padStart(2, '0')}:00–{b.close}:00</span></li>
+      ))}
+    </ul>
+    <nav class="ts-footer__nav" aria-label="Разделы в подвале">
+      <a href={url('demos/tire-service/#price')}>Прайс</a>
+      <a href={url('demos/tire-service/calculator/')}>Калькулятор</a>
+      <a href={url('demos/tire-service/calculator/#booking')}>Запись</a>
+      <a href={url('demos/tire-service/#storage')}>Хранение шин</a>
+      <a href={url('demos/tire-service/#faq')}>Вопросы</a>
+    </nav>
+  </div>
+  <p class="ts-footer__legal">«Протектор» — вымышленная компания. Цены, адреса и расписание демонстрационные, город на схеме не существует. Фотографии — иллюстрации из фотобанка.</p>
+</footer>

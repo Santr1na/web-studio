@@ -1,0 +1,36 @@
+---
+/**
+ * Каркас демо-сайта: метаданные (noindex), служебная панель, слот.
+ * Шрифты, CSS-переменные, навигацию и подвал демо подключает сам — дизайн каждого сайта изолирован.
+ */
+import BaseHead from '../components/shared/BaseHead.astro';
+import DemoBar from '../components/shared/DemoBar.astro';
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  themeColor: string;
+  /** класс на <body> — корень изоляции стилей демо, например 'site-detailing' */
+  bodyClass: string;
+}
+const { slug, title, description, themeColor, bodyClass } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      themeColor={themeColor}
+      noindex
+      ogImage={`og/${slug}.jpg`}
+      favicon={`favicons/${slug}.svg`}
+      siteName={title.split('—')[0].trim()}
+    />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <DemoBar slug={slug} />
+    <slot />
+  </body>
+</html>

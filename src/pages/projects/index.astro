@@ -1,0 +1,44 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import ProjectShot from '../../components/portfolio/ProjectShot.astro';
+import { projects, categories, type CategoryKey } from '../../data/projects';
+import { url } from '../../utils/url';
+const used = (Object.keys(categories) as CategoryKey[]).map((k) => ({ key: k, label: categories[k], n: projects.filter((p) => p.category === k).length }));
+---
+<PortfolioLayout title="Работы" description="Каталог демонстрационных сайтов Santrina Studio: автомобильный бизнес, рестораны, красота и здоровье, строительство, спорт." current="work">
+  <section class="pf-hero" aria-labelledby="t">
+    <div class="pf-wrap">
+      <div class="pf-section__head" style="margin-bottom: 40px">
+        <h1 id="t" class="pf-display">Работы</h1>
+        <p class="pf-lede">Восемь демонстрационных сайтов для вымышленных компаний. Каждый открывается по своей ссылке и работает как настоящий: с меню, фильтрами, калькуляторами и записью.</p>
+      </div>
+      <div data-filter-root>
+        <div class="pf-filters" role="group" aria-label="Отрасль">
+          <button class="pf-chip" type="button" data-filter-btn data-group="category" data-value="all" aria-pressed="true">Все <span>{projects.length}</span></button>
+          {used.map((c) => (
+            <button class="pf-chip" type="button" data-filter-btn data-group="category" data-value={c.key} aria-pressed="false" disabled={c.n === 0} title={c.n === 0 ? 'Скоро' : undefined}>{c.label} <span>{c.n}</span></button>
+          ))}
+        </div>
+        <p class="pf-meta" aria-live="polite" style="margin-bottom: 24px">Показано: <span data-filter-count>{projects.length}</span></p>
+        <div class="pf-grid">
+          {projects.map((p) => (
+            <article class="pf-tile" data-filter-item data-category={p.category}>
+              <a class="pf-tile__shot" href={url(`projects/${p.slug}/`)} tabindex="-1" aria-hidden="true"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 30vw" widths={[480, 800]} alt="" /></a>
+              <p class="pf-meta">{categories[p.category]}</p>
+              <div class="pf-tile__row">
+                <h2 class="pf-h3"><a href={url(`projects/${p.slug}/`)}>{p.name}</a></h2>
+                <a class="pf-link" href={url(`demos/${p.slug}/`)} aria-label={`Открыть сайт ${p.name}`}>Открыть сайт</a>
+              </div>
+              <p>{p.niche}. {p.summary}</p>
+            </article>
+          ))}
+        </div>
+        <p class="pf-empty" data-filter-empty hidden>В этой отрасли пока нет работ — но сайт для неё можно сделать.</p>
+      </div>
+    </div>
+  </section>
+</PortfolioLayout>
+<script>
+  import { initFilters } from '../../scripts/filter';
+  initFilters();
+</script>

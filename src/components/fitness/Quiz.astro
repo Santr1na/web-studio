@@ -1,0 +1,55 @@
+---
+import { goals, exps, freqs } from '../../data/fitness';
+import { url } from '../../utils/url';
+---
+<section class="tp-sec tp-sec--lime tp-quiz" id="quiz" aria-labelledby="tp-quiz-h">
+  <div class="tp-wrap tp-quiz__grid">
+    <div class="tp-quiz__side">
+      <h2 id="tp-quiz-h" class="tp-h2">Подбор<br />программы</h2>
+      <p>Три вопроса — и вы получите программу на неделю и конкретные занятия из расписания.</p>
+      <ol class="tp-quiz__steps" aria-label="Шаги">
+        <li data-step-ind="0" class="is-on">Цель</li>
+        <li data-step-ind="1">Уровень</li>
+        <li data-step-ind="2">Частота</li>
+      </ol>
+    </div>
+    <div class="tp-quiz__main">
+      <form class="tp-quiz__form" data-quiz>
+        <fieldset data-step="0">
+          <legend>Чего хотите добиться?</legend>
+          <div class="tp-opts">
+            {goals.map((g) => <label class="tp-opt"><input type="radio" name="goal" value={g.id} /><span>{g.label}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset data-step="1" hidden>
+          <legend>Как часто тренируетесь сейчас?</legend>
+          <div class="tp-opts">
+            {exps.map((e) => <label class="tp-opt"><input type="radio" name="exp" value={e.id} /><span>{e.label}<small>{e.hint}</small></span></label>)}
+          </div>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <legend>Сколько раз в неделю готовы приходить?</legend>
+          <div class="tp-opts tp-opts--num">
+            {freqs.map((f) => <label class="tp-opt"><input type="radio" name="freq" value={f} /><span><b>{f}</b> раза</span></label>)}
+          </div>
+        </fieldset>
+        <div class="tp-quiz__nav">
+          <button type="button" class="tp-btn tp-btn--dark-ghost" data-quiz-back disabled>Назад</button>
+          <button type="button" class="tp-btn tp-btn--dark" data-quiz-next disabled>Дальше</button>
+        </div>
+      </form>
+      <div class="tp-quiz__res" data-quiz-result hidden tabindex="-1" aria-live="polite">
+        <p class="tp-quiz__k">Ваша программа</p>
+        <h3 data-q-name>—</h3>
+        <p data-q-desc></p>
+        <ul class="tp-quiz__wo" data-q-workouts></ul>
+        <p class="tp-quiz__k">Подходящие занятия <span data-q-count></span></p>
+        <ul class="tp-quiz__cls" data-q-classes></ul>
+        <div class="tp-quiz__nav">
+          <button type="button" class="tp-btn tp-btn--dark-ghost" data-quiz-reset>Пройти заново</button>
+          <a class="tp-btn tp-btn--dark" data-q-plan href={url('demos/fitness/#plans')}>Абонемент</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

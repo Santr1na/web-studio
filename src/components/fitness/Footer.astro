@@ -1,0 +1,24 @@
+---
+import Logo from './Logo.astro';
+import { club } from '../../data/fitness';
+import { url } from '../../utils/url';
+---
+<footer class="tp-foot">
+  <div class="tp-wrap tp-foot__grid">
+    <div class="tp-foot__big" aria-hidden="true">Темп</div>
+    <div class="tp-foot__col">
+      <Logo />
+      <p>«Темп» — вымышленный фитнес-клуб. Демонстрационный сайт: тренеры, цены и расписание не настоящие, формы ничего не отправляют.</p>
+    </div>
+    <address class="tp-foot__col">
+      <p>{club.address}<br /><span class="tp-mute">город не указан, адрес вымышлен</span></p>
+      <p>{club.hours}</p>
+      <p><a href={club.phoneHref}>{club.phone}</a> <span class="tp-mute">демо</span></p>
+    </address>
+    <p class="tp-foot__col"><a href={url('demos/fitness/')}>Наверх</a></p>
+  </div>
+</footer>
+<div class="tp-mcta">
+  <a class="tp-btn tp-btn--lime tp-btn--full" href={url('demos/fitness/#trial')}>Пробное занятие</a>
+  <a class="tp-mcta__s" href={url('demos/fitness/#schedule')}>Расписание</a>
+</div>

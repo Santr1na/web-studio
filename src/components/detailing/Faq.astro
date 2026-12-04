@@ -1,0 +1,17 @@
+---
+import { faq } from '../../data/detailing';
+---
+<section class="lg-section lg-faq" aria-labelledby="lg-faq-h">
+  <div class="lg-faq__head">
+    <h2 id="lg-faq-h">Вопросы перед записью</h2>
+    <p>Если ответа нет — спросите при осмотре или в комментарии к записи.</p>
+  </div>
+  <div class="lg-faq__list">
+    {faq.map((f, i) => (
+      <details class="lg-faq__item" open={i === 0}>
+        <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

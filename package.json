@@ -1,0 +1,48 @@
+{
+  "name": "web-studio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Santrina Studio — портфолио веб-разработчика и коллекция демонстрационных сайтов для бизнеса",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "dev": "node node_modules/astro/bin/astro.mjs dev",
+    "build": "node node_modules/astro/bin/astro.mjs build",
+    "preview": "node node_modules/astro/bin/astro.mjs preview",
+    "check": "node node_modules/astro/bin/astro.mjs check",
+    "astro": "node node_modules/astro/bin/astro.mjs",
+    "test": "node node_modules/@playwright/test/cli.js test",
+    "test:ui": "node node_modules/@playwright/test/cli.js test --ui",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/commissioner": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/dela-gothic-one": "^5.3.0",
+    "@fontsource/exo-2": "^5.3.0",
+    "@fontsource/geologica": "^5.3.0",
+    "@fontsource/golos-text": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/jost": "^5.3.0",
+    "@fontsource/literata": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/onest": "^5.3.1",
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@fontsource/rubik": "^5.3.0",
+    "@fontsource/tektur": "^5.3.0",
+    "@fontsource/tenor-sans": "^5.3.0",
+    "@fontsource/unbounded": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^6.0.3"
+  }
+}

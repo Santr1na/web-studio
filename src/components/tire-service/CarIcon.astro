@@ -1,0 +1,16 @@
+---
+/** Силуэты типов авто — плоские, как пиктограммы на указателях. */
+interface Props { type: 'car' | 'crossover' | 'suv' | 'van' }
+const { type } = Astro.props;
+const body = {
+  car: 'M6 34v-8l10-3 14-10h34l16 10 22 3 6 4v4z',
+  crossover: 'M6 34v-10l10-3 14-11h40l14 10 18 3 6 4v7z',
+  suv: 'M6 34V14l4-6h52l12 12 26 3 4 4v7z',
+  van: 'M6 34V6h70l18 14 16 3v11z',
+}[type];
+---
+<svg class="ts-car" viewBox="0 0 120 46" width="96" height="37" aria-hidden="true">
+  <path d={body} fill="currentColor" />
+  <circle cx="30" cy="35" r="8" fill="currentColor" stroke="var(--car-bg, #fff)" stroke-width="3" />
+  <circle cx="92" cy="35" r="8" fill="currentColor" stroke="var(--car-bg, #fff)" stroke-width="3" />
+</svg>

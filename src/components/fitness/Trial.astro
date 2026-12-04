@@ -1,0 +1,45 @@
+---
+import { workouts, tods } from '../../data/fitness';
+---
+<section class="tp-sec tp-sec--black tp-trial" id="trial" aria-labelledby="tp-trial-h">
+  <div class="tp-wrap tp-trial__grid">
+    <div class="tp-trial__side">
+      <h2 id="tp-trial-h" class="tp-h2">Пробное<br /><span class="tp-outline">занятие</span></h2>
+      <p>Выберите направление и удобный день. Администратор перезвонит, подтвердит время и расскажет, что взять с собой.</p>
+      <p class="tp-trial__note">Первое занятие в демо-клубе бесплатное. Это пример условий, а не оферта.</p>
+    </div>
+    <form class="tp-form tp-trial__form" data-demo-form>
+      <div class="tp-f field">
+        <label for="tr-workout">Направление</label>
+        <select id="tr-workout" name="workout" required data-summary="Направление">
+          <option value="">Выберите</option>
+          {workouts.map((w) => <option value={w.name} data-label={w.name}>{w.name}</option>)}
+          <option value="Тренажёрный зал с тренером">Тренажёрный зал с тренером</option>
+        </select>
+      </div>
+      <fieldset class="tp-f field">
+        <legend>День</legend>
+        <div class="tp-dates" data-date-strip data-name="date" data-days="10"></div>
+      </fieldset>
+      <fieldset class="tp-f field">
+        <legend>Время суток</legend>
+        <div class="tp-seg">
+          {tods.map((t, i) => <label><input type="radio" name="tod" value={t.label} required={i === 0} data-summary="Время" /><span>{t.label}<small>{t.range}</small></span></label>)}
+        </div>
+      </fieldset>
+      <div class="tp-f2">
+        <div class="tp-f field">
+          <label for="tr-name">Имя</label>
+          <input id="tr-name" name="name" required autocomplete="given-name" data-summary="Имя" />
+        </div>
+        <div class="tp-f field">
+          <label for="tr-phone">Телефон</label>
+          <input id="tr-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern="[\+\d\s\-\(\)]{10,20}" placeholder="+7 (900) 000-00-00" data-summary="Телефон" />
+        </div>
+      </div>
+      <label class="tp-check field"><input type="checkbox" name="consent" required /><span>Согласен на обработку данных для связи</span></label>
+      <button type="submit" class="tp-btn tp-btn--lime tp-btn--lg tp-btn--full">Записаться на пробное</button>
+      <div class="tp-result" data-demo-result hidden data-title="Заявка на пробное готова"></div>
+    </form>
+  </div>
+</section>

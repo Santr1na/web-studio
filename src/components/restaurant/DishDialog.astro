@@ -1,0 +1,69 @@
+---
+/** Карточка блюда в <dialog>. Данные блюд — JSON в странице, фото — оптимизированные через getImage. */
+import { getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { dishes, categories, tags } from '../../data/restaurant';
+import { url } from '../../utils/url';
+const img = siteImages('restaurant');
+const data = await Promise.all(dishes.map(async (d) => {
+  const pic = d.image ? await getImage({ src: img[d.image], width: 900, format: 'webp' }) : null;
+  return { ...d, cat: categories.find((c) => c.id === d.cat)?.name ?? '', img: pic?.src ?? null, tagLabels: d.tags.map((t) => tags[t].label) };
+}));
+---
+<dialog class="zl-dialog" aria-labelledby="zl-dialog-title">
+  <div class="zl-dialog__in">
+    <figure class="zl-dialog__fig" hidden><img alt="" width="900" height="600" /><figcaption>Иллюстрация, подача в ресторане может отличаться</figcaption></figure>
+    <div class="zl-dialog__body">
+      <p class="zl-label" data-d="cat"></p>
+      <h2 id="zl-dialog-title" class="zl-dialog__title" data-d="name"></h2>
+      <p class="zl-dialog__desc" data-d="desc"></p>
+      <dl class="zl-dialog__spec">
+        <div><dt>Состав</dt><dd data-d="composition"></dd></div>
+        <div><dt>Выход</dt><dd data-d="weight"></dd></div>
+        <div><dt>Аллергены</dt><dd data-d="allergens"></dd></div>
+        <div data-d-wrap="tags"><dt>Метки</dt><dd data-d="tags"></dd></div>
+      </dl>
+      <p class="zl-dialog__price"><span data-d="price"></span> <small>демо-цена</small></p>
+      <div class="zl-dialog__actions">
+        <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')} data-dialog-reserve>Забронировать стол</a>
+        <button type="button" class="zl-btn zl-btn--ghost" data-dialog-close>Закрыть</button>
+      </div>
+    </div>
+    <button type="button" class="zl-dialog__x" data-dialog-close aria-label="Закрыть карточку блюда">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" /></svg>
+    </button>
+  </div>
+</dialog>
+<script type="application/json" id="zl-dishes" set:html={JSON.stringify(data)} />
+<script>
+  import { money } from '../../utils/format';
+  type D = { id: string; name: string; desc: string; composition: string; weight: string; price: number; allergens: string[]; cat: string; img: string | null; tagLabels: string[] };
+  const list: D[] = JSON.parse(document.getElementById('zl-dishes')?.textContent || '[]');
+  const dlg = document.querySelector<HTMLDialogElement>('.zl-dialog');
+  let opener: HTMLElement | null = null;
+  if (dlg) {
+    const set = (k: string, v: string) => { const el = dlg.querySelector(`[data-d="${k}"]`); if (el) el.textContent = v; };
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-dish]');
+      if (!btn) return;
+      const d = list.find((x) => x.id === btn.dataset.dish);
+      if (!d) return;
+      opener = btn;
+      set('cat', d.cat); set('name', d.name); set('desc', d.desc); set('composition', d.composition);
+      set('weight', d.weight); set('allergens', d.allergens.length ? d.allergens.join(', ') : 'не содержит основных аллергенов');
+      set('tags', d.tagLabels.join(', '));
+      (dlg.querySelector('[data-d-wrap="tags"]') as HTMLElement).hidden = !d.tagLabels.length;
+      set('price', money(d.price));
+      const fig = dlg.querySelector<HTMLElement>('.zl-dialog__fig')!;
+      const im = fig.querySelector('img')!;
+      fig.hidden = !d.img;
+      if (d.img) { im.src = d.img; im.alt = d.name; }
+      dlg.classList.toggle('has-img', !!d.img);
+      dlg.showModal();
+    });
+    dlg.querySelectorAll('[data-dialog-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.querySelector('[data-dialog-reserve]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => opener?.focus());
+  }
+</script>

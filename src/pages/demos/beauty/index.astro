@@ -1,0 +1,72 @@
+---
+import '@fontsource/playfair-display/cyrillic-400.css';
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/cyrillic-500.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/playfair-display/cyrillic-400-italic.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource/jost/cyrillic-300.css';
+import '@fontsource/jost/latin-300.css';
+import '@fontsource/jost/cyrillic-400.css';
+import '@fontsource/jost/latin-400.css';
+import '@fontsource/jost/cyrillic-500.css';
+import '@fontsource/jost/latin-500.css';
+import '../../../styles/beauty.css';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/beauty/Header.astro';
+import Cover from '../../../components/beauty/Cover.astro';
+import Chapters from '../../../components/beauty/Chapters.astro';
+import Masters from '../../../components/beauty/Masters.astro';
+import Gallery from '../../../components/beauty/Gallery.astro';
+import Booking from '../../../components/beauty/Booking.astro';
+import Faq from '../../../components/beauty/Faq.astro';
+import Contacts from '../../../components/beauty/Contacts.astro';
+import Footer from '../../../components/beauty/Footer.astro';
+import { url } from '../../../utils/url';
+---
+<DemoLayout
+  slug="beauty"
+  title="Охра — салон красоты"
+  description="Волосы, ногти, лицо, брови и макияж. Прайс с длительностью, мастера и пошаговая онлайн-запись. Демонстрационный сайт."
+  themeColor="#F3EEE4"
+  bodyClass="site-beauty"
+>
+  <a class="ob-skip" href={url('#main')}>К содержанию</a>
+  <Header />
+  <main id="main">
+    <Cover />
+    <Chapters />
+    <Masters />
+    <Gallery />
+    <Booking />
+    <Faq />
+    <Contacts />
+  </main>
+  <Footer />
+  <div class="ob-dock" data-dock>
+    <a class="ob-btn ob-btn--fill" href={url('#booking')} data-book-open>Записаться</a>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNav } from '../../../scripts/nav';
+  import { initFilters } from '../../../scripts/filter';
+  import { initLightbox } from '../../../scripts/lightbox';
+  initNav();
+  initFilters();
+  initLightbox();
+
+  // Шахматный сдвиг карточек мастеров отключается, когда список отфильтрован
+  const root = document.querySelector<HTMLElement>('#masters');
+  root?.addEventListener('filter:change', (e) => {
+    const { state } = (e as CustomEvent<{ state: Record<string, string> }>).detail;
+    root.classList.toggle('is-filtered', state.spec !== 'all');
+  });
+
+  // Мобильная кнопка записи прячется, когда форма уже на экране
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const book = document.getElementById('booking');
+  if (dock && book && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => dock.classList.toggle('is-away', e.isIntersecting), { threshold: 0.05 }).observe(book);
+  }
+</script>

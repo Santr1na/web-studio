@@ -1,0 +1,116 @@
+---
+import '@fontsource/unbounded/cyrillic-500.css';
+import '@fontsource/unbounded/latin-500.css';
+import '@fontsource/unbounded/cyrillic-600.css';
+import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/onest/cyrillic-400.css';
+import '@fontsource/onest/latin-400.css';
+import '@fontsource/onest/cyrillic-500.css';
+import '@fontsource/onest/latin-500.css';
+import '@fontsource/onest/cyrillic-600.css';
+import '@fontsource/onest/latin-600.css';
+import '../styles/portfolio.css';
+import BaseHead from '../components/shared/BaseHead.astro';
+import { studio } from '../data/site';
+import { projects, categories } from '../data/projects';
+import { url } from '../utils/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  /** активный пункт меню */
+  current?: 'work' | 'services' | 'about' | 'contact';
+}
+const { title, description = studio.description, ogImage = 'og/portfolio.jpg', current } = Astro.props;
+const fullTitle = title ? `${title} — ${studio.name}` : `${studio.name} — сайты для бизнеса`;
+const nav = [
+  { key: 'work', label: 'Работы', href: url('projects/') },
+  { key: 'services', label: 'Услуги', href: url('services/') },
+  { key: 'about', label: 'Обо мне', href: url('about/') },
+  { key: 'contact', label: 'Контакты', href: url('contact/') },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <BaseHead title={fullTitle} description={description} ogImage={ogImage} themeColor="#F1F1ED" siteName={studio.name} />
+  </head>
+  <body class="site-portfolio">
+    <a class="pf-skip" href="#main">Перейти к содержанию</a>
+    <header class="pf-header">
+      <div class="pf-wrap pf-header__in">
+        <a class="pf-logo" href={url('/')} aria-label={`${studio.name} — на главную`}>
+          <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M27 12.5c-1.6-1.6-4-2.5-6.6-2.5-4 0-6.9 2.1-6.9 5.3 0 7 13.6 3.6 13.6 10.1 0 3.2-3 5.1-7 5.1-3 0-5.6-1.1-7.3-3" fill="none" stroke="currentColor" stroke-width="2.6" />
+            <rect x="29" y="27" width="5" height="5" fill="var(--pf-blue)" />
+          </svg>
+          <span>{studio.shortName}<small>Studio</small></span>
+        </a>
+        <nav class="pf-nav" aria-label="Основное меню">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <button class="pf-burger" type="button" data-nav-toggle aria-controls="pf-menu" aria-expanded="false">
+          <span class="pf-burger__lines" aria-hidden="true"></span><span class="pf-visually-hidden">Меню</span>
+        </button>
+      </div>
+      <div class="pf-menu" id="pf-menu" data-open="false">
+        <nav aria-label="Мобильное меню">
+          <ul>
+            <li><a href={url('/')}>Главная</a></li>
+            {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <p class="pf-menu__note">Восемь демонстрационных сайтов для разных отраслей — все работают и открываются по ссылке.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="pf-footer">
+      <div class="pf-wrap pf-footer__grid">
+        <div class="pf-footer__brand">
+          <p class="pf-footer__name">{studio.name}</p>
+          <p>Независимая веб-разработка: {studio.author}. Дизайн, вёрстка и запуск сайтов для малого и среднего бизнеса.</p>
+        </div>
+        <nav aria-label="Разделы">
+          <p class="pf-footer__h">Разделы</p>
+          <ul>
+            <li><a href={url('/')}>Главная</a></li>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="Проекты">
+          <p class="pf-footer__h">Демо-проекты</p>
+          <ul class="pf-footer__projects">
+            {projects.map((p) => <li><a href={url(`projects/${p.slug}/`)}>{p.name}</a> <span>{categories[p.category]}</span></li>)}
+          </ul>
+        </nav>
+        <div>
+          <p class="pf-footer__h">Связь</p>
+          <ul>
+            {studio.contacts.email && <li><a href={`mailto:${studio.contacts.email}`}>{studio.contacts.email}</a></li>}
+            {studio.contacts.telegram && <li><a href={`https://t.me/${studio.contacts.telegram}`} rel="noopener">Telegram</a></li>}
+            {studio.contacts.phone && <li><a href={`tel:${studio.contacts.phone.replace(/[^\d+]/g, '')}`}>{studio.contacts.phone}</a></li>}
+            {studio.contacts.github && <li><a href={studio.contacts.github} rel="noopener">GitHub</a></li>}
+            <li><a href={url('contact/')}>Обсудить проект</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pf-wrap pf-footer__legal">
+        <p>Все компании в портфолио вымышлены, а сайты — демонстрационные концепты: цены, сотрудники и адреса придуманы, формы ничего не отправляют. Фотографии — стоковые, по лицензии Unsplash.</p>
+        <p>© {year} {studio.name}</p>
+      </div>
+    </footer>
+    <script>
+      import { initNav } from '../scripts/nav';
+      initNav();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+import '@fontsource/geologica/cyrillic-400.css';
+import '@fontsource/geologica/latin-400.css';
+import '@fontsource/geologica/cyrillic-600.css';
+import '@fontsource/geologica/latin-600.css';
+import '@fontsource/geologica/cyrillic-700.css';
+import '@fontsource/geologica/latin-700.css';
+import '@fontsource/ibm-plex-mono/cyrillic-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/cyrillic-500.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../../../styles/auto-service.css';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/auto-service/Header.astro';
+import Hero from '../../../components/auto-service/Hero.astro';
+import Catalog from '../../../components/auto-service/Catalog.astro';
+import PriceList from '../../../components/auto-service/PriceList.astro';
+import Process from '../../../components/auto-service/Process.astro';
+import RequestForm from '../../../components/auto-service/RequestForm.astro';
+import Gallery from '../../../components/auto-service/Gallery.astro';
+import Faq from '../../../components/auto-service/Faq.astro';
+import Contacts from '../../../components/auto-service/Contacts.astro';
+import Footer from '../../../components/auto-service/Footer.astro';
+import MobileBar from '../../../components/auto-service/MobileBar.astro';
+import SearchPalette from '../../../components/auto-service/SearchPalette.astro';
+---
+<DemoLayout
+  slug="auto-service"
+  title="Кардан — технический центр. Прайс с нормо-часами и смета онлайн"
+  description="Демонстрационный сайт автосервиса: 40 работ с кодами и нормами времени, смета с учётом класса автомобиля, заявка на ремонт."
+  themeColor="#EDEEE9"
+  bodyClass="site-auto-service"
+>
+  <a class="as-skip" href="#main">К содержанию</a>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Catalog />
+    <PriceList />
+    <Process />
+    <RequestForm />
+    <Gallery />
+    <Faq />
+    <Contacts />
+  </main>
+  <Footer />
+  <MobileBar />
+  <SearchPalette />
+</DemoLayout>
+
+<script>
+  import '../../../components/auto-service/app';
+</script>

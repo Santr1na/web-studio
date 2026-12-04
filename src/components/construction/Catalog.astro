@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { money } from '../../utils/format';
+import { houses, techs, floorsLabel, areaRanges, areaKey, housePriceFrom, type TechKey, type FloorsKey, type AreaKey } from '../../data/construction';
+const img = siteImages('construction');
+const groups: { key: string; title: string; opts: [string, string][] }[] = [
+  { key: 'area', title: 'Площадь', opts: (Object.keys(areaRanges) as AreaKey[]).map((k) => [k, areaRanges[k].label]) },
+  { key: 'floors', title: 'Этажность', opts: (Object.keys(floorsLabel) as FloorsKey[]).map((k) => [k, floorsLabel[k]]) },
+  { key: 'tech', title: 'Технология', opts: (Object.keys(techs) as TechKey[]).map((k) => [k, techs[k].label]) },
+];
+---
+<div class="rf-catalog" data-filter-root>
+  <aside class="rf-filters" aria-label="Фильтры каталога">
+    {groups.map((g) => (
+      <div class="rf-filters__group" role="group" aria-label={g.title}>
+        <p class="rf-filters__title">{g.title}</p>
+        <div class="rf-filters__opts">
+          <button type="button" data-filter-btn data-group={g.key} data-value="all" aria-pressed="true">Все</button>
+          {g.opts.map(([v, l]) => <button type="button" data-filter-btn data-group={g.key} data-value={v} aria-pressed="false">{l}</button>)}
+        </div>
+      </div>
+    ))}
+    <p class="rf-filters__count" aria-live="polite">Подходит проектов: <b data-filter-count>{houses.length}</b> из {houses.length}</p>
+  </aside>
+  <div class="rf-plates">
+    {houses.map((h, i) => (
+      <article class="rf-plate" data-filter-item data-area={areaKey(h.area)} data-floors={h.floors} data-tech={h.tech} data-search={h.name}>
+        <a class="rf-plate__link" href={url(`demos/construction/houses/${h.slug}/`)}>
+          <figure>
+            <Image src={img[h.images[0]]} widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 36vw" alt={`Дом в стиле проекта «${h.name}»: стоковая иллюстрация`} loading="lazy" />
+            <figcaption>Иллюстрация. Проект «{h.name}», {h.area} м²</figcaption>
+          </figure>
+          <p class="rf-plate__no">Проект {String(i + 1).padStart(2, '0')}</p>
+          <h3 class="rf-plate__name">{h.name}</h3>
+        </a>
+        <dl class="rf-plate__spec">
+          <div><dt>Площадь</dt><dd>{h.area} м²</dd></div>
+          <div><dt>Этажность</dt><dd>{floorsLabel[h.floors]}</dd></div>
+          <div><dt>Технология</dt><dd>{techs[h.tech].short}</dd></div>
+          <div><dt>Спальни</dt><dd>{h.bedrooms}</dd></div>
+        </dl>
+        <p class="rf-plate__price">Тёплый контур от <b>{money(housePriceFrom(h))}</b></p>
+      </article>
+    ))}
+    <div class="rf-empty" data-filter-empty hidden>
+      <p class="rf-empty__title">Готового проекта с такими параметрами нет</p>
+      <p>Это нормально: большинство домов мы проектируем под участок. Снимите один из фильтров или посчитайте бюджет своего дома.</p>
+      <div class="rf-empty__actions">
+        <button type="button" class="rf-btn rf-btn--line" data-filter-reset>Сбросить фильтры</button>
+        <a class="rf-btn rf-btn--moss" href={url('demos/construction/#calc')}>Рассчитать свой дом</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { initFilters } from '../../scripts/filter';
+  const root = document.querySelector<HTMLElement>('.rf-catalog')!;
+  // шахматный сдвиг второй колонки считаем по видимым карточкам
+  root.addEventListener('filter:change', () => {
+    [...root.querySelectorAll<HTMLElement>('[data-filter-item]:not([hidden])')].forEach((el, i) => (el.dataset.pos = i % 2 ? 'odd' : 'even'));
+  });
+  initFilters(root.parentElement!);
+  root.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
+    root.querySelectorAll<HTMLButtonElement>('[data-filter-btn][data-value="all"]').forEach((b) => b.click());
+  });
+</script>

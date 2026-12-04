@@ -1,0 +1,28 @@
+---
+import { works, categories, basePrice } from '../../data/auto-service';
+import { money } from '../../utils/format';
+---
+<dialog class="as-pal" id="as-palette" aria-labelledby="as-pal-h">
+  <div class="as-pal__box">
+    <h2 id="as-pal-h" class="as-sr">Поиск работ</h2>
+    <div class="as-pal__in">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      <label class="as-sr" for="as-pal-q">Работа, код или симптом</label>
+      <input id="as-pal-q" type="search" placeholder="Работа, код или симптом" autocomplete="off" role="combobox" aria-controls="as-pal-list" aria-expanded="true" aria-autocomplete="list" />
+      <button type="button" class="as-pal__esc" data-palette-close>Esc</button>
+    </div>
+    <ul class="as-pal__list" id="as-pal-list" role="listbox" aria-label="Результаты">
+      {works.map((w) => (
+        <li role="option" aria-selected="false" id={`pal-${w.code}`} data-pal-item={w.code}
+          data-search={`${w.code} ${w.name} ${w.kw ?? ''} ${categories.find((c) => c.id === w.cat)!.name}`}>
+          <code>{w.code}</code>
+          <span class="as-pal__name">{w.name}</span>
+          <span class="as-pal__pr">{money(basePrice(w))}</span>
+          <span class="as-pal__st" data-pal-state></span>
+        </li>
+      ))}
+    </ul>
+    <p class="as-pal__empty" data-pal-empty hidden>Ничего не нашлось. Попробуйте другое слово или опишите проблему в заявке.</p>
+    <p class="as-pal__foot"><kbd>↑</kbd><kbd>↓</kbd> выбор · <kbd>Enter</kbd> добавить в смету · <kbd>Esc</kbd> закрыть</p>
+  </div>
+</dialog>

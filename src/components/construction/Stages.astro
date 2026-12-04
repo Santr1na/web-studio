@@ -1,0 +1,30 @@
+---
+/** Этапы как диаграмма Ганта: полосы на общей шкале недель (ориентировочно, для дома ~150 м²). */
+import { stages } from '../../data/construction';
+// [начало, длительность] в неделях — ориентир для типового проекта
+const plan: [number, number][] = [[0, 2], [2, 4], [6, 6], [12, 5], [17, 14], [27, 7], [34, 10]];
+const total = 44;
+const months = Array.from({ length: 11 }, (_, i) => i);
+---
+<div class="rf-gantt">
+  <div class="rf-gantt__scale" aria-hidden="true">
+    <span class="rf-gantt__scale-l">Месяцы</span>
+    <div class="rf-gantt__ticks">{months.filter((m) => m % 2 === 0).map((m) => <span style={`left:${(m * 4 / total) * 100}%`}>{m === 0 ? '0' : m}</span>)}</div>
+  </div>
+  <ol class="rf-gantt__rows">
+    {stages.map((s, i) => (
+      <li class="rf-gantt__row">
+        <div class="rf-gantt__text">
+          <p class="rf-gantt__n">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{s.title}</h3>
+          <p class="rf-gantt__time">{s.time}</p>
+          <p class="rf-gantt__desc">{s.text}</p>
+        </div>
+        <div class="rf-gantt__track" aria-hidden="true">
+          <span class="rf-gantt__bar" style={`left:${(plan[i][0] / total) * 100}%;width:${(plan[i][1] / total) * 100}%`}></span>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="rf-note">Шкала — ориентир для дома около 150 м² из газобетона с отделкой white box. Точный график — в смете после эскиза.</p>
+</div>

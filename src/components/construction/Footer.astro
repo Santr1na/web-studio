@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { bureau, houses } from '../../data/construction';
+---
+<footer class="rf-footer">
+  <div class="rf-wrap rf-footer__in">
+    <div><Logo /><p class="rf-footer__desc">{bureau.descriptor}.</p></div>
+    <nav aria-label="Проекты в подвале">
+      <p class="rf-footer__h">Проекты</p>
+      <ul>{houses.map((h) => <li><a href={url(`demos/construction/houses/${h.slug}/`)}>{h.name}, {h.area} м²</a></li>)}</ul>
+    </nav>
+    <div>
+      <p class="rf-footer__h">Контакты</p>
+      <p>{bureau.address}<br />{bureau.hours}<br /><a href={bureau.phoneHref}>{bureau.phone}</a> (демо)</p>
+    </div>
+    <p class="rf-footer__legal">Демонстрационный сайт. Бюро «Рельеф», проекты, цены и сроки вымышлены. Все фотографии — стоковые иллюстрации и не являются объектами, построенными бюро. Формы ничего не отправляют.</p>
+  </div>
+</footer>

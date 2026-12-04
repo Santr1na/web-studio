@@ -1,0 +1,31 @@
+---
+/** Схема проезда: вымышленные улицы безымянного города. */
+---
+<figure class="zl-map">
+  <svg viewBox="0 0 600 420" role="img" aria-labelledby="zl-map-t zl-map-d">
+    <title id="zl-map-t">Схема проезда к ресторану «Зола»</title>
+    <desc id="zl-map-d">Ресторан на улице Кузнечной, 14, вход со двора между Литейным переулком и набережной. Остановка «Кузнечный рынок» в двух минутах.</desc>
+    <rect width="600" height="420" class="m-bg" />
+    <path class="m-river" d="M-10 352 C 120 330, 210 380, 330 356 S 520 320, 610 338 L610 430 L-10 430Z" />
+    <g class="m-blocks">
+      <rect x="30" y="30" width="150" height="110" /><rect x="220" y="30" width="170" height="110" /><rect x="430" y="30" width="150" height="110" />
+      <rect x="30" y="180" width="150" height="110" /><rect x="220" y="180" width="170" height="110" /><rect x="430" y="180" width="150" height="110" />
+    </g>
+    <g class="m-street">
+      <path d="M0 160H600" /><path d="M200 0V330" /><path d="M410 0V330" /><path d="M0 310H600" />
+    </g>
+    <path class="m-walk" d="M120 160 V 226 H 300 V 236" />
+    <g class="m-label">
+      <text x="452" y="154">ул. Кузнечная</text>
+      <text x="206" y="100" transform="rotate(90 206 100)">Литейный пер.</text>
+      <text x="40" y="304">наб. Угольная</text>
+      <text x="30" y="404" class="m-river-l">река</text>
+    </g>
+    <g class="m-stop"><circle cx="120" cy="160" r="7" /><text x="40" y="200">ост. «Кузнечный рынок»</text></g>
+    <g class="m-pin" transform="translate(300 236)">
+      <circle r="22" class="m-pin__halo" /><circle r="9" />
+      <text x="0" y="-32" text-anchor="middle">Зола, вход со двора</text>
+    </g>
+  </svg>
+  <figcaption>Схема. Город и улицы вымышлены.</figcaption>
+</figure>

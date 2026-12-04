@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { money } from '../../utils/format';
+import { directions, services, formatMinutes } from '../../data/beauty';
+const img = siteImages('beauty');
+---
+<section class="ob-services" id="services" aria-labelledby="ob-services-h">
+  <div class="ob-sec-head">
+    <h2 id="ob-services-h">Услуги и цены</h2>
+    <p class="ob-sec-head__note">Пять глав — пять направлений. Цена указана полностью, с материалами; длительность — без учёта консультации.</p>
+  </div>
+
+  {directions.map((d, i) => {
+    const list = services.filter((s) => s.dir === d.id);
+    return (
+      <article class:list={['ob-ch', i % 2 ? 'ob-ch--flip' : '']} id={`ch-${d.id}`} aria-labelledby={`ob-ch-${d.id}`}>
+        <div class="ob-ch__media">
+          <span class="ob-ch__num" aria-hidden="true">{d.numeral}</span>
+          <figure class="ob-ch__main">
+            <Image src={img[d.photo]} alt={d.photoAlt} widths={[400, 640, 900]} sizes="(min-width: 1000px) 34vw, 90vw" />
+            <figcaption class="ob-vcap">Глава {d.numeral} — иллюстрация</figcaption>
+          </figure>
+          <figure class="ob-ch__detail">
+            <Image src={img[d.detail]} alt={d.detailAlt} widths={[240, 400, 560]} sizes="(min-width: 1000px) 16vw, 40vw" />
+          </figure>
+        </div>
+        <div class="ob-ch__body">
+          <h3 id={`ob-ch-${d.id}`}><span class="ob-ch__n">{d.numeral}.</span> {d.title}</h3>
+          <p class="ob-ch__lead">{d.lead}</p>
+          <ul class="ob-price">
+            {list.map((s) => (
+              <li class="ob-price__row">
+                <span class="ob-price__name">
+                  {s.title}
+                  {s.note && <small>{s.note}</small>}
+                </span>
+                <span class="ob-price__dots" aria-hidden="true"></span>
+                <span class="ob-price__time">{formatMinutes(s.minutes)}</span>
+                <span class="ob-price__sum">{s.byLength ? 'от ' : ''}{money(s.price)}</span>
+                <button type="button" class="ob-price__book" data-book-service={s.id} aria-label={`Записаться: ${s.title}`}>Записаться</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    );
+  })}
+</section>

@@ -1,0 +1,16 @@
+---
+import { faq } from '../../data/fitness';
+---
+<section class="tp-sec tp-sec--light tp-faq" id="faq" aria-labelledby="tp-faq-h">
+  <div class="tp-wrap tp-faq__grid">
+    <h2 id="tp-faq-h" class="tp-h2">Вопросы</h2>
+    <div class="tp-faq__list">
+      {faq.map((f, i) => (
+        <details class="tp-faq__it" open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

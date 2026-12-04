@@ -1,0 +1,131 @@
+---
+/**
+ * Схема вымышленного города: река, кольцевая, районы и 4 филиала.
+ * Булавки и строки списка — кнопки; выбор показывает карточку филиала.
+ */
+import Icon from './Icon.astro';
+import { url } from '../../utils/url';
+import { branches, brand } from '../../data/tire-service';
+const first = branches[0];
+const hours = (b: (typeof branches)[number]) => `${String(b.open).padStart(2, '0')}:00–${b.close}:00`;
+---
+<div class="ts-branches" data-branches>
+  <div class="ts-map">
+    <div class="ts-map__canvas">
+    <svg class="ts-map__svg" viewBox="0 0 1000 640" role="img" aria-labelledby="ts-map-title">
+      <title id="ts-map-title">Схема города с четырьмя филиалами: Северный, Заречный, Кольцевой, Южный</title>
+      <defs>
+        <pattern id="ts-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0v14" stroke="#D3D0C8" stroke-width="5" />
+        </pattern>
+      </defs>
+      <rect width="1000" height="640" fill="#EFEDE8" />
+      <!-- промзона -->
+      <path d="M40 40h300v170H40z" fill="url(#ts-hatch)" />
+      <!-- кварталы -->
+      <g fill="#E2DFD8">
+        <path d="M330 230h90v70h-90zM440 230h110v70H440zM330 320h90v80h-90zM440 320h110v80H440zM250 420h120v70H250zM390 420h130v70H390z" />
+        <path d="M720 120h90v80h-90zM830 120h120v80H830zM760 380h90v70h-90zM870 380h90v70h-90zM40 470h120v130H40z" />
+      </g>
+      <!-- парк -->
+      <path d="M240 240h70v150h-70z" fill="#DCDDD2" />
+      <!-- река -->
+      <path d="M590 -10C620 90 680 160 660 250S560 380 600 470 720 580 700 650" fill="none" stroke="#C5CDCB" stroke-width="54" />
+      <!-- улицы -->
+      <g stroke="#FFFFFF" stroke-width="9" fill="none">
+        <path d="M0 220h1000M0 410h1000M320 0v640M560 0v640M870 0v640M190 640 470 330 820 0" />
+      </g>
+      <!-- кольцевая -->
+      <ellipse cx="480" cy="330" rx="330" ry="255" fill="none" stroke="#1B1B1A" stroke-width="16" />
+      <ellipse cx="480" cy="330" rx="330" ry="255" fill="none" stroke="#FFD21F" stroke-width="2" stroke-dasharray="14 12" />
+      <!-- мосты -->
+      <g fill="#1B1B1A"><rect x="618" y="210" width="80" height="14" /><rect x="562" y="403" width="76" height="14" /></g>
+      <!-- подписи районов -->
+      <g class="ts-map__label">
+        <text x="60" y="120">ПРОМЗОНА</text>
+        <text x="780" y="250">ЗАРЕЧЬЕ</text>
+        <text x="350" y="275">ЦЕНТР</text>
+        <text x="270" y="600">ЮЖНЫЙ</text>
+        <text x="700" y="560" class="ts-map__label--river">р. Тихая</text>
+        <text x="830" y="610">КОЛЬЦЕВАЯ</text>
+      </g>
+    </svg>
+    {branches.map((b, i) => (
+      <button type="button" class="ts-pin" style={`left:${b.x / 10}%;top:${(b.y / 640) * 100}%`} data-branch-pin={b.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Филиал ${b.name}, ${b.address}`}>
+        <span class="ts-pin__n">{i + 1}</span><span class="ts-pin__name">{b.name}</span>
+      </button>
+    ))}
+    </div>
+    <p class="ts-map__note">Схема условная, город вымышленный</p>
+    <ul class="ts-map__legend" aria-label="Условные обозначения">
+      <li><i class="ts-lg-pin"></i>Филиал «Протектора»</li>
+      <li><i class="ts-lg-ring"></i>Кольцевая дорога</li>
+      <li><i class="ts-lg-river"></i>Река Тихая, 2 моста</li>
+      <li><i class="ts-lg-zone"></i>Промзона</li>
+    </ul>
+  </div>
+
+  <div class="ts-branches__side">
+    <ul class="ts-blist">
+      {branches.map((b, i) => (
+        <li>
+          <button type="button" class="ts-blist__btn" data-branch-item={b.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="ts-blist__n">{i + 1}</span>
+            <span class="ts-blist__txt"><b>{b.name}</b><span>{b.address}</span></span>
+            <span class="ts-blist__h">{hours(b)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <article class="ts-bcard" data-branch-card aria-live="polite">
+      <header class="ts-bcard__head">
+        <p class="ts-bcard__district" data-f="district">{first.district}</p>
+        <h3 data-f="name">Филиал {first.name}</h3>
+      </header>
+      <dl class="ts-bcard__facts">
+        <div class="ts-bcard__addr"><dt>Адрес</dt><dd data-f="address">{first.address}</dd></div>
+        <div><dt>Часы</dt><dd data-f="hours">ежедневно {hours(first)}</dd></div>
+        <div><dt>Постов</dt><dd data-f="posts">{first.posts}</dd></div>
+        <div class="ts-bcard__slot"><dt>Ближайшее окно</dt><dd data-f="slot">по расписанию филиала</dd></div>
+      </dl>
+      <ul class="ts-bcard__svc" data-f="services">{first.services.map((s) => <li>{s}</li>)}</ul>
+      <p class="ts-bcard__note" data-f="note">{first.note}</p>
+      <div class="ts-bcard__actions">
+        <a class="ts-btn ts-btn--yellow" data-f="book" href={url(`demos/tire-service/calculator/`) + `?branch=${first.id}#booking`}>Записаться сюда <Icon name="arrow" /></a>
+        <a class="ts-btn ts-btn--ghost" href={brand.phoneHref}>Позвонить</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+  import { branches, nearestSlot, dayWord } from '../../data/tire-service';
+  import { url } from '../../utils/url';
+  const root = document.querySelector<HTMLElement>('[data-branches]');
+  if (root) {
+    const card = root.querySelector<HTMLElement>('[data-branch-card]')!;
+    const f = (k: string) => card.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    const select = (id: string, focusCard = false) => {
+      const b = branches.find((x) => x.id === id);
+      if (!b) return;
+      root.querySelectorAll<HTMLButtonElement>('[data-branch-pin],[data-branch-item]').forEach((el) => {
+        el.setAttribute('aria-pressed', String((el.dataset.branchPin || el.dataset.branchItem) === id));
+      });
+      f('district').textContent = b.district;
+      f('name').textContent = `Филиал ${b.name}`;
+      f('address').textContent = b.address;
+      f('hours').textContent = `ежедневно ${String(b.open).padStart(2, '0')}:00–${b.close}:00`;
+      f('posts').textContent = String(b.posts);
+      f('services').innerHTML = b.services.map((s) => `<li>${s}</li>`).join('');
+      f('note').textContent = b.note;
+      const n = nearestSlot(new Date(), [b]);
+      f('slot').textContent = n ? `${dayWord(n.dayOffset)}, ${n.time}` : 'нет свободных окон';
+      (f('book') as HTMLAnchorElement).href = url(`demos/tire-service/calculator/`) + `?branch=${b.id}#booking`;
+      if (focusCard && matchMedia('(max-width: 900px)').matches) card.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-branch-pin]').forEach((b) => b.addEventListener('click', () => select(b.dataset.branchPin!, true)));
+    root.querySelectorAll<HTMLButtonElement>('[data-branch-item]').forEach((b) => b.addEventListener('click', () => select(b.dataset.branchItem!, true)));
+    select(branches[0].id);
+  }
+</script>

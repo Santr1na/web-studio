@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { workouts, schedule } from '../../data/fitness';
+const img = siteImages('fitness');
+const base = 'demos/fitness/';
+const byBpm = [...workouts].sort((a, b) => a.bpm - b.bpm);
+const ticker = workouts.map((w) => w.name);
+---
+<section class="tp-hero" aria-labelledby="tp-h1">
+  <div class="tp-hero__photo">
+    <Image src={img['squat-rack']} alt="Спортсменка держит штангу над головой у силовой рамы" widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 1024px) 48vw, 100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <div class="tp-hero__in">
+    <h1 id="tp-h1" class="tp-hero__h">
+      <span class="tp-hero__l1">Держи</span>
+      <span class="tp-hero__l2">темп</span>
+    </h1>
+    <div class="tp-hero__bottom">
+      <div class="tp-hero__copy">
+        <p class="tp-hero__lead">Фитнес-клуб с групповыми тренировками от йоги до HIIT. {schedule.length} занятий в неделю, запись в два касания, первое занятие — пробное.</p>
+        <div class="tp-hero__cta">
+          <a class="tp-btn tp-btn--lime tp-btn--lg" href={url(`${base}#trial`)}>Пробное занятие</a>
+          <a class="tp-btn tp-btn--ghost tp-btn--lg" href={url(`${base}#schedule`)}>Расписание недели</a>
+        </div>
+      </div>
+      <figure class="tp-eq" aria-labelledby="tp-eq-cap">
+        <ul class="tp-eq__bars">
+          {byBpm.map((w, i) => (
+            <li style={`--h:${((w.bpm - 40) / 130).toFixed(3)};--d:${i}`}>
+              <span class="tp-eq__bar" aria-hidden="true"></span>
+              <span class="tp-eq__n">{w.bpm}</span>
+              <span class="tp-eq__l">{w.name}</span>
+            </li>
+          ))}
+        </ul>
+        <figcaption id="tp-eq-cap">Темп плейлиста по направлениям, удары в минуту. Чем выше — тем интенсивнее.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="tp-ticker" aria-label="Направления клуба">
+  <div class="tp-ticker__track">
+    {[0, 1].map((k) => (
+      <ul class="tp-ticker__list" aria-hidden={k === 1 ? 'true' : undefined}>
+        {ticker.map((t) => <li>{t}<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 0h6L6 22H0z M18 0h4l-7 22h-4z" fill="currentColor" /></svg></li>)}
+      </ul>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,86 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import ProjectShot from '../../components/portfolio/ProjectShot.astro';
+import { projects, categories, nextProject, type Project } from '../../data/projects';
+import { screen } from '../../utils/images';
+import { url } from '../../utils/url';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const next = nextProject(p.slug);
+const hasFull = Boolean(screen(p.slug, 'full'));
+---
+<PortfolioLayout title={`${p.name} — ${p.niche}`} description={`${p.name}: ${p.summary}`} ogImage={`og/${p.slug}.jpg`} current="work">
+  <nav class="pf-wrap pf-crumbs" aria-label="Навигация"><a href={url('/')}>Главная</a> / <a href={url('projects/')}>Работы</a> / <span aria-current="page">{p.name}</span></nav>
+  <header class="pf-wrap pf-case-head">
+    <div>
+      <p class="pf-meta" style="margin-bottom: 14px">{categories[p.category]}, демонстрационный проект</p>
+      <h1 class="pf-display">{p.name}</h1>
+      <p class="pf-lede" style="margin-top: 18px">{p.niche}. {p.summary}</p>
+    </div>
+    <div class="pf-actions">
+      <a class="pf-btn" href={url(`demos/${p.slug}/`)}>Открыть сайт</a>
+      <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы</a>
+    </div>
+  </header>
+  <div class="pf-wrap"><a class="pf-case-hero" href={url(`demos/${p.slug}/`)} style="display:block" aria-label={`Открыть сайт ${p.name}`}><ProjectShot slug={p.slug} eager sizes="100vw" widths={[800, 1200, 1600, 2400]} /></a></div>
+
+  <section class="pf-wrap pf-case-body" aria-labelledby="concept">
+    <h2 id="concept">Концепция</h2>
+    <div>
+      <p>{p.concept}</p>
+      <dl class="pf-specs">
+        <div>
+          <dt>Что работает</dt>
+          <dd><ul>{p.features.map((f) => <li>{f}</li>)}</ul></dd>
+        </div>
+        <div>
+          <dt>Палитра</dt>
+          <dd class="pf-swatches">{p.palette.map((c) => <span class="pf-swatch"><i style={`background:${c.hex}`}></i>{c.name}<code>{c.hex}</code></span>)}</dd>
+        </div>
+        <div>
+          <dt>Типографика и стиль</dt>
+          <dd><ul>{p.fonts.map((f) => <li>{f}</li>)}<li>{p.direction}</li></ul></dd>
+        </div>
+      </dl>
+      {p.pages && (
+        <p style="margin-top: 32px; font-size: 1rem">Другие страницы демо: {p.pages.map((pg, i) => <>{i > 0 && ', '}<a class="pf-link" href={url(pg.path)}>{pg.title}</a></>)}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="pf-section pf-section--ink" aria-labelledby="screens">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="screens" class="pf-h2">Компьютер и телефон</h2>
+        <p class="pf-lede">Настоящие скриншоты сайта. Окна прокручиваются — можно посмотреть страницу целиком.</p>
+      </div>
+      <div class="pf-shots">
+        <figure>
+          <div class="pf-scrollshot" tabindex="0" role="region" aria-label="Страница целиком, версия для компьютера">
+            <ProjectShot slug={p.slug} kind={hasFull ? 'full' : 'desktop'} sizes="(max-width: 760px) 92vw, 62vw" widths={[800, 1200]} alt={`${p.name}: страница целиком, ширина 1440 пикселей`} />
+          </div>
+          <figcaption>Ширина 1440 px</figcaption>
+        </figure>
+        <figure>
+          <div class="pf-scrollshot pf-scrollshot--phone" tabindex="0" role="region" aria-label="Мобильная версия">
+            <ProjectShot slug={p.slug} kind={screen(p.slug, 'mobile-full') ? 'mobile-full' : 'mobile'} sizes="(max-width: 760px) 80vw, 28vw" widths={[390, 780]} />
+          </div>
+          <figcaption>Телефон, 390 px</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="pf-wrap">
+    <a class="pf-next" href={url(`projects/${next.slug}/`)}>
+      <div>
+        <p class="pf-meta" style="margin-bottom: 12px">Следующий проект</p>
+        <p class="pf-h2">{next.name}</p>
+        <p class="pf-muted" style="margin-top: 10px">{next.niche}</p>
+      </div>
+      <div class="pf-next__shot"><ProjectShot slug={next.slug} sizes="(max-width: 760px) 92vw, 45vw" widths={[640, 960]} alt="" /></div>
+    </a>
+  </div>
+</PortfolioLayout>

@@ -1,0 +1,91 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import { studio, hasDirectContact } from '../../data/site';
+const c = studio.contacts;
+const niches = ['Автосервис или шиномонтаж', 'Детейлинг', 'Ресторан или кафе', 'Салон красоты', 'Клиника', 'Строительство', 'Фитнес', 'Другое'];
+const needs = ['Новый сайт', 'Редизайн', 'Онлайн-запись', 'Калькулятор стоимости', 'Каталог', 'Telegram-бот', 'Поддержка'];
+const timing = ['Как можно скорее', 'В течение месяца', 'Пока присматриваюсь'];
+---
+<PortfolioLayout title="Контакты" description="Обсудить разработку сайта: соберите короткий бриф и отправьте удобным способом." current="contact">
+  <section class="pf-hero" aria-labelledby="t">
+    <div class="pf-wrap">
+      <div class="pf-section__head" style="margin-bottom: 48px">
+        <h1 id="t" class="pf-display">Обсудим ваш сайт</h1>
+        <p class="pf-lede">Отметьте, что нужно, — справа сразу соберётся текст сообщения. Скопируйте его и отправьте удобным способом. Форма ничего не отправляет сама и ничего не сохраняет.</p>
+      </div>
+      <div class="pf-brief">
+        <form data-brief onsubmit="return false">
+          <fieldset><legend>Сфера бизнеса</legend>
+            <div class="pf-options">{niches.map((n, i) => <label class="pf-option"><input type="radio" name="niche" value={n} checked={i === 0} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <fieldset><legend>Что нужно</legend>
+            <div class="pf-options">{needs.map((n, i) => <label class="pf-option"><input type="checkbox" name="need" value={n} checked={i === 0} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <fieldset><legend>Сроки</legend>
+            <div class="pf-options">{timing.map((n, i) => <label class="pf-option"><input type="radio" name="timing" value={n} checked={i === 1} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <div class="pf-field" style="margin-bottom: 20px">
+            <label for="site">Текущий сайт, если есть</label>
+            <input id="site" name="site" type="url" inputmode="url" placeholder="https://" autocomplete="url" />
+          </div>
+          <div class="pf-field">
+            <label for="about">Пара слов о задаче</label>
+            <textarea id="about" name="about" placeholder="Например: сеть из двух шиномонтажей, хотим онлайн-запись и понятный прайс"></textarea>
+          </div>
+        </form>
+        <aside class="pf-brief__out" aria-labelledby="brief-out">
+          <h2 id="brief-out">Ваше сообщение</h2>
+          <pre data-brief-text aria-live="polite"></pre>
+          <button class="pf-btn" type="button" data-brief-copy>Скопировать текст</button>
+          <p class="pf-brief__status" data-brief-status role="status"></p>
+          <p>Данные остаются в вашем браузере.</p>
+        </aside>
+      </div>
+
+      <h2 class="pf-h2" style="margin-top: clamp(64px, 8vw, 120px)">Куда написать</h2>
+      <div class="pf-contacts">
+        {c.email && <a href={`mailto:${c.email}`}>Почта<span>{c.email}</span></a>}
+        {c.telegram && <a href={`https://t.me/${c.telegram}`} rel="noopener">Telegram<span>@{c.telegram}</span></a>}
+        {c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>Телефон<span>{c.phone}</span></a>}
+        {c.github && <a href={c.github} rel="noopener">GitHub<span>{c.github.replace('https://', '')}</span></a>}
+      </div>
+      {!hasDirectContact() && (
+        <p class="pf-muted" style="margin-top: 20px; max-width: 40em">Почта и Telegram для заказов скоро появятся на этой странице. Пока посмотреть код проектов можно в профиле GitHub.</p>
+      )}
+    </div>
+  </section>
+</PortfolioLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-brief]')!;
+  const out = document.querySelector<HTMLElement>('[data-brief-text]')!;
+  const status = document.querySelector<HTMLElement>('[data-brief-status]')!;
+  const render = () => {
+    const d = new FormData(form);
+    const needs = d.getAll('need').join(', ').toLowerCase() || 'пока не определились';
+    const lines = [
+      'Здравствуйте!',
+      `Сфера: ${d.get('niche')}.`,
+      `Что нужно: ${needs}.`,
+      `Сроки: ${String(d.get('timing')).toLowerCase()}.`,
+    ];
+    const site = String(d.get('site') || '').trim();
+    if (site) lines.push(`Текущий сайт: ${site}`);
+    const about = String(d.get('about') || '').trim();
+    if (about) lines.push('', about);
+    out.textContent = lines.join('\n');
+    status.textContent = '';
+  };
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  render();
+  document.querySelector('[data-brief-copy]')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(out.textContent || '');
+      status.textContent = 'Текст скопирован.';
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(out);
+      const s = getSelection(); s?.removeAllRanges(); s?.addRange(r);
+      status.textContent = 'Не удалось скопировать автоматически — текст выделен, нажмите Ctrl+C.';
+    }
+  });
+</script>

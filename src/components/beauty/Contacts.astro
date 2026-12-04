@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { salon } from '../../data/beauty';
+const img = siteImages('beauty');
+---
+<section class="ob-contacts" id="contacts" aria-labelledby="ob-contacts-h">
+  <figure class="ob-contacts__img">
+    <Image src={img['salon-bw']} alt="Чёрно-белый снимок зала с креслами у больших окон" widths={[480, 800, 1200]} sizes="(min-width: 1000px) 50vw, 100vw" />
+    <figcaption class="ob-vcap">Иллюстрация — фотобанк</figcaption>
+  </figure>
+  <div class="ob-contacts__text">
+    <h2 id="ob-contacts-h">Как нас найти</h2>
+    <p class="ob-contacts__addr">{salon.address}</p>
+    <p class="ob-contacts__hint">{salon.hint}. Город и адрес вымышлены.</p>
+    <dl class="ob-contacts__dl">
+      <div><dt>Часы</dt><dd>{salon.hours}</dd></div>
+      <div><dt>Телефон</dt><dd><a href={salon.phoneHref}>{salon.phone}</a> <span>демо-номер</span></dd></div>
+      <div><dt>Оплата</dt><dd>Картой или наличными после визита</dd></div>
+    </dl>
+    <a class="ob-btn" href={url('#booking')} data-book-open>Записаться</a>
+  </div>
+</section>

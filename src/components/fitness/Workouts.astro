@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { workouts, groups, levels, levelOf, schedule } from '../../data/fitness';
+import { plural } from '../../utils/format';
+import Bpm from './Bpm.astro';
+const img = siteImages('fitness');
+---
+<section class="tp-sec tp-sec--light tp-wo" id="workouts" aria-labelledby="tp-wo-h" data-filter-root>
+  <div class="tp-wrap">
+    <div class="tp-sh">
+      <h2 id="tp-wo-h" class="tp-h2">Восемь<br />направлений</h2>
+      <p>Выберите по ощущениям: спокойный темп, средний или на пределе. Цифра рядом с названием — темп музыки на занятии.</p>
+    </div>
+    <div class="tp-filters">
+      <div class="tp-fgroup" role="group" aria-label="Тип нагрузки">
+        <span class="tp-fgroup__l">Нагрузка</span>
+        <button type="button" class="tp-chip" data-filter-btn data-group="group" data-value="all" aria-pressed="true">Все</button>
+        {groups.map((g) => <button type="button" class="tp-chip" data-filter-btn data-group="group" data-value={g.id} aria-pressed="false">{g.label}</button>)}
+      </div>
+      <div class="tp-fgroup" role="group" aria-label="Интенсивность">
+        <span class="tp-fgroup__l">Интенсивность</span>
+        <button type="button" class="tp-chip" data-filter-btn data-group="level" data-value="all" aria-pressed="true">Любая</button>
+        {levels.map((l) => <button type="button" class="tp-chip" data-filter-btn data-group="level" data-value={l.id} aria-pressed="false">{l.label}</button>)}
+      </div>
+    </div>
+    <ul class="tp-wo__list">
+      {workouts.map((w) => {
+        const n = schedule.filter((e) => e.workout === w.id).length;
+        return (
+          <li class="tp-wo__row" data-filter-item data-group={w.group} data-level={levelOf(w.intensity)} data-workout={w.id}>
+            <div class="tp-wo__ph" aria-hidden="true">
+              <Image src={img[w.photo]} alt="" widths={[240, 400]} sizes="160px" loading="lazy" />
+            </div>
+            <h3 class="tp-wo__name">{w.name}</h3>
+            <Bpm intensity={w.intensity} bpm={w.bpm} />
+            <p class="tp-wo__desc">{w.desc}</p>
+            <p class="tp-wo__meta"><b>{w.duration} мин</b> {w.studio},<br /> {n} {plural(n, ['занятие', 'занятия', 'занятий'])} в неделю</p>
+            <a class="tp-wo__go" href={url('demos/fitness/#schedule')} data-show-workout={w.id}>В расписании<span class="tp-sr">: {w.name}</span></a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="tp-empty" data-filter-empty hidden>Нет направлений с такой комбинацией. Сбросьте один из фильтров.</p>
+  </div>
+</section>

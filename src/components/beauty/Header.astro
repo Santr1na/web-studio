@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { salon } from '../../data/beauty';
+const items = [
+  { id: 'services', label: 'Услуги и цены' },
+  { id: 'masters', label: 'Мастера' },
+  { id: 'works', label: 'Работы' },
+  { id: 'faq', label: 'Вопросы' },
+  { id: 'contacts', label: 'Контакты' },
+];
+---
+<header class="ob-head">
+  <div class="ob-head__bar">
+    <a class="ob-head__home" href={url('demos/beauty/')} aria-label="Охра — на главную демо"><Logo /></a>
+    <nav class="ob-nav" aria-label="Разделы">
+      <ul>{items.map((it) => <li><a href={url(`#${it.id}`)}>{it.label}</a></li>)}</ul>
+    </nav>
+    <a class="ob-btn ob-head__cta" href={url('#booking')} data-book-open>Записаться</a>
+    <button class="ob-burger" type="button" data-nav-toggle aria-controls="ob-menu" aria-expanded="false">
+      <span class="ob-burger__o">Меню</span><span class="ob-burger__c">Закрыть</span>
+    </button>
+  </div>
+  <div class="ob-menu" id="ob-menu" data-open="false">
+    <nav aria-label="Разделы, мобильное меню">
+      <ol class="ob-menu__list">
+        {items.map((it) => <li><a href={url(`#${it.id}`)}>{it.label}</a></li>)}
+        <li><a href={url('#booking')} data-book-open>Записаться</a></li>
+      </ol>
+    </nav>
+    <div class="ob-menu__foot">
+      <p>{salon.address}</p>
+      <p>{salon.hours}</p>
+      <p><a href={salon.phoneHref}>{salon.phone}</a> — демо-номер</p>
+    </div>
+  </div>
+</header>

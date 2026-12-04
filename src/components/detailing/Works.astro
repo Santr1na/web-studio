@@ -1,0 +1,60 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { works, bodyTypes, workTags } from '../../data/detailing';
+const img = siteImages('detailing');
+const big = await Promise.all(works.map((w) => getImage({ src: img[w.photo], width: 1800, format: 'webp' })));
+const tagLabel = Object.fromEntries(workTags.map((t) => [t.id, t.label]));
+const bodyLabel = Object.fromEntries(bodyTypes.map((t) => [t.id, t.label]));
+---
+<section class="lg-section lg-works" id="works" aria-labelledby="lg-works-h" data-filter-root>
+  <div class="lg-sec-head">
+    <span class="lg-sec-head__i" aria-hidden="true">02</span>
+    <h2 id="lg-works-h">Работы</h2>
+    <p>Подборка по типу кузова и виду работ. Фотографии — стоковые иллюстрации для демо-версии сайта.</p>
+  </div>
+
+  <div class="lg-filters">
+    <div class="lg-filters__row" role="group" aria-label="Тип кузова">
+      <span class="lg-filters__lbl" aria-hidden="true">Кузов</span>
+      <button type="button" data-filter-btn data-group="body" data-value="all" aria-pressed="true">Все</button>
+      {bodyTypes.map((b) => <button type="button" data-filter-btn data-group="body" data-value={b.id} aria-pressed="false">{b.label}</button>)}
+    </div>
+    <div class="lg-filters__row" role="group" aria-label="Вид работ">
+      <span class="lg-filters__lbl" aria-hidden="true">Работа</span>
+      <button type="button" data-filter-btn data-group="service" data-value="all" aria-pressed="true">Все</button>
+      {workTags.map((t) => <button type="button" data-filter-btn data-group="service" data-value={t.id} aria-pressed="false">{t.label}</button>)}
+    </div>
+    <p class="lg-filters__count" aria-live="polite">Кадров: <b data-filter-count>{works.length}</b></p>
+  </div>
+
+  <ul class="lg-works__grid">
+    {works.map((w, i) => (
+      <li class={`lg-work lg-work--${w.shape}`} data-filter-item data-body={w.body} data-service={w.tags.join(' ')} data-search={`${w.car} ${w.work}`}>
+        <a
+          class="lg-work__link lg-sheen"
+          href={big[i].src}
+          data-lightbox="works"
+          data-caption={`${w.car}. ${w.work}. Иллюстрация.`}
+        >
+          <Image
+            src={img[w.photo]}
+            alt={`${w.car} — ${w.work.toLowerCase()}`}
+            widths={[400, 700, 1000]}
+            sizes={w.shape === 'wide' ? '(min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 30vw, 100vw'}
+            style={w.pos ? `object-position:${w.pos}` : undefined}
+          />
+        </a>
+        <p class="lg-work__cap">
+          <span class="lg-work__n">F/{String(i + 1).padStart(2, '0')}</span>
+          <span class="lg-work__car">{w.car}</span>
+          <span class="lg-work__what">{w.work}</span>
+          <span class="lg-work__tags">{bodyLabel[w.body]} / {w.tags.map((t) => tagLabel[t]).join(', ')}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p class="lg-works__empty" data-filter-empty hidden>
+    В этой комбинации кадров нет. Сбросьте один из фильтров — например, вид работ на «Все».
+  </p>
+</section>

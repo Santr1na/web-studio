@@ -1,0 +1,17 @@
+---
+import { faq } from '../../data/beauty';
+---
+<section class="ob-faq" id="faq" aria-labelledby="ob-faq-h">
+  <div class="ob-sec-head">
+    <h2 id="ob-faq-h">Вопросы</h2>
+    <p class="ob-sec-head__note">Коротко о том, что обычно спрашивают перед первым визитом.</p>
+  </div>
+  <div class="ob-faq__list">
+    {faq.map((f, i) => (
+      <details class="ob-faq__item" open={i === 0}>
+        <summary><span class="ob-faq__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="ob-faq__q">{f.q}</span></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

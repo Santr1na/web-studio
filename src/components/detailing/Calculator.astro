@@ -1,0 +1,177 @@
+---
+import { url } from '../../utils/url';
+import { money } from '../../utils/format';
+import { carClasses, calcGroups, round500 } from '../../data/detailing';
+---
+<section class="lg-section lg-calc-sec" id="calc" aria-labelledby="lg-calc-h">
+  <div class="lg-sec-head">
+    <span class="lg-sec-head__i" aria-hidden="true">03</span>
+    <h2 id="lg-calc-h">Расчёт</h2>
+    <p>Выберите класс машины и работы. Итог — вилка до осмотра: точную сумму называем, когда увидим лак.</p>
+  </div>
+
+  <div class="lg-calc">
+    <form class="lg-calc__form" data-calc aria-label="Калькулятор стоимости">
+      <fieldset class="lg-calc__classes">
+        <legend>Класс автомобиля</legend>
+        {carClasses.map((c, i) => (
+          <label class="lg-class">
+            <input type="radio" name="carClass" value={c.id} checked={i === 1} />
+            <span class="lg-class__i">{c.index}</span>
+            <span class="lg-class__name">{c.name}</span>
+            <span class="lg-class__ex">{c.examples}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset class="lg-calc__works">
+        <legend>Работы</legend>
+        {calcGroups.map((g) => (
+          <div class="lg-work-row" data-group-row={g.id}>
+            <div class="lg-work-row__t">
+              <span class="lg-work-row__name" id={`lg-g-${g.id}`}>{g.title}</span>
+              {g.note && <span class="lg-work-row__note">{g.note}</span>}
+            </div>
+            {g.kind === 'single' ? (
+              <div class="lg-seg" role="radiogroup" aria-labelledby={`lg-g-${g.id}`}>
+                <label><input type="radio" name={`g-${g.id}`} value="" checked={g.id !== 'ppf'} /><span>Нет</span></label>
+                {g.options.map((o) => (
+                  <label><input type="radio" name={`g-${g.id}`} value={o.id} checked={g.id === 'ppf' && o.id === 'front'} /><span>{o.label}</span></label>
+                ))}
+              </div>
+            ) : (
+              <label class="lg-toggle">
+                <input type="checkbox" name={`g-${g.id}`} value="on" aria-labelledby={`lg-g-${g.id}`} />
+                <span class="lg-toggle__track" aria-hidden="true"></span>
+                <span class="lg-toggle__price">от {money(round500(g.options[0].min))}</span>
+              </label>
+            )}
+          </div>
+        ))}
+      </fieldset>
+    </form>
+
+    <aside class="lg-sheet" aria-labelledby="lg-sheet-h" data-calc-sheet>
+      <div class="lg-sheet__in">
+        <p class="lg-sheet__h" id="lg-sheet-h">Предварительный расчёт</p>
+        <p class="lg-sheet__class" data-calc-class></p>
+        <ul class="lg-sheet__lines" data-calc-lines aria-live="polite"></ul>
+        <p class="lg-sheet__empty" data-calc-empty>Отметьте хотя бы одну работу слева — здесь появится смета по строкам.</p>
+        <div class="lg-sheet__total">
+          <span class="lg-sheet__lbl">Итого</span>
+          <p class="lg-sheet__sum" aria-live="polite" data-testid="calc-total">
+            <span data-calc-min>0</span><span class="lg-sheet__dash">–</span><span data-calc-max>0</span> <span class="lg-sheet__rub">₽</span>
+          </p>
+          <p class="lg-sheet__days">Срок в боксе: <b data-calc-days>—</b></p>
+        </div>
+        <button type="button" class="lg-btn lg-btn--amber lg-sheet__go" data-calc-book>Записаться с этим расчётом</button>
+        <p class="lg-sheet__fine">Цены демонстрационные. Итог уточняется после осмотра и не превышает верхней границы без вашего согласия.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="lg-calc-bar" data-calc-bar aria-hidden="true">
+    <span class="lg-calc-bar__sum"><span data-calc-bar-sum>Выберите работы</span></span>
+    <a class="lg-btn lg-btn--amber" href={url('#lg-sheet-h')} tabindex="-1">Смета</a>
+  </div>
+</section>
+
+<script>
+  import { calcEstimate, carClasses, calcGroups, type CalcSelection } from '../../data/detailing';
+  import { plural } from '../../utils/format';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc]');
+  const sheet = document.querySelector<HTMLElement>('[data-calc-sheet]');
+  if (form && sheet) {
+    const nf = new Intl.NumberFormat('ru-RU');
+    const $ = <T extends HTMLElement>(s: string) => sheet.querySelector<T>(s)!;
+    const elMin = $('[data-calc-min]');
+    const elMax = $('[data-calc-max]');
+    const elDays = $('[data-calc-days]');
+    const elLines = $('[data-calc-lines]');
+    const elEmpty = $('[data-calc-empty]');
+    const elClass = $('[data-calc-class]');
+    const btn = $<HTMLButtonElement>('[data-calc-book]');
+    const barSum = document.querySelector<HTMLElement>('[data-calc-bar-sum]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shown = new WeakMap<HTMLElement, number>();
+
+    // «Прокрутка» цифр: от прежнего значения к новому, 420 мс, easeOutCubic
+    const tween = (el: HTMLElement, to: number) => {
+      const from = shown.get(el) ?? 0;
+      shown.set(el, to);
+      el.dataset.value = String(to);
+      if (reduce || from === to) { el.textContent = nf.format(to); return; }
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 420);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = nf.format(Math.round((from + (to - from) * e) / 100) * 100);
+        if (p < 1 && shown.get(el) === to) requestAnimationFrame(tick);
+        else if (shown.get(el) === to) el.textContent = nf.format(to);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const read = () => {
+      const data = new FormData(form);
+      const sel: CalcSelection = {};
+      calcGroups.forEach((g) => { const v = data.get(`g-${g.id}`); if (v) sel[g.id] = String(v); });
+      return { cls: String(data.get('carClass') || 'c1'), sel };
+    };
+
+    let last = '';
+    const render = () => {
+      const { cls, sel } = read();
+      const r = calcEstimate(cls, sel);
+      const c = carClasses.find((x) => x.id === cls)!;
+      elClass.textContent = `Класс ${c.index}, ${c.name.toLowerCase()} — ${c.examples}`;
+      elLines.innerHTML = r.lines
+        .map((l) => `<li><span>${l.label}</span><span>${nf.format(l.min)}–${nf.format(l.max)}</span></li>`)
+        .join('');
+      elEmpty.hidden = r.lines.length > 0;
+      tween(elMin, r.min);
+      tween(elMax, r.max);
+      elDays.textContent = r.days ? `${r.days} ${plural(r.days, ['день', 'дня', 'дней'])}` : '—';
+      btn.disabled = r.lines.length === 0;
+      if (barSum) barSum.textContent = r.lines.length ? `${nf.format(r.min)}–${nf.format(r.max)} ₽` : 'Выберите работы';
+      last = r.lines.length
+        ? `Класс ${c.index} (${c.name}). ${r.lines.map((l) => l.label).join(', ')}. Итого ${nf.format(r.min)}–${nf.format(r.max)} ₽, ${elDays.textContent}.`
+        : '';
+      sheet.dataset.classLabel = `${c.index} · ${c.name}`;
+    };
+
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+
+    // «Добавить в расчёт» из каталога услуг
+    document.querySelectorAll<HTMLButtonElement>('[data-calc-add]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const [g, o] = (b.dataset.calcAdd || '').split(':');
+        const input = form.querySelector<HTMLInputElement>(`[name="g-${g}"][value="${o}"]`);
+        if (input) { input.checked = true; render(); }
+        const row = form.querySelector<HTMLElement>(`[data-group-row="${g}"]`);
+        document.getElementById('calc')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        row?.classList.add('is-flash');
+        setTimeout(() => row?.classList.remove('is-flash'), 1600);
+        input?.focus({ preventScroll: true });
+      }),
+    );
+
+    // Записаться с расчётом → заполнить форму записи
+    btn.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('lg:prefill', { detail: { text: last, classLabel: sheet.dataset.classLabel } }));
+    });
+
+    // Мобильная плашка итога видна, пока калькулятор на экране, а сама смета — нет
+    const bar = document.querySelector<HTMLElement>('[data-calc-bar]');
+    const sec = document.getElementById('calc');
+    if (bar && sec && 'IntersectionObserver' in window) {
+      let inSec = false, sheetVisible = false;
+      const upd = () => bar.classList.toggle('is-on', inSec && !sheetVisible);
+      new IntersectionObserver(([e]) => { inSec = e.isIntersecting; upd(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(sec);
+      new IntersectionObserver(([e]) => { sheetVisible = e.isIntersecting; upd(); }, { threshold: 0.25 }).observe(sheet);
+    }
+  }
+</script>

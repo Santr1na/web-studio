@@ -1,0 +1,126 @@
+---
+import '@fontsource/tenor-sans/cyrillic-400.css';
+import '@fontsource/tenor-sans/latin-400.css';
+import '@fontsource/literata/cyrillic-400.css';
+import '@fontsource/literata/latin-400.css';
+import '@fontsource/literata/cyrillic-500.css';
+import '@fontsource/literata/latin-500.css';
+import '@fontsource/literata/cyrillic-400-italic.css';
+import '@fontsource/literata/latin-400-italic.css';
+import '../../../styles/construction.css';
+import { Image } from 'astro:assets';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/construction/Header.astro';
+import Footer from '../../../components/construction/Footer.astro';
+import DimLine from '../../../components/construction/DimLine.astro';
+import Catalog from '../../../components/construction/Catalog.astro';
+import Stages from '../../../components/construction/Stages.astro';
+import Calculator from '../../../components/construction/Calculator.astro';
+import RequestForm from '../../../components/construction/RequestForm.astro';
+import { siteImages } from '../../../utils/images';
+import { url } from '../../../utils/url';
+import { bureau, houses } from '../../../data/construction';
+const img = siteImages('construction');
+const minA = Math.min(...houses.map((h) => h.area));
+const maxA = Math.max(...houses.map((h) => h.area));
+---
+<DemoLayout
+  slug="construction"
+  title="Рельеф — архитектурное бюро частных домов"
+  description="Демо-сайт архитектурного бюро: каталог проектов домов с планировками, калькулятор бюджета и этапы строительства."
+  themeColor="#F4F1EA"
+  bodyClass="site-construction"
+>
+  <Header />
+  <main id="main">
+    <section class="rf-hero" aria-labelledby="rf-h1">
+      <div class="rf-wrap rf-hero__top">
+        <p class="rf-hero__kicker">Архитектурное бюро <span>проект и стройка частных домов</span></p>
+        <h1 id="rf-h1" class="rf-hero__title">Частный дом<br />по одной смете</h1>
+        <div class="rf-hero__aside">
+          <p>Проектируем дом под ваш участок и строим его сами. Смета фиксируется до начала работ и разбита по этапам — вы платите за то, что уже построено.</p>
+          <div class="rf-hero__actions">
+            <a class="rf-btn rf-btn--moss" href={url('demos/construction/#calc')}>Рассчитать бюджет</a>
+            <a class="rf-btn rf-btn--line" href={url('demos/construction/#projects')}>Смотреть проекты</a>
+          </div>
+        </div>
+      </div>
+      <div class="rf-hero__plate">
+        <DimLine label="фасад, М 1:100" class="rf-hero__dim" />
+        <figure class="rf-hero__fig">
+          <Image src={img['timber-black']} widths={[640, 960, 1440, 1920]} sizes="100vw" alt="Двухэтажный дом с фасадом из светлого дерева и тёмного металла, перед ним мощёный двор" loading="eager" fetchpriority="high" />
+          <figcaption class="rf-wrap"><span>Иллюстрация. Дом с деревянным фасадом и тёмным цоколем — так мы сочетаем материалы.</span><span>Стоковое фото, не объект бюро.</span></figcaption>
+        </figure>
+      </div>
+      <div class="rf-wrap">
+        <dl class="rf-hero__facts">
+          <div><dt>Проекты в каталоге</dt><dd>{houses.length}, от {minA} до {maxA} м²</dd></div>
+          <div><dt>Технологии</dt><dd>каркас, газобетон, клеёный брус, кирпич</dd></div>
+          <div><dt>Смета</dt><dd>по этапам, до начала работ</dd></div>
+          <div><dt>Работаем</dt><dd>в пределах 150 км от города</dd></div>
+        </dl>
+        <p class="rf-footnote">* «Рельеф» — вымышленное бюро для демонстрации сайта. Все фотографии на сайте — стоковые иллюстрации: это не дома, спроектированные или построенные бюро.</p>
+      </div>
+    </section>
+
+    <section class="rf-section" id="projects" aria-labelledby="projects-h">
+      <div class="rf-wrap">
+        <header class="rf-section__head">
+          <p class="rf-chapter">§ 01</p>
+          <h2 id="projects-h" class="rf-h2">Проекты</h2>
+          <p class="rf-section__lede">Шесть готовых проектов — отправная точка. Любой адаптируем под участок: разворачиваем, меняем площадь, технологию и фасад.</p>
+        </header>
+        <Catalog />
+      </div>
+    </section>
+
+    <section class="rf-section rf-section--stone" id="stages" aria-labelledby="stages-h">
+      <div class="rf-wrap">
+        <header class="rf-section__head">
+          <p class="rf-chapter">§ 02</p>
+          <h2 id="stages-h" class="rf-h2">Этапы и сроки</h2>
+          <p class="rf-section__lede">От первой встречи до ключей — около десяти месяцев для типового дома. Каждый этап закрывается актом и фотоотчётом, оплата — по этапам.</p>
+        </header>
+        <div class="rf-stages">
+          <figure class="rf-stages__fig">
+            <Image src={img['drawing']} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 34vw" alt="Архитектор чертит план на листе бумаги" loading="lazy" />
+            <figcaption>Иллюстрация. Работа над эскизом.</figcaption>
+          </figure>
+          <Stages />
+        </div>
+      </div>
+    </section>
+
+    <section class="rf-section" id="calc" aria-labelledby="calc-h">
+      <div class="rf-wrap">
+        <header class="rf-section__head">
+          <p class="rf-chapter">§ 03</p>
+          <h2 id="calc-h" class="rf-h2">Бюджет дома</h2>
+          <p class="rf-section__lede">Соберите дом из решений — увидите диапазон стоимости, из чего он складывается и сколько месяцев займёт стройка.</p>
+        </header>
+        <Calculator />
+      </div>
+    </section>
+
+    <section class="rf-section rf-section--dark" id="request" aria-labelledby="request-h">
+      <div class="rf-wrap rf-request">
+        <header class="rf-request__head">
+          <p class="rf-chapter">§ 04</p>
+          <h2 id="request-h" class="rf-h2">Обсудить дом</h2>
+          <p>Перезвоним, зададим несколько вопросов об участке и семье и пригласим на встречу в бюро. Встреча ни к чему не обязывает.</p>
+          <dl class="rf-request__contacts">
+            <div><dt>Телефон</dt><dd><a href={bureau.phoneHref}>{bureau.phone}</a> <span>демо-номер</span></dd></div>
+            <div><dt>Бюро</dt><dd>{bureau.address}</dd></div>
+            <div><dt>Часы</dt><dd>{bureau.hours}</dd></div>
+          </dl>
+        </header>
+        <RequestForm />
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <div class="rf-mbar" aria-label="Быстрые действия">
+    <a href={url('demos/construction/#calc')}>Бюджет</a>
+    <a class="rf-mbar__main" href={url('demos/construction/#request')}>Обсудить дом</a>
+  </div>
+</DemoLayout>

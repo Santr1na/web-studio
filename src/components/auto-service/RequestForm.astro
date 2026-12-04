@@ -1,0 +1,99 @@
+---
+import { carClasses, symptoms, timeSlots } from '../../data/auto-service';
+const year = new Date().getFullYear();
+---
+<section class="as-sec as-req" id="request" aria-labelledby="as-req-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 5</span>
+    <h2 id="as-req-h">Заявка на ремонт</h2>
+    <p>Работы из сметы уже перенесены в бланк. Заполните данные автомобиля и выберите время приёмки — мы перезвоним для подтверждения.</p>
+  </header>
+
+  <form class="as-form" data-demo-form novalidate aria-describedby="as-req-note">
+    <fieldset class="as-fs as-fs--car">
+      <legend><code>А</code>Автомобиль</legend>
+      <div class="as-f as-f--wide field">
+        <label for="rq-model">Марка и модель <i>обязательно</i></label>
+        <input id="rq-model" name="model" required autocomplete="off" placeholder="Например, Škoda Octavia" data-summary="Автомобиль" />
+      </div>
+      <div class="as-f field">
+        <label for="rq-year">Год выпуска</label>
+        <input id="rq-year" name="year" type="number" inputmode="numeric" min="1980" max={year} placeholder={String(year - 6)} data-summary="Год" />
+      </div>
+      <div class="as-f field">
+        <label for="rq-km">Пробег, км</label>
+        <input id="rq-km" name="km" type="number" inputmode="numeric" min="0" max="2000000" step="1" placeholder="120000" data-summary="Пробег, км" />
+      </div>
+      <div class="as-f as-f--wide field">
+        <label for="rq-vin">VIN <i>по желанию — ускорит подбор запчастей</i></label>
+        <input id="rq-vin" name="vin" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" autocomplete="off" spellcheck="false" placeholder="17 символов, без I, O, Q" data-summary="VIN" />
+      </div>
+      <div class="as-f as-f--wide field">
+        <span class="as-f__l" id="rq-class-l">Класс автомобиля</span>
+        <div class="as-seg as-seg--form" role="radiogroup" aria-labelledby="rq-class-l">
+          {carClasses.map((c, i) => (
+            <label>
+              <input type="radio" name="carClass" value={c.id} checked={i === 0} data-summary="Класс" data-label={c.label} data-class-form />
+              <span>{c.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="as-fs as-fs--works">
+      <legend><code>Б</code>Работы из сметы</legend>
+      <div data-req-works class="as-req__works"></div>
+      <p class="as-req__works-empty" data-req-works-empty>Смета пуста — ничего страшного. Опишите симптомы ниже, мастер составит наряд после диагностики.</p>
+      <p class="as-req__works-sum" data-req-works-sum hidden></p>
+    </fieldset>
+
+    <fieldset class="as-fs as-fs--sym">
+      <legend><code>В</code>Что беспокоит</legend>
+      <div class="as-tags">
+        {symptoms.map((s) => (
+          <label class="as-tag"><input type="checkbox" name="symptoms" value={s} data-summary="Симптомы" /><span>{s}</span></label>
+        ))}
+      </div>
+      <div class="as-f as-f--wide field">
+        <label for="rq-desc">Описание</label>
+        <textarea id="rq-desc" name="desc" rows="3" maxlength="800" placeholder="Когда появляется, на какой скорости, после чего" data-summary="Описание"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="as-fs as-fs--contact">
+      <legend><code>Г</code>Контакт</legend>
+      <div class="as-f field">
+        <label for="rq-name">Имя <i>обязательно</i></label>
+        <input id="rq-name" name="name" required autocomplete="given-name" data-summary="Имя" />
+      </div>
+      <div class="as-f field">
+        <label for="rq-phone">Телефон <i>обязательно</i></label>
+        <input id="rq-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[\+\d\s\-\(\)]{10,20}" placeholder="+7 (900) 000-00-00" data-summary="Телефон" />
+      </div>
+      <label class="as-consent field">
+        <input type="checkbox" name="consent" required />
+        <span>Согласен на обработку данных для связи по заявке</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="as-fs as-fs--when">
+      <legend><code>Д</code>Когда приехать</legend>
+      <p class="as-f__l" id="rq-date-l">Дата приёмки <i>воскресенье — выходной</i></p>
+      <div class="as-dates" data-date-strip data-name="date" data-days="14" data-closed="0" role="radiogroup" aria-labelledby="rq-date-l"></div>
+      <p class="as-f__l" id="rq-time-l">Время</p>
+      <div class="as-slots" role="radiogroup" aria-labelledby="rq-time-l" data-slots>
+        {timeSlots.map((t, i) => (
+          <label class="as-slot"><input type="radio" name="time" value={t} required={i === 0} data-summary="Время" /><span>{t}</span></label>
+        ))}
+      </div>
+      <p class="as-slots__hint" data-slots-hint>Сначала выберите дату — покажем свободное время.</p>
+    </fieldset>
+
+    <div class="as-form__submit">
+      <button type="submit" class="as-btn as-btn--sig as-btn--lg">Отправить заявку</button>
+      <p id="as-req-note">Демо-режим: заявка никуда не отправляется.</p>
+    </div>
+    <div class="as-result" data-demo-result hidden data-title="Заявка сформирована"></div>
+  </form>
+</section>

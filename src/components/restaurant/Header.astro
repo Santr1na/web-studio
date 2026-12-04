@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { info } from '../../data/restaurant';
+interface Props { page: 'home' | 'menu' }
+const { page } = Astro.props;
+const home = 'demos/restaurant/';
+const links = [
+  { href: url('demos/restaurant/menu/'), label: 'Меню', no: '04', current: page === 'menu' },
+  { href: url(`${home}#events`), label: 'Афиша', no: '12' },
+  { href: url(`${home}#interior`), label: 'Интерьер', no: '16' },
+  { href: url(`${home}#banquet`), label: 'Банкеты', no: '20' },
+  { href: url(`${home}#contacts`), label: 'Контакты', no: '28' },
+];
+---
+<header class="zl-header">
+  <div class="zl-header__in">
+    <a class="zl-header__logo" href={url(home)} aria-label="Зола — на главную"><Logo /></a>
+    <nav class="zl-header__nav" aria-label="Основная навигация">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="zl-btn zl-btn--ember zl-header__cta" href={url(`${home}#reserve`)}>Забронировать стол</a>
+    <button class="zl-header__burger" type="button" data-nav-toggle aria-controls="zl-menu" aria-expanded="false">
+      <span class="zl-burger" aria-hidden="true"><i></i><i></i></span>
+      <span class="zl-sr">Открыть меню навигации</span>
+    </button>
+  </div>
+  <div class="zl-menu" id="zl-menu" data-open="false">
+    <nav aria-label="Мобильная навигация">
+      <ol>
+        <li><a href={url(home)}><span>Главная</span><small>стр. 01</small></a></li>
+        {links.map((l) => <li><a href={l.href}><span>{l.label}</span><small>стр. {l.no}</small></a></li>)}
+        <li><a href={url(`${home}#reserve`)}><span>Бронь стола</span><small>стр. 24</small></a></li>
+      </ol>
+    </nav>
+    <div class="zl-menu__foot">
+      <p>{info.address}, {info.hoursShort}</p>
+      <p><a href={info.phoneHref}>{info.phone}</a> <span class="zl-muted">(демо-номер)</span></p>
+    </div>
+  </div>
+</header>
+<script>
+  import { initNav } from '../../scripts/nav';
+  initNav();
+</script>

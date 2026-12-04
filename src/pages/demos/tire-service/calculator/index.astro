@@ -1,0 +1,268 @@
+---
+import '@fontsource/oswald/cyrillic-500.css';
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/oswald/cyrillic-600.css';
+import '@fontsource/oswald/latin-600.css';
+import '@fontsource/oswald/cyrillic-700.css';
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource/golos-text/cyrillic-400.css';
+import '@fontsource/golos-text/latin-400.css';
+import '@fontsource/golos-text/cyrillic-500.css';
+import '@fontsource/golos-text/latin-500.css';
+import '@fontsource/golos-text/cyrillic-600.css';
+import '@fontsource/golos-text/latin-600.css';
+import '../../../../styles/tire-service.css';
+import DemoLayout from '../../../../layouts/DemoLayout.astro';
+import Header from '../../../../components/tire-service/Header.astro';
+import Footer from '../../../../components/tire-service/Footer.astro';
+import Icon from '../../../../components/tire-service/Icon.astro';
+import CarIcon from '../../../../components/tire-service/CarIcon.astro';
+import Tread from '../../../../components/tire-service/Tread.astro';
+import { url } from '../../../../utils/url';
+import { money } from '../../../../utils/format';
+import { carTypes, diameters, services, surcharges, branches, unitPrice, calcTire } from '../../../../data/tire-service';
+const defaults = ['swap', 'mount', 'balance'];
+const init = calcTire({ carType: 'car', diameter: 16, wheels: 4, services: defaults as any });
+const unitLabel = { wheel: 'за колесо', once: 'за прокол', season: 'колесо / сезон' } as const;
+---
+<DemoLayout slug="tire-service" title="Калькулятор и запись — Протектор" description="Расчёт стоимости шиномонтажа по типу авто, диаметру и услугам, затем запись в филиал на свободное время. Демо-сайт." themeColor="#1B1B1A" bodyClass="site-tire-service">
+  <Header page="calc" />
+  <main id="main" class="ts-calcpage">
+    <section class="ts-calc-head" aria-labelledby="ts-h1">
+      <a class="ts-back" href={url('demos/tire-service/')}><Icon name="arrow" /> На главную</a>
+      <h1 id="ts-h1" class="ts-calc-head__title">Расчёт и запись</h1>
+      <ol class="ts-rail" aria-label="Шаги">
+        <li><a href="#step-car"><b>1</b>Автомобиль</a></li>
+        <li><a href="#step-services"><b>2</b>Услуги</a></li>
+        <li><a href="#booking"><b>3</b>Филиал и время</a></li>
+        <li><a href="#step-contacts"><b>4</b>Контакты</a></li>
+      </ol>
+    </section>
+    <Tread tone="light" />
+
+    <form class="ts-calc" data-demo-form data-calc-form novalidate aria-label="Расчёт стоимости и запись">
+      <fieldset class="ts-step" id="step-car">
+        <legend class="ts-step__title"><span>1</span>Автомобиль и колёса</legend>
+        <p class="ts-step__label" id="lbl-car">Тип автомобиля</p>
+        <div class="ts-cars" role="radiogroup" aria-labelledby="lbl-car">
+          {carTypes.map((c, i) => (
+            <label class="ts-carbtn">
+              <input type="radio" name="carType" value={c.id} checked={i === 0} data-summary="Автомобиль" data-label={c.label} />
+              <span class="ts-carbtn__box"><CarIcon type={c.id} /><b>{c.label}</b><small>{c.note}</small></span>
+            </label>
+          ))}
+        </div>
+        <p class="ts-step__label" id="lbl-d">Диаметр колеса <small>— число после R на боковине шины</small></p>
+        <div class="ts-dpick" role="radiogroup" aria-labelledby="lbl-d">
+          {diameters.map((d) => (
+            <label class="ts-dbtn">
+              <input type="radio" name="diameter" value={d} checked={d === 16} data-summary="Диаметр" data-label={`R${d}`} />
+              <span><i>R</i>{d}</span>
+            </label>
+          ))}
+        </div>
+        <div class="ts-row2">
+          <div>
+            <p class="ts-step__label" id="lbl-w">Сколько колёс</p>
+            <div class="ts-wheels" role="radiogroup" aria-labelledby="lbl-w">
+              {[1, 2, 3, 4].map((n) => (
+                <label class="ts-wbtn"><input type="radio" name="wheels" value={n} checked={n === 4} data-summary="Колёс" data-label={String(n)} /><span>{n}</span></label>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p class="ts-step__label">Особенности шин</p>
+            <div class="ts-toggles">
+              <label class="ts-toggle"><input type="checkbox" name="runflat" value="1" data-summary="Runflat" data-label="да" /><span><b>{surcharges.runflat.label} +{surcharges.runflat.pct} %</b><small>{surcharges.runflat.text}</small></span></label>
+              <label class="ts-toggle"><input type="checkbox" name="lowProfile" value="1" data-summary="Низкий профиль" data-label="да" /><span><b>{surcharges.lowProfile.label} +{surcharges.lowProfile.pct} %</b><small>{surcharges.lowProfile.text}</small></span></label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ts-step" id="step-services">
+        <legend class="ts-step__title"><span>2</span>Услуги</legend>
+        <ul class="ts-checks">
+          {services.map((s) => (
+            <li>
+              <label class="ts-check">
+                <input type="checkbox" name="services" value={s.id} checked={defaults.includes(s.id)} data-summary="Услуги" data-label={s.name} />
+                <span class="ts-check__box" aria-hidden="true"><Icon name="check" /></span>
+                <span class="ts-check__txt"><b>{s.name}</b><small>{s.text}</small></span>
+                <span class="ts-check__price"><b data-uprice={s.id}>{money(unitPrice(s.id, 'car', 16))}</b><small>{unitLabel[s.unit]}</small></span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <p class="ts-err" data-svc-error hidden>Отметьте хотя бы одну услугу.</p>
+      </fieldset>
+
+      <aside class="ts-receipt" aria-labelledby="ts-receipt-h">
+        <div class="ts-receipt__in">
+          <h2 id="ts-receipt-h" class="ts-receipt__h">Предварительный расчёт</h2>
+          <p class="ts-receipt__car" data-r-car>Легковой, R16, 4 колеса</p>
+          <ul class="ts-receipt__lines" data-r-lines>
+            {init.lines.map((l) => <li><span>{l.name}<small>{l.qty} × {money(l.unitPrice)}</small></span><b>{money(l.sum)}</b></li>)}
+          </ul>
+          <div class="ts-receipt__total">
+            <span>Итого</span>
+            <output data-r-total aria-live="polite">{money(init.total)}</output>
+          </div>
+          <p class="ts-receipt__time"><Icon name="clock" /> Работа на посту: <b data-r-time>≈ 1 ч 10 мин</b></p>
+          <dl class="ts-receipt__visit" data-r-visit hidden>
+            <div><dt>Филиал</dt><dd data-r-branch>—</dd></div>
+            <div><dt>Когда</dt><dd data-r-when>—</dd></div>
+          </dl>
+          <a class="ts-btn ts-btn--yellow ts-btn--block" href="#booking">Выбрать время <Icon name="arrow" /></a>
+          <p class="ts-receipt__note">Цены демонстрационные. Если при осмотре найдём повреждение, мастер сначала покажет его и назовёт цену.</p>
+        </div>
+        <input type="hidden" name="total" data-summary="Сумма" value={money(init.total)} />
+        <input type="hidden" name="duration" data-summary="Время работы" value="" />
+      </aside>
+
+      <fieldset class="ts-step" id="booking">
+        <legend class="ts-step__title"><span>3</span>Филиал и время</legend>
+        <p class="ts-step__label" id="lbl-b">Филиал</p>
+        <div class="ts-bpick" role="radiogroup" aria-labelledby="lbl-b">
+          {branches.map((b, i) => (
+            <label class="ts-bbtn">
+              <input type="radio" name="branch" value={b.id} required={i === 0} data-summary="Филиал" data-label={`${b.name}, ${b.address}`} />
+              <span><b><i>{i + 1}</i>{b.name}</b><small>{b.address}</small><small>{String(b.open).padStart(2, '0')}:00–{b.close}:00, постов: {b.posts}</small></span>
+            </label>
+          ))}
+        </div>
+        <p class="ts-step__label" id="lbl-date">Дата</p>
+        <div class="ts-dates" data-date-strip data-name="date" data-days="14" role="radiogroup" aria-labelledby="lbl-date"></div>
+        <input type="hidden" name="dateText" data-summary="Дата" value="" />
+        <p class="ts-step__label" id="lbl-time">Время <small data-slot-hint>— сначала выберите филиал и дату</small></p>
+        <div class="ts-slots" data-slots role="radiogroup" aria-labelledby="lbl-time"></div>
+        <p class="ts-err" data-slot-error hidden>Выберите свободное время.</p>
+      </fieldset>
+
+      <fieldset class="ts-step" id="step-contacts">
+        <legend class="ts-step__title"><span>4</span>Контакты</legend>
+        <div class="ts-fields">
+          <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" required minlength="2" autocomplete="name" data-summary="Имя" /><p class="ts-hint">Как к вам обращаться</p></div>
+          <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[\d\s\(\)\+\-]{10,}" placeholder="+7 900 000-00-00" data-summary="Телефон" /><p class="ts-hint">Пришлём напоминание за час (в демо — нет)</p></div>
+          <div class="field"><label for="f-plate">Госномер <small>необязательно</small></label><input id="f-plate" name="plate" autocomplete="off" placeholder="А000АА 00" data-summary="Госномер" /><p class="ts-hint">Чтобы мастер узнал машину на въезде</p></div>
+          <div class="field field--wide"><label for="f-note">Комментарий <small>необязательно</small></label><textarea id="f-note" name="note" rows="3" data-summary="Комментарий"></textarea></div>
+        </div>
+        <div class="ts-submit">
+          <button class="ts-btn ts-btn--yellow ts-btn--lg" type="submit">Записаться <Icon name="arrow" /></button>
+          <p>Нажимая кнопку, вы ничего не отправляете: это демо-сайт.</p>
+        </div>
+        <div class="ts-result" data-demo-result data-title="Вы записаны — так будет выглядеть подтверждение" hidden></div>
+      </fieldset>
+    </form>
+  </main>
+  <Footer />
+
+  <div class="ts-mbar ts-mbar--calc" aria-label="Итог расчёта">
+    <p><small>Итого</small><b data-m-total>{money(init.total)}</b></p>
+    <a class="ts-mbar__main" href="#booking"><Icon name="calendar" /><span>К записи</span></a>
+  </div>
+</DemoLayout>
+
+<script>
+  import { initNav } from '../../../../scripts/nav';
+  import { initDemoForms } from '../../../../scripts/demo-form';
+  import { initDateStrips, formatDateLong } from '../../../../scripts/date-strip';
+  import { calcTire, unitPrice, carTypes, branches, slotsFor, freeSlots, nearestSlot, formatDuration, type CarTypeId, type Diameter, type ServiceId, type BranchId } from '../../../../data/tire-service';
+  import { money, plural } from '../../../../utils/format';
+
+  initNav();
+  const form = document.querySelector<HTMLFormElement>('[data-calc-form]')!;
+  initDateStrips(form);
+  initDemoForms();
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => form.querySelector<T>(s)!;
+  const val = (n: string) => (form.querySelector<HTMLInputElement>(`[name="${n}"]:checked`)?.value || '');
+  const params = new URLSearchParams(location.search);
+  const check = (n: string, v: string | null) => {
+    if (!v) return;
+    const el = form.querySelector<HTMLInputElement>(`[name="${n}"][value="${CSS.escape(v)}"]`);
+    if (el && !el.disabled) el.checked = true;
+  };
+  check('carType', params.get('type'));
+  check('diameter', params.get('diameter'));
+  check('branch', params.get('branch'));
+  check('date', params.get('date'));
+  if (params.get('storage') === '1') check('services', 'storage');
+  // по умолчанию — ближайший рабочий день, чтобы сразу были видны слоты
+  if (!val('date')) {
+    const b = branches.find((x) => x.id === val('branch'));
+    const n = nearestSlot(new Date(), b ? [b] : branches);
+    check('date', n ? n.date : null);
+  }
+
+  const firstSvc = form.querySelector<HTMLInputElement>('[name="services"]')!;
+
+  function recalc() {
+    const carType = (val('carType') || 'car') as CarTypeId;
+    const diameter = Number(val('diameter') || 16) as Diameter;
+    const wheels = Number(val('wheels') || 4);
+    const opts = { runflat: $<HTMLInputElement>('[name="runflat"]').checked, lowProfile: $<HTMLInputElement>('[name="lowProfile"]').checked };
+    const chosen = [...form.querySelectorAll<HTMLInputElement>('[name="services"]:checked')].map((i) => i.value as ServiceId);
+    const r = calcTire({ carType, diameter, wheels, services: chosen, ...opts });
+    form.querySelectorAll<HTMLElement>('[data-uprice]').forEach((b) => { b.textContent = money(unitPrice(b.dataset.uprice as ServiceId, carType, diameter, opts)); });
+    $('[data-r-car]').textContent = `${carTypes.find((c) => c.id === carType)!.label}, R${diameter}, ${wheels} ${plural(wheels, ['колесо', 'колеса', 'колёс'])}`;
+    $('[data-r-lines]').innerHTML = r.lines.length
+      ? r.lines.map((l) => `<li><span>${l.name}<small>${l.qty} × ${money(l.unitPrice)}</small></span><b>${money(l.sum)}</b></li>`).join('')
+      : '<li class="is-empty">Отметьте услуги — здесь появится расчёт</li>';
+    $('[data-r-total]').textContent = money(r.total);
+    document.querySelector('[data-m-total]')!.textContent = money(r.total);
+    const t = r.minutes ? `≈ ${formatDuration(r.minutes)}` : '—';
+    $('[data-r-time]').textContent = t;
+    $<HTMLInputElement>('[name="total"]').value = money(r.total);
+    $<HTMLInputElement>('[name="duration"]').value = t;
+    firstSvc.setCustomValidity(chosen.length ? '' : 'Отметьте хотя бы одну услугу');
+    $('[data-svc-error]').hidden = chosen.length > 0;
+  }
+
+  const slotsBox = $('[data-slots]');
+  let wantedTime = params.get('time');
+  function renderSlots() {
+    const bId = val('branch') as BranchId;
+    const date = val('date');
+    const b = branches.find((x) => x.id === bId);
+    const prev = val('time') || wantedTime;
+    wantedTime = null;
+    if (!b || !date) { slotsBox.innerHTML = ''; return; }
+    const free = new Set(freeSlots(b, date, new Date()));
+    const all = slotsFor(b);
+    const firstFree = all.find((s) => free.has(s));
+    slotsBox.innerHTML = all.map((s) => {
+      const ok = free.has(s);
+      return `<label class="ts-tslot${ok ? '' : ' is-busy'}"><input type="radio" name="time" value="${s}" data-summary="Время" ${ok ? '' : 'disabled'} ${s === firstFree ? 'required' : ''} ${ok && s === prev ? 'checked' : ''} /><span>${s}</span></label>`;
+    }).join('') + (firstFree ? '' : '<p class="ts-slots__none">На эту дату свободного времени нет — выберите другой день.</p>');
+    $('[data-slot-hint]').textContent = firstFree ? `— свободно ${free.size} из ${all.length}` : '— на эту дату всё занято';
+  }
+  function updateVisit() {
+    const b = branches.find((x) => x.id === val('branch'));
+    const date = val('date');
+    const time = val('time');
+    $<HTMLInputElement>('[name="dateText"]').value = date ? formatDateLong(date) : '';
+    $('[data-r-visit]').hidden = !b;
+    $('[data-r-branch]').textContent = b ? b.name : '—';
+    $('[data-r-when]').textContent = date ? `${formatDateLong(date)}${time ? `, ${time}` : ''}` : 'выберите дату';
+    if (time) $('[data-slot-error]').hidden = true;
+  }
+
+  form.addEventListener('change', (e) => {
+    const n = (e.target as HTMLInputElement).name;
+    if (n === 'branch' || n === 'date') renderSlots();
+    recalc();
+    updateVisit();
+  });
+  form.addEventListener('demo:invalid', (e) => {
+    const f = (e as CustomEvent).detail.field;
+    if (f === 'services') $('[data-svc-error]').hidden = false;
+    if (f === 'time') $('[data-slot-error]').hidden = false;
+  });
+  form.addEventListener('demo:submitted', () => {
+    form.querySelector('.ts-submit')?.setAttribute('hidden', '');
+  });
+  renderSlots();
+  recalc();
+  updateVisit();
+</script>

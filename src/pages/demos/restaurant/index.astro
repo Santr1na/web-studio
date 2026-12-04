@@ -1,0 +1,195 @@
+---
+import '@fontsource/cormorant-garamond/cyrillic-500.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/cyrillic-600.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/commissioner/cyrillic-300.css';
+import '@fontsource/commissioner/latin-300.css';
+import '@fontsource/commissioner/cyrillic-400.css';
+import '@fontsource/commissioner/latin-400.css';
+import '@fontsource/commissioner/cyrillic-500.css';
+import '@fontsource/commissioner/latin-500.css';
+import '../../../styles/restaurant.css';
+import { Image } from 'astro:assets';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/restaurant/Header.astro';
+import Footer from '../../../components/restaurant/Footer.astro';
+import DishRow from '../../../components/restaurant/DishRow.astro';
+import DishDialog from '../../../components/restaurant/DishDialog.astro';
+import Events from '../../../components/restaurant/Events.astro';
+import Gallery from '../../../components/restaurant/Gallery.astro';
+import Banquet from '../../../components/restaurant/Banquet.astro';
+import Reservation from '../../../components/restaurant/Reservation.astro';
+import MapScheme from '../../../components/restaurant/MapScheme.astro';
+import TagMark from '../../../components/restaurant/TagMark.astro';
+import { siteImages } from '../../../utils/images';
+import { url } from '../../../utils/url';
+import { info, categories, dishes, tags, type TagKey } from '../../../data/restaurant';
+const img = siteImages('restaurant');
+const featured = categories
+  .map((c) => ({ ...c, items: dishes.filter((d) => d.cat === c.id && d.featured) }))
+  .filter((c) => c.items.length);
+---
+<DemoLayout
+  slug="restaurant"
+  title="Зола — ресторан кухни открытого огня"
+  description="Демо-сайт ресторана открытого огня: меню с поиском, афиша гастрономических вечеров, банкеты и бронирование стола."
+  themeColor="#1D1814"
+  bodyClass="site-restaurant"
+>
+  <Header page="home" />
+  <main id="main">
+    <!-- стр. 01 — мастхед -->
+    <section class="zl-hero zl-dark" aria-labelledby="zl-h1">
+      <div class="zl-hero__meta zl-wrap">
+        <p>Кухня открытого огня</p>
+        <p>{info.address}</p>
+        <p>{info.hoursShort}</p>
+      </div>
+      <div class="zl-hero__grid zl-wrap">
+        <div class="zl-hero__photo">
+          <Image src={img['hero-fire']} widths={[640, 960, 1280, 1920]} sizes="(max-width: 760px) 100vw, 58vw" alt="Повар готовит на открытом огне, пламя поднимается над сковородой" loading="eager" fetchpriority="high" />
+          <p class="zl-hero__photocap">Иллюстрация</p>
+        </div>
+        <div class="zl-hero__lede">
+          <p class="zl-folio"><span>стр. 01</span> Зимний выпуск</p>
+          <p class="zl-hero__intro">Всё, что попадает на тарелку, сначала побывало на огне: в печи, на решётке или прямо в углях.</p>
+          <div class="zl-hero__actions">
+            <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')}>Забронировать стол</a>
+            <a class="zl-link" href={url('demos/restaurant/menu/')}>Открыть меню</a>
+          </div>
+        </div>
+        <h1 id="zl-h1" class="zl-hero__word"><span class="zl-hero__word-in" aria-hidden="true">Зола<i>.</i></span><span class="zl-sr">Зола — ресторан кухни открытого огня</span></h1>
+      </div>
+    </section>
+
+    <!-- стр. 04 — Меню (бумага) -->
+    <section class="zl-paper zl-spread zl-menu-spread" id="menu" aria-labelledby="menu-h">
+      <div class="zl-wrap zl-grid">
+        <header class="zl-spread__head">
+          <p class="zl-folio"><span>стр. 04</span> Меню</p>
+          <h2 id="menu-h" class="zl-h2">Сегодня у&nbsp;огня</h2>
+          <p class="zl-spread__lede">Карта меняется с сезоном. Здесь то, что заказывают чаще всего; полное меню — с поиском и составом каждого блюда.</p>
+          <ul class="zl-legend" aria-label="Условные обозначения">
+            {(Object.keys(tags) as TagKey[]).map((t) => <li><TagMark tag={t} title={false} /> {tags[t].label}</li>)}
+          </ul>
+          <a class="zl-btn zl-btn--coal" href={url('demos/restaurant/menu/')}>Всё меню, {dishes.length} позиций</a>
+        </header>
+        <div class="zl-card">
+          <p class="zl-card__title">Зола <span>избранное</span></p>
+          {featured.map((c) => (
+            <div class="zl-card__sec">
+              <h3 class="zl-card__cat">{c.name}</h3>
+              <ul class="zl-dishes">{c.items.map((d) => <DishRow dish={d} />)}</ul>
+            </div>
+          ))}
+          <p class="zl-card__foot">Цены демонстрационные. Нажмите на блюдо, чтобы увидеть состав и аллергены.</p>
+        </div>
+        <figure class="zl-menu-spread__fig">
+          <Image src={img['steak-cut']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 30vw" alt="Рибай средней прожарки нарезан на доске" loading="lazy" />
+          <figcaption>Рибай с углей, 350 г. Иллюстрация.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- стр. 08 — Огонь (уголь) -->
+    <section class="zl-dark zl-spread zl-fire" id="fire" aria-labelledby="fire-h">
+      <div class="zl-wrap zl-grid">
+        <figure class="zl-fire__fig">
+          <Image src={img['chopping']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" alt="Повар нарезает зелень на доске" loading="lazy" />
+          <figcaption>Подготовка к вечерней смене. Иллюстрация.</figcaption>
+        </figure>
+        <div class="zl-fire__text">
+          <p class="zl-folio"><span>стр. 08</span> Кухня</p>
+          <h2 id="fire-h" class="zl-h2">Печь, решётка и&nbsp;угли</h2>
+          <p class="zl-dropcap">На кухне «Золы» нет плиты. Есть дровяная печь, длинная решётка над берёзовыми углями и место у края, куда сгребают золу: в ней томятся капуста, свёкла и картофель. Мы готовим медленно и подаём сразу, поэтому блюда приходят к столу по мере готовности, а не все разом.</p>
+          <p>Дрова — берёза и ольха, для копчения — вишня и можжевельник. Мясо отдыхает после огня столько же, сколько готовилось. Хлеб печём утром, пока печь набирает жар к обеду.</p>
+          <blockquote class="zl-quote">
+            <p>Огонь не прощает спешки. Зато за терпение платит вкусом, которого не даст ни одна сковорода.</p>
+            <footer>Илья Горн, шеф-повар <span>(вымышленный персонаж)</span></footer>
+          </blockquote>
+          <dl class="zl-fire__spec">
+            <div><dt>Дрова</dt><dd>берёза, ольха</dd></div>
+            <div><dt>Дым</dt><dd>вишня, можжевельник</dd></div>
+            <div><dt>Печь</dt><dd>до 450 °C к обеду</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- стр. 12 — Афиша (бумага) -->
+    <section class="zl-paper zl-spread" id="events" aria-labelledby="events-h">
+      <div class="zl-wrap">
+        <header class="zl-spread__head zl-spread__head--row">
+          <p class="zl-folio"><span>стр. 12</span> Афиша</p>
+          <h2 id="events-h" class="zl-h2">Гастрономические вечера</h2>
+          <p class="zl-spread__lede">Один стол, одно меню, один вечер. Места ограничены, бронь — через форму стола: день и время подставятся сами.</p>
+        </header>
+        <Events />
+      </div>
+    </section>
+
+    <!-- стр. 16 — Интерьер (уголь) -->
+    <section class="zl-dark zl-spread" id="interior" aria-labelledby="interior-h">
+      <div class="zl-wrap">
+        <header class="zl-spread__head zl-spread__head--row">
+          <p class="zl-folio"><span>стр. 16</span> Интерьер</p>
+          <h2 id="interior-h" class="zl-h2">Зал, бар и&nbsp;терраса</h2>
+          <p class="zl-spread__lede">Тёмное дерево, кирпич и живой огонь в глубине зала. Фотографии — иллюстрации; нажмите, чтобы рассмотреть.</p>
+        </header>
+        <Gallery />
+      </div>
+    </section>
+
+    <!-- стр. 20 — Банкеты (олива) -->
+    <section class="zl-olive zl-spread" id="banquet" aria-labelledby="banquet-h">
+      <div class="zl-wrap">
+        <header class="zl-spread__head zl-spread__head--row">
+          <p class="zl-folio"><span>стр. 20</span> Банкеты</p>
+          <h2 id="banquet-h" class="zl-h2">Праздник у&nbsp;огня</h2>
+          <p class="zl-spread__lede">Юбилей, свадьба, ужин с командой. Выберите зал и формат — посчитаем ориентир бюджета сразу.</p>
+        </header>
+        <Banquet />
+      </div>
+    </section>
+
+    <!-- стр. 24 — Бронь (бумага) -->
+    <section class="zl-paper zl-spread" id="reserve" aria-labelledby="reserve-h">
+      <div class="zl-wrap">
+        <header class="zl-spread__head zl-spread__head--row">
+          <p class="zl-folio"><span>стр. 24</span> Бронь</p>
+          <h2 id="reserve-h" class="zl-h2">Стол на&nbsp;вечер</h2>
+          <p class="zl-spread__lede">Четыре шага, около минуты. Для компании от девяти человек лучше подойдёт банкет.</p>
+        </header>
+        <Reservation />
+      </div>
+    </section>
+
+    <!-- стр. 28 — Контакты (уголь) -->
+    <section class="zl-dark zl-spread zl-contacts" id="contacts" aria-labelledby="contacts-h">
+      <div class="zl-wrap zl-grid">
+        <div class="zl-contacts__text">
+          <p class="zl-folio"><span>стр. 28</span> Как нас найти</p>
+          <h2 id="contacts-h" class="zl-h2">{info.address.replace('ул. ', 'ул.\u00a0')}</h2>
+          <p class="zl-contacts__note">{info.addressNote[0].toUpperCase() + info.addressNote.slice(1)}. Две минуты пешком от остановки «Кузнечный рынок».</p>
+          <table class="zl-hours">
+            <caption class="zl-label">Часы работы</caption>
+            <tbody>{info.hours.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}</tbody>
+          </table>
+          <p class="zl-muted-d">{info.kitchenNote}</p>
+          <p class="zl-contacts__phone"><a href={info.phoneHref}>{info.phone}</a><span>демо-номер, звонок никуда не попадёт</span></p>
+        </div>
+        <MapScheme />
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <div class="zl-mbar" aria-label="Быстрые действия">
+    <a href={url('demos/restaurant/menu/')}>Меню</a>
+    <a class="zl-mbar__main" href={url('demos/restaurant/#reserve')}>Стол на сегодня</a>
+  </div>
+  <DishDialog />
+</DemoLayout>

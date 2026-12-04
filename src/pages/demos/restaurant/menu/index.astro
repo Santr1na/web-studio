@@ -1,0 +1,154 @@
+---
+import '@fontsource/cormorant-garamond/cyrillic-500.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/cyrillic-600.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/commissioner/cyrillic-300.css';
+import '@fontsource/commissioner/latin-300.css';
+import '@fontsource/commissioner/cyrillic-400.css';
+import '@fontsource/commissioner/latin-400.css';
+import '@fontsource/commissioner/cyrillic-500.css';
+import '@fontsource/commissioner/latin-500.css';
+import '../../../../styles/restaurant.css';
+import { Image } from 'astro:assets';
+import DemoLayout from '../../../../layouts/DemoLayout.astro';
+import Header from '../../../../components/restaurant/Header.astro';
+import Footer from '../../../../components/restaurant/Footer.astro';
+import DishRow from '../../../../components/restaurant/DishRow.astro';
+import DishDialog from '../../../../components/restaurant/DishDialog.astro';
+import TagMark from '../../../../components/restaurant/TagMark.astro';
+import { siteImages } from '../../../../utils/images';
+import { url } from '../../../../utils/url';
+import { categories, dishes, tags, type TagKey } from '../../../../data/restaurant';
+const img = siteImages('restaurant');
+const catPhoto: Record<string, { key: string; alt: string }> = {
+  starters: { key: 'salad', alt: 'Салат с печёной свёклой и зеленью' },
+  vegetables: { key: 'plate-veg', alt: 'Овощи с решётки с соусом' },
+  fish: { key: 'seafood-stew', alt: 'Креветки в томатном рагу с рисом' },
+  meat: { key: 'steak-frites', alt: 'Стейк с картофелем фри' },
+  bread: { key: 'table-spread', alt: 'Стол с несколькими блюдами и соусами' },
+  desserts: { key: 'panna-cotta', alt: 'Панна-котта с клубникой в стаканах' },
+  drinks: { key: 'cocktail', alt: 'Коктейль с крупным льдом и апельсиновой цедрой' },
+};
+---
+<DemoLayout
+  slug="restaurant"
+  title="Меню — Зола, ресторан кухни открытого огня"
+  description="Полное меню демо-ресторана «Зола»: категории, поиск, метки «огонь», «вегетарианское», «острое», состав и аллергены."
+  themeColor="#1D1814"
+  bodyClass="site-restaurant zl-page-menu"
+>
+  <Header page="menu" />
+  <main id="main" class="zl-paper">
+    <header class="zl-mhead zl-wrap">
+      <p class="zl-folio"><span>стр. 04–11</span> Полное меню</p>
+      <h1 class="zl-mhead__title">Меню</h1>
+      <p class="zl-mhead__lede">Блюда приходят к столу по мере готовности: так огонь ведёт кухню. Нажмите на блюдо — покажем состав, выход и аллергены. Цены демонстрационные.</p>
+    </header>
+
+    <div class="zl-mroot" data-filter-root>
+      <div class="zl-mfilter">
+        <label class="zl-search">
+          <span class="zl-sr">Поиск по меню</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.5" /></svg>
+          <input type="search" placeholder="Утка, свёкла, креветки…" data-filter-search autocomplete="off" />
+        </label>
+        <div class="zl-mtags" role="group" aria-label="Метки">
+          <button type="button" data-filter-btn data-group="tag" data-value="all" aria-pressed="true">Все</button>
+          {(Object.keys(tags) as TagKey[]).map((t) => (
+            <button type="button" data-filter-btn data-group="tag" data-value={t} aria-pressed="false"><TagMark tag={t} title={false} />{tags[t].label}</button>
+          ))}
+        </div>
+      </div>
+      <div class="zl-mtools">
+        <div class="zl-wrap zl-mtools__in">
+          <nav class="zl-mcats" aria-label="Категории меню" data-cats>
+            <ul>{categories.map((c) => <li><a href={url(`demos/restaurant/menu/#${c.id}`)} data-cat-link={c.id}>{c.name}</a></li>)}</ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="zl-wrap">
+        <p class="zl-mcount" aria-live="polite">Показано <b data-filter-count>{dishes.length}</b> из {dishes.length}</p>
+        {categories.map((c, i) => (
+          <section class="zl-msec" id={c.id} data-msec={c.id} aria-labelledby={`h-${c.id}`}>
+            <div class="zl-msec__side">
+              <p class="zl-msec__no">{String(i + 1).padStart(2, '0')}</p>
+              <h2 id={`h-${c.id}`} class="zl-msec__title">{c.name}</h2>
+              <p class="zl-msec__note">{c.note}</p>
+              {catPhoto[c.id] && (
+                <figure class="zl-msec__fig">
+                  <Image src={img[catPhoto[c.id].key]} widths={[360, 640]} sizes="(max-width: 760px) 40vw, 22vw" alt={catPhoto[c.id].alt} loading="lazy" />
+                  <figcaption>Иллюстрация</figcaption>
+                </figure>
+              )}
+            </div>
+            <ul class="zl-dishes zl-dishes--full">
+              {dishes.filter((d) => d.cat === c.id).map((d) => <DishRow dish={d} filterable />)}
+            </ul>
+          </section>
+        ))}
+        <div class="zl-empty" data-filter-empty hidden>
+          <p class="zl-empty__title">Такого блюда в карте нет</p>
+          <p>Попробуйте другое слово — например, «форель» или «свёкла» — или снимите метку.</p>
+          <button type="button" class="zl-btn zl-btn--coal" data-reset>Показать всё меню</button>
+        </div>
+        <aside class="zl-mnote">
+          <p>Сообщите официанту об аллергии — подскажем замену. Выход блюд указан для порции на одного гостя.</p>
+          <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')}>Забронировать стол</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <Footer />
+  <div class="zl-mbar" aria-label="Быстрые действия">
+    <a href={url('demos/restaurant/')}>Главная</a>
+    <a class="zl-mbar__main" href={url('demos/restaurant/#reserve')}>Забронировать стол</a>
+  </div>
+  <DishDialog />
+</DemoLayout>
+
+<script>
+  import { initFilters } from '../../../../scripts/filter';
+  const root = document.querySelector<HTMLElement>('[data-filter-root]')!;
+  const secs = [...root.querySelectorAll<HTMLElement>('[data-msec]')];
+  const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-cat-link]')];
+  const catsBox = root.querySelector<HTMLElement>('[data-cats]')!;
+
+  root.addEventListener('filter:change', () => {
+    secs.forEach((s) => {
+      const any = s.querySelector('[data-filter-item]:not([hidden])');
+      s.hidden = !any;
+      const l = links.find((a) => a.dataset.catLink === s.dataset.msec);
+      if (l) l.parentElement!.hidden = !any;
+    });
+  });
+  initFilters(root.parentElement!);
+
+  root.querySelector('[data-reset]')?.addEventListener('click', () => {
+    const s = root.querySelector<HTMLInputElement>('[data-filter-search]')!;
+    s.value = '';
+    root.querySelector<HTMLButtonElement>('[data-filter-btn][data-value="all"]')!.click();
+    s.dispatchEvent(new Event('input'));
+    s.focus();
+  });
+
+  // scroll-spy: подсвечиваем категорию, чей раздел пересекает верхнюю треть экрана
+  const setCurrent = (id: string) => {
+    links.forEach((a) => {
+      const on = a.dataset.catLink === id;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (on) {
+        const box = catsBox.querySelector('ul')!;
+        const left = a.offsetLeft - box.clientWidth / 2 + a.clientWidth / 2;
+        box.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setCurrent((e.target as HTMLElement).dataset.msec!); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach((s) => io.observe(s));
+</script>

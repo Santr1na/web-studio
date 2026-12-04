@@ -1,0 +1,23 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { gallery } from '../../data/beauty';
+const img = siteImages('beauty');
+const big = await Promise.all(gallery.map((g) => getImage({ src: img[g.photo], width: 1700, format: 'webp' })));
+---
+<section class="ob-gallery" id="works" aria-labelledby="ob-gallery-h">
+  <div class="ob-sec-head">
+    <h2 id="ob-gallery-h">Работы и зал</h2>
+    <p class="ob-sec-head__note">Подборка настроения. Фотографии — стоковые иллюстрации, не работы салона.</p>
+  </div>
+  <ul class="ob-ggrid">
+    {gallery.map((g, i) => (
+      <li class={`ob-gitem ob-gitem--${g.shape}`}>
+        <a href={big[i].src} data-lightbox="beauty" data-caption={`${g.cap}. Иллюстрация.`}>
+          <Image src={img[g.photo]} alt={g.alt} widths={[360, 640, 960]} sizes={g.shape === 'wide' ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} />
+        </a>
+        <p class="ob-gitem__cap"><span>{String(i + 1).padStart(2, '0')}</span> {g.cap}</p>
+      </li>
+    ))}
+  </ul>
+</section>

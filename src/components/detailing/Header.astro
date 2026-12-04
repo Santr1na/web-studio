@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { studioInfo } from '../../data/detailing';
+const items = [
+  { id: 'services', label: 'Услуги' },
+  { id: 'works', label: 'Работы' },
+  { id: 'calc', label: 'Расчёт' },
+  { id: 'booking', label: 'Запись' },
+  { id: 'contacts', label: 'Контакты' },
+];
+---
+<header class="lg-header">
+  <div class="lg-header__bar">
+    <a class="lg-header__home" href={url('demos/detailing/')} aria-label="Lumen Garage — на главную демо">
+      <Logo />
+    </a>
+    <nav class="lg-nav" aria-label="Разделы">
+      <ol>
+        {items.map((it, i) => (
+          <li><a href={url(`#${it.id}`)}><span class="lg-nav__i">{String(i + 1).padStart(2, '0')}</span>{it.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <a class="lg-btn lg-btn--amber lg-header__cta" href={url('#calc')}>Рассчитать</a>
+    <button class="lg-burger" type="button" data-nav-toggle aria-controls="lg-menu" aria-expanded="false">
+      <span class="lg-burger__t lg-burger__t--open">Меню</span>
+      <span class="lg-burger__t lg-burger__t--close">Закрыть</span>
+      <span class="lg-burger__lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="lg-menu" id="lg-menu" data-open="false">
+    <nav aria-label="Разделы, мобильное меню">
+      <ol class="lg-menu__list">
+        {items.map((it, i) => (
+          <li><a href={url(`#${it.id}`)}><span>{String(i + 1).padStart(2, '0')}</span>{it.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="lg-menu__foot">
+      <a class="lg-btn lg-btn--amber" href={url('#calc')}>Рассчитать стоимость</a>
+      <p><a href={studioInfo.phoneHref}>{studioInfo.phone}</a> <span>демо-номер</span></p>
+      <p>{studioInfo.address}<br />{studioInfo.hours}</p>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+---
+/** Индикатор интенсивности: 5 столбиков-эквалайзер + темп плейлиста. */
+interface Props { intensity: number; bpm: number; compact?: boolean }
+const { intensity, bpm, compact = false } = Astro.props;
+const words = ['', 'очень лёгкая', 'лёгкая', 'средняя', 'высокая', 'максимальная'];
+---
+<span class:list={['tp-bpm', { 'tp-bpm--c': compact }]} style={`--i:${intensity}`}>
+  <span class="tp-bpm__bars" aria-hidden="true">
+    {[1, 2, 3, 4, 5].map((n) => <i class:list={{ on: n <= intensity }} style={`--n:${n}`}></i>)}
+  </span>
+  <span class="tp-bpm__v">{bpm}<small> bpm</small></span>
+  <span class="tp-sr">Интенсивность {intensity} из 5, {words[intensity]}</span>
+</span>

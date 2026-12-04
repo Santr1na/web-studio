@@ -1,0 +1,22 @@
+---
+/** Знак «Кардан»: крестовина карданного шарнира между двумя вилками. */
+interface Props { size?: number; withText?: boolean }
+const { size = 34, withText = true } = Astro.props;
+---
+<span class="as-logo">
+  <svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true" class="as-logo__mark">
+    <path d="M17 1.5v7" stroke="currentColor" stroke-width="2.4" fill="none" />
+    <path d="M8.5 15.5V8.5h17v7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="miter" />
+    <path d="M17 32.5v-7" stroke="currentColor" stroke-width="2.4" fill="none" />
+    <path d="M12.5 19.5v6h9v-6" stroke="currentColor" stroke-width="2.4" fill="none" />
+    <path d="M6 17h22" stroke="currentColor" stroke-width="2.4" />
+    <path d="M17 12.5v9" stroke="currentColor" stroke-width="2.4" />
+    <circle cx="17" cy="17" r="3.4" fill="#FF5A1A" stroke="currentColor" stroke-width="1.6" />
+  </svg>
+  {withText && (
+    <span class="as-logo__text">
+      <b>Кардан</b>
+      <small>технический центр</small>
+    </span>
+  )}
+</span>

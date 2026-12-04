@@ -1,0 +1,22 @@
+# зависимости и сборка
+node_modules/
+dist/
+.astro/
+# тесты
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+# окружение и секреты
+.env
+.env.*
+!.env.example
+# локальные настройки инструментов
+.claude/settings.local.json
+.vscode/
+.idea/
+# служебные файлы ОС
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

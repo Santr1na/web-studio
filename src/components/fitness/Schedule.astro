@@ -1,0 +1,100 @@
+---
+import { schedule, days, daysLong, workouts, trainers, tods, todOf, workoutById, trainerById, spotsLeft } from '../../data/fitness';
+import { plural } from '../../utils/format';
+import Bpm from './Bpm.astro';
+const spotsText = (n: number) => (n === 0 ? 'Мест нет' : `${n} ${plural(n, ['место', 'места', 'мест'])}`);
+---
+<section class="tp-sec tp-sec--dark tp-sch" id="schedule" aria-labelledby="tp-sch-h">
+  <div class="tp-wrap" data-filter-root id="tp-sch-root">
+    <div class="tp-sh">
+      <h2 id="tp-sch-h" class="tp-h2">Расписание<br /><span class="tp-outline">недели</span></h2>
+      <p>Отфильтруйте по направлению, тренеру и времени суток. Свободные места обновляются сразу после записи.</p>
+    </div>
+
+    <div class="tp-sch__filters">
+      <div class="tp-fgroup" role="group" aria-label="Направление">
+        <span class="tp-fgroup__l">Направление</span>
+        <div class="tp-fgroup__scroll">
+          <button type="button" class="tp-chip" data-filter-btn data-group="workout" data-value="all" aria-pressed="true">Все</button>
+          {workouts.map((w) => <button type="button" class="tp-chip" data-filter-btn data-group="workout" data-value={w.id} aria-pressed="false">{w.name}</button>)}
+        </div>
+      </div>
+      <div class="tp-fgroup" role="group" aria-label="Тренер">
+        <span class="tp-fgroup__l">Тренер</span>
+        <div class="tp-fgroup__scroll">
+          <button type="button" class="tp-chip" data-filter-btn data-group="trainer" data-value="all" aria-pressed="true">Все</button>
+          {trainers.map((t) => <button type="button" class="tp-chip" data-filter-btn data-group="trainer" data-value={t.id} aria-pressed="false">{t.name.split(' ')[0]} {t.name.split(' ')[1][0]}.</button>)}
+        </div>
+      </div>
+      <div class="tp-fgroup" role="group" aria-label="Время суток">
+        <span class="tp-fgroup__l">Время</span>
+        <div class="tp-fgroup__scroll">
+          <button type="button" class="tp-chip" data-filter-btn data-group="tod" data-value="all" aria-pressed="true">Весь день</button>
+          {tods.map((t) => <button type="button" class="tp-chip" data-filter-btn data-group="tod" data-value={t.id} aria-pressed="false">{t.label} <small>{t.range}</small></button>)}
+        </div>
+      </div>
+      <p class="tp-sch__count" aria-live="polite">Найдено занятий: <b data-filter-count>{schedule.length}</b></p>
+    </div>
+
+    <div class="tp-days" role="group" aria-label="День недели">
+      {days.map((d, i) => (
+        <button type="button" class="tp-days__b" data-day-btn={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span>{d}</span><b data-day-count={i}>{schedule.filter((e) => e.day === i).length}</b>
+        </button>
+      ))}
+    </div>
+
+    <div class="tp-week" data-active-day="0">
+      {days.map((d, i) => (
+        <section class="tp-day" data-day-col={i} aria-labelledby={`tp-day-${i}`}>
+          <h3 class="tp-day__h" id={`tp-day-${i}`}><span>{d}</span><span class="tp-day__long">{daysLong[i]}</span></h3>
+          <ul class="tp-day__list">
+            {schedule.filter((e) => e.day === i).map((e) => {
+              const w = workoutById(e.workout);
+              const t = trainerById(e.trainer);
+              const left = spotsLeft(e);
+              return (
+                <li class:list={['tp-cls', { 'is-full': left === 0 }]} data-filter-item data-workout={e.workout} data-trainer={e.trainer} data-tod={todOf(e.time)} data-class-id={e.id}>
+                  <p class="tp-cls__time"><time>{e.time}</time> <span>{w.duration} мин</span></p>
+                  <h4 class="tp-cls__name">{w.name}</h4>
+                  <p class="tp-cls__who">{t.name}<br /><span>{w.studio}</span></p>
+                  <Bpm intensity={w.intensity} bpm={w.bpm} compact />
+                  <p class="tp-cls__spots" data-spots>{spotsText(left)}</p>
+                  <button type="button" class="tp-cls__book" data-book={e.id} disabled={left === 0}
+                    aria-label={`Записаться: ${w.name}, ${daysLong[i]} ${e.time}`}>{left === 0 ? 'Мест нет' : 'Записаться'}</button>
+                </li>
+              );
+            })}
+          </ul>
+          <p class="tp-day__empty" data-day-empty hidden>По фильтрам занятий нет</p>
+        </section>
+      ))}
+    </div>
+    <p class="tp-empty tp-empty--dark" data-filter-empty hidden>Под эти фильтры занятий нет. Попробуйте другое время суток или «Все» тренеры.</p>
+  </div>
+
+  <dialog class="tp-sheet" id="tp-book" aria-labelledby="tp-book-h">
+    <div class="tp-sheet__in">
+      <button type="button" class="tp-sheet__x" data-sheet-close aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <p class="tp-sheet__k">Запись на занятие</p>
+      <h3 id="tp-book-h" class="tp-sheet__h" data-book-title>—</h3>
+      <p class="tp-sheet__meta" data-book-meta></p>
+      <form class="tp-form" data-demo-form>
+        <input type="hidden" name="class" value="" data-summary="Занятие" data-book-field />
+        <div class="tp-f field">
+          <label for="bk-name">Имя</label>
+          <input id="bk-name" name="name" required autocomplete="given-name" data-summary="Имя" />
+        </div>
+        <div class="tp-f field">
+          <label for="bk-phone">Телефон</label>
+          <input id="bk-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern="[\+\d\s\-\(\)]{10,20}" placeholder="+7 (900) 000-00-00" data-summary="Телефон" />
+        </div>
+        <label class="tp-check field"><input type="checkbox" name="consent" required /><span>Согласен на обработку данных для записи</span></label>
+        <button type="submit" class="tp-btn tp-btn--lime tp-btn--lg tp-btn--full">Подтвердить запись</button>
+        <div class="tp-result" data-demo-result hidden data-title="Вы записаны"></div>
+      </form>
+    </div>
+  </dialog>
+</section>

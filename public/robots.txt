@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Демо-сайты вымышленных компаний закрыты от индексации мета-тегом noindex на каждой странице.
+Sitemap: https://santr1na.github.io/web-studio/sitemap-index.xml

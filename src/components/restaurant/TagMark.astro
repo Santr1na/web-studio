@@ -1,0 +1,12 @@
+---
+/** Условные обозначения меню — нарисованы вручную, без эмодзи. */
+import type { TagKey } from '../../data/restaurant';
+interface Props { tag: TagKey; title?: boolean }
+const { tag, title = true } = Astro.props;
+const names: Record<TagKey, string> = { fire: 'огонь', veg: 'вегетарианское', spicy: 'острое' };
+---
+<svg class={`zl-tag zl-tag--${tag}`} viewBox="0 0 16 16" width="16" height="16" role={title ? 'img' : undefined} aria-label={title ? names[tag] : undefined} aria-hidden={title ? undefined : 'true'}>
+  {tag === 'fire' && <path d="M8.3 1.5c.4 2.2 3.6 3.9 3.6 7.3 0 2.6-1.7 4.3-3.9 4.3S4.1 11.5 4.1 9.3c0-1.9 1.2-2.9 1.9-4.2.2 1 .6 1.7 1.3 2.2-.2-2.5.6-4.1 1-5.8Z" fill="currentColor" />}
+  {tag === 'veg' && <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 13c0-6 3.5-9.5 10-10-.4 6.6-4 10-10 10Z" /><path d="M3 13 9.5 6.5" /></g>}
+  {tag === 'spicy' && <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4.5 6.2c-.8 4.5 2.3 7.8 8.5 7.6-3.3-1.4-4.4-4.6-4.2-7.4-1.3-1-3-1-4.3-.2Z" fill="currentColor" /><path d="M6.6 5.6c-.1-1.6.6-2.8 2.1-3.4" /></g>}
+</svg>

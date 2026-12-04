@@ -1,0 +1,18 @@
+---
+import { faq } from '../../data/auto-service';
+---
+<section class="as-sec as-faq" id="faq" aria-labelledby="as-faq-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 7</span>
+    <h2 id="as-faq-h">Вопросы</h2>
+    <p>То, что обычно спрашивают на приёмке.</p>
+  </header>
+  <div class="as-faq__list">
+    {faq.map((f, i) => (
+      <details class="as-faq__it" open={i === 0}>
+        <summary><code>В-{String(i + 1).padStart(2, '0')}</code><span>{f.q}</span></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

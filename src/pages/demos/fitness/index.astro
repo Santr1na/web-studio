@@ -1,0 +1,53 @@
+---
+import '@fontsource/dela-gothic-one/cyrillic-400.css';
+import '@fontsource/dela-gothic-one/latin-400.css';
+import '@fontsource/exo-2/cyrillic-400.css';
+import '@fontsource/exo-2/latin-400.css';
+import '@fontsource/exo-2/cyrillic-500.css';
+import '@fontsource/exo-2/latin-500.css';
+import '@fontsource/exo-2/cyrillic-600.css';
+import '@fontsource/exo-2/latin-600.css';
+import '@fontsource/exo-2/cyrillic-700.css';
+import '@fontsource/exo-2/latin-700.css';
+import '@fontsource/exo-2/cyrillic-700-italic.css';
+import '@fontsource/exo-2/latin-700-italic.css';
+import '../../../styles/fitness.css';
+import DemoLayout from '../../../layouts/DemoLayout.astro';
+import Header from '../../../components/fitness/Header.astro';
+import Hero from '../../../components/fitness/Hero.astro';
+import Workouts from '../../../components/fitness/Workouts.astro';
+import Schedule from '../../../components/fitness/Schedule.astro';
+import Quiz from '../../../components/fitness/Quiz.astro';
+import Trainers from '../../../components/fitness/Trainers.astro';
+import Plans from '../../../components/fitness/Plans.astro';
+import Gallery from '../../../components/fitness/Gallery.astro';
+import Trial from '../../../components/fitness/Trial.astro';
+import Faq from '../../../components/fitness/Faq.astro';
+import Footer from '../../../components/fitness/Footer.astro';
+---
+<DemoLayout
+  slug="fitness"
+  title="Темп — фитнес-клуб. Расписание, абонементы и пробное занятие"
+  description="Демонстрационный сайт фитнес-клуба: расписание недели с записью, подбор программы, сравнение абонементов и запись на пробное."
+  themeColor="#0C0C0C"
+  bodyClass="site-fitness"
+>
+  <a class="tp-skip" href="#main">К содержанию</a>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Workouts />
+    <Schedule />
+    <Quiz />
+    <Trainers />
+    <Plans />
+    <Gallery />
+    <Trial />
+    <Faq />
+  </main>
+  <Footer />
+</DemoLayout>
+
+<script>
+  import '../../../components/fitness/app';
+</script>

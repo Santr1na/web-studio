@@ -1,0 +1,32 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+const img = siteImages('fitness');
+const shots = [
+  { k: 'gym-bw', t: 'Тренажёрный зал' },
+  { k: 'dumbbells-hall', t: 'Свободные веса' },
+  { k: 'deadlift', t: 'Помост для становой' },
+  { k: 'curl', t: 'Силовая зона' },
+  { k: 'white-gym', t: 'Студия функционального тренинга' },
+  { k: 'dumbbells-blur', t: 'Гантельный ряд' },
+];
+const big = await Promise.all(shots.map((s) => getImage({ src: img[s.k], width: 1600, format: 'webp' })));
+---
+<section class="tp-sec tp-sec--dark tp-gal" id="club" aria-labelledby="tp-gal-h">
+  <div class="tp-wrap">
+    <div class="tp-sh">
+      <h2 id="tp-gal-h" class="tp-h2">Клуб</h2>
+      <p>Зал, студии и ринг на одном этаже. Фотографии — иллюстрации, не съёмка реального клуба.</p>
+    </div>
+    <ul class="tp-gal__grid">
+      {shots.map((s, i) => (
+        <li class={`tp-gal__it tp-gal__it--${i + 1}`}>
+          <a href={big[i].src} data-lightbox="tp-club" data-caption={`${s.t} — иллюстрация`} class="tp-duo">
+            <Image src={img[s.k]} alt={`${s.t} (иллюстрация)`} widths={[400, 640, 960]} sizes="(min-width: 1024px) 33vw, 80vw" loading="lazy" />
+            <span class="tp-gal__cap">{s.t}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

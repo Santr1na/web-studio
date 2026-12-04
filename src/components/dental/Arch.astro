@@ -1,0 +1,129 @@
+---
+/**
+ * Интерактивная схема зубного ряда (FDI). Вид — как при осмотре лицом к пациенту.
+ * Зубы — кнопки с «блуждающим» tabindex: стрелки перемещают фокус, Enter/Пробел выбирают.
+ */
+import { upperRow, lowerRow, toothInfo, concerns } from '../../data/dental';
+
+const W = [8.5, 6.5, 7.5, 7, 7, 10, 9, 8.5]; // относительная ширина по позиции 1…8
+const DEPTH = [34, 32, 40, 42, 42, 52, 50, 46];
+const cx = 300, rx = 232, ry = 158;
+const span = { from: 189, to: -9 };
+type T = { fdi: number; x: number; y: number; rot: number; w: number; h: number };
+function row(list: number[], cy: number, sign: 1 | -1): T[] {
+  const widths = list.map((f) => W[(f % 10) - 1]);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const k = (span.from - span.to) / total;
+  let acc = 0;
+  return list.map((fdi, i) => {
+    const th = ((span.from - (acc + widths[i] / 2) * k) * Math.PI) / 180;
+    acc += widths[i];
+    const x = cx + rx * Math.cos(th);
+    const y = cy - sign * ry * Math.sin(th);
+    const rot = (Math.atan2(-sign * ry * Math.cos(th), -rx * Math.sin(th)) * 180) / Math.PI;
+    return { fdi, x: +x.toFixed(1), y: +y.toFixed(1), rot: +rot.toFixed(1), w: widths[i] * 5.05, h: DEPTH[(fdi % 10) - 1] };
+  });
+}
+const upper = row(upperRow, 196, 1);
+const lower = row(lowerRow, 276, -1);
+const label = (f: number) => { const t = toothInfo(f); return `Зуб ${f}: ${t.name}, ${t.where}`; };
+---
+<div class="dn-arch" data-arch>
+  <div class="dn-arch__stage">
+    <svg class="dn-arch__svg" viewBox="0 0 600 472" role="group" aria-label="Схема зубного ряда, 32 зуба. Выберите зуб стрелками и Enter.">
+      <path d={`M${cx - rx} 196 A${rx} ${ry} 0 0 1 ${cx + rx} 196`} class="dn-gum" />
+      <path d={`M${cx - rx} 276 A${rx} ${ry} 0 0 0 ${cx + rx} 276`} class="dn-gum" />
+      <text x="300" y="150" class="dn-arch__cap">верхний ряд</text>
+      <text x="300" y="334" class="dn-arch__cap">нижний ряд</text>
+      <text x="300" y="244" class="dn-arch__side">← ваша правая сторона · ваша левая →</text>
+      {[...upper, ...lower].map((t) => (
+        <g class="dn-tooth" data-fdi={t.fdi} role="button" tabindex={t.fdi === 11 ? '0' : '-1'} aria-pressed="false" aria-label={label(t.fdi)} transform={`translate(${t.x} ${t.y}) rotate(${t.rot})`}>
+          <rect x={-t.w / 2} y={-t.h / 2} width={t.w} height={t.h} rx={Math.min(t.w, t.h) * 0.34} />
+          <text transform={`rotate(${-t.rot})`} dy="0.35em">{t.fdi}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <div class="dn-concerns">
+    <p class="dn-concerns__label" id="dn-concern-l">Или выберите, что беспокоит</p>
+    <div class="dn-concerns__list" role="group" aria-labelledby="dn-concern-l">
+      {concerns.map((c) => <button type="button" class="dn-pill" data-concern={c.id} aria-pressed="false">{c.label}</button>)}
+    </div>
+  </div>
+
+  <div class="dn-hint" data-hint aria-live="polite">
+    <div data-hint-empty>
+      <p class="dn-hint__title">Покажите, где беспокоит</p>
+      <p class="dn-hint__text">Нажмите на зуб на схеме — подскажем, к какому врачу записаться и сколько примерно стоит первый приём.</p>
+    </div>
+    <div data-hint-full hidden>
+      <p class="dn-hint__title" data-hint-title></p>
+      <p class="dn-hint__text" data-hint-text></p>
+      <ul class="dn-hint__dirs" data-hint-dirs></ul>
+      <button type="button" class="dn-btn dn-btn--pine" data-hint-book>Записаться с этим вопросом</button>
+      <p class="dn-hint__note">Это подсказка, а не диагноз. Точно скажет врач на осмотре.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { suggestForTooth, suggestForConcern, directions, upperRow, lowerRow, type ConcernId, type Suggestion } from '../../data/dental';
+  import { money } from '../../utils/format';
+  const root = document.querySelector<HTMLElement>('[data-arch]');
+  if (root) {
+    const teeth = [...root.querySelectorAll<SVGGElement>('.dn-tooth')];
+    const byFdi = (f: number) => teeth.find((t) => Number(t.dataset.fdi) === f)!;
+    const pills = [...root.querySelectorAll<HTMLButtonElement>('[data-concern]')];
+    const q = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    let current: { s: Suggestion; reason: string } | null = null;
+
+    const show = (s: Suggestion, reason: string) => {
+      current = { s, reason };
+      q('[data-hint-empty]').hidden = true;
+      q('[data-hint-full]').hidden = false;
+      q('[data-hint-title]').textContent = s.title;
+      q('[data-hint-text]').textContent = s.text;
+      q('[data-hint-dirs]').innerHTML = s.directions.map((id) => {
+        const d = directions.find((x) => x.id === id)!;
+        return `<li><span>${d.name}</span><b>от ${money(d.from)}</b></li>`;
+      }).join('');
+    };
+    const selectTooth = (g: SVGGElement) => {
+      const f = Number(g.dataset.fdi);
+      teeth.forEach((t) => { t.setAttribute('aria-pressed', String(t === g)); t.classList.remove('is-hl'); });
+      pills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
+      const s = suggestForTooth(f);
+      show(s, s.title);
+    };
+    teeth.forEach((g) => {
+      g.addEventListener('click', () => { teeth.forEach((t) => t.setAttribute('tabindex', t === g ? '0' : '-1')); selectTooth(g); });
+      g.addEventListener('keydown', (e) => {
+        const f = Number(g.dataset.fdi);
+        const rowA = upperRow.includes(f) ? upperRow : lowerRow;
+        const i = rowA.indexOf(f);
+        let next: number | null = null;
+        if (e.key === 'ArrowRight') next = rowA[Math.min(i + 1, 15)];
+        if (e.key === 'ArrowLeft') next = rowA[Math.max(i - 1, 0)];
+        if (e.key === 'ArrowDown' && rowA === upperRow) next = lowerRow[i];
+        if (e.key === 'ArrowUp' && rowA === lowerRow) next = upperRow[i];
+        if (next) { e.preventDefault(); focusTooth(byFdi(next)); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTooth(g); }
+      });
+    });
+    function focusTooth(g: SVGGElement) {
+      teeth.forEach((t) => t.setAttribute('tabindex', t === g ? '0' : '-1'));
+      g.focus();
+    }
+    pills.forEach((p) => p.addEventListener('click', () => {
+      pills.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+      const s = suggestForConcern(p.dataset.concern as ConcernId);
+      teeth.forEach((t) => { t.setAttribute('aria-pressed', 'false'); t.classList.toggle('is-hl', !!s.teeth?.includes(Number(t.dataset.fdi))); });
+      show(s, s.title);
+    }));
+    q('[data-hint-book]').addEventListener('click', () => {
+      if (!current) return;
+      document.dispatchEvent(new CustomEvent('dental:book', { detail: { direction: current.s.directions[0], reason: current.reason } }));
+    });
+  }
+</script>

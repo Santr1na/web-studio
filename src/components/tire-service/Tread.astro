@@ -1,0 +1,6 @@
+---
+/** Полоса протектора — графический разделитель. Чисто декоративная. */
+interface Props { tone?: 'dark' | 'yellow' | 'light'; class?: string }
+const { tone = 'dark', class: cls } = Astro.props;
+---
+<div class:list={['ts-tread', `ts-tread--${tone}`, cls]} aria-hidden="true"></div>

@@ -1,0 +1,15 @@
+---
+import { steps } from '../../data/detailing';
+---
+<section class="lg-section lg-process" aria-labelledby="lg-proc-h">
+  <h2 id="lg-proc-h" class="lg-process__h">Как машина проходит через бокс</h2>
+  <ol class="lg-process__list">
+    {steps.map((s, i) => (
+      <li>
+        <span class="lg-process__n" aria-hidden="true">{i + 1}</span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,128 @@
+---
+import { carClasses, studioInfo } from '../../data/detailing';
+---
+<section class="lg-section lg-book-sec" id="booking" aria-labelledby="lg-book-h">
+  <div class="lg-sec-head">
+    <span class="lg-sec-head__i" aria-hidden="true">04</span>
+    <h2 id="lg-book-h">Запись на осмотр</h2>
+    <p>Выберите день и свободное время. Мы перезвоним, чтобы подтвердить запись и уточнить детали по машине.</p>
+  </div>
+
+  <div class="lg-book-wrap">
+  <form class="lg-book" data-demo-form aria-label="Запись в студию" data-booking>
+    <div class="lg-book__estimate" data-estimate-wrap hidden>
+      <div class="field lg-field lg-field--wide">
+        <label for="lg-estimate">Расчёт с сайта</label>
+        <textarea id="lg-estimate" name="estimate" rows="3" data-summary="Расчёт"></textarea>
+      </div>
+      <button type="button" class="lg-link lg-book__clear" data-estimate-clear>Убрать расчёт</button>
+    </div>
+
+    <div class="lg-book__grid">
+      <div class="field lg-field">
+        <label for="lg-name">Имя</label>
+        <input id="lg-name" name="name" type="text" required autocomplete="name" data-summary="Имя" />
+      </div>
+      <div class="field lg-field">
+        <label for="lg-phone">Телефон</label>
+        <input id="lg-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+          pattern="[0-9 \(\)\+\-]{10,}" placeholder="+7 900 000-00-00" data-summary="Телефон" />
+      </div>
+      <div class="field lg-field">
+        <label for="lg-car">Автомобиль</label>
+        <input id="lg-car" name="car" type="text" required placeholder="Марка, модель, год" data-summary="Автомобиль" />
+      </div>
+      <div class="field lg-field">
+        <label for="lg-class">Класс</label>
+        <select id="lg-class" name="carClass" data-summary="Класс">
+          {carClasses.map((c, i) => <option value={`${c.index} · ${c.name}`} selected={i === 1}>{c.index} · {c.name}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="field lg-book__dates">
+      <legend>День</legend>
+      <div class="lg-dates" data-date-strip data-name="date" data-days="14" data-closed={studioInfo.closedDays.join(',')}></div>
+    </fieldset>
+
+    <fieldset class="field lg-book__times">
+      <legend>Время</legend>
+      <div class="lg-slots" data-slots>
+        <p class="lg-slots__hint">Сначала выберите день — покажем свободное время.</p>
+      </div>
+    </fieldset>
+
+    <div class="field lg-field lg-field--wide">
+      <label for="lg-comment">Комментарий <span class="lg-opt">необязательно</span></label>
+      <textarea id="lg-comment" name="comment" rows="3" placeholder="Например: скол на капоте, нужна машина к пятнице" data-summary="Комментарий"></textarea>
+    </div>
+
+    <div class="lg-book__submit">
+      <button class="lg-btn lg-btn--amber" type="submit">Записаться</button>
+      <p class="lg-book__note">Демо-форма: данные не отправляются и не сохраняются.</p>
+    </div>
+    <div class="lg-result" data-demo-result hidden data-title="Запись сформирована — демо-режим" role="status"></div>
+  </form>
+  <aside class="lg-book-aside" aria-labelledby="lg-visit-h">
+    <h3 class="lg-spec__h" id="lg-visit-h">Ваш визит</h3>
+    <dl class="lg-spec__dl">
+      <div><dt>Осмотр</dt><dd>20–30 минут, бесплатно</dd></div>
+      <div><dt>Адрес</dt><dd>{studioInfo.address}<small>{studioInfo.district}</small></dd></div>
+      <div><dt>Режим</dt><dd>{studioInfo.hours}</dd></div>
+      <div><dt>Телефон</dt><dd><a href={studioInfo.phoneHref}>{studioInfo.phone}</a><small>демо-номер</small></dd></div>
+    </dl>
+    <p class="lg-book-aside__note">Возьмите СТС — сверим комплектацию и год, чтобы подобрать плёнку по лекалам вашей модели.</p>
+  </aside>
+  </div>
+</section>
+
+<script>
+  import { initDateStrips, busySlots, formatDateLong } from '../../scripts/date-strip';
+  import { initDemoForms } from '../../scripts/demo-form';
+  import { studioInfo } from '../../data/detailing';
+
+  const form = document.querySelector<HTMLFormElement>('[data-booking]');
+  if (form) {
+    initDateStrips(form);
+    initDemoForms(form.parentElement ?? document);
+    const dates = [...form.querySelectorAll<HTMLInputElement>('input[name="date"]')];
+    dates.forEach((d) => (d.dataset.label = formatDateLong(d.value)));
+    dates.find((d) => !d.disabled)?.setAttribute('data-summary', 'День');
+    const slotsEl = form.querySelector<HTMLElement>('[data-slots]')!;
+
+    const renderSlots = (iso: string) => {
+      const busy = busySlots(iso, studioInfo.timeSlots, 7);
+      slotsEl.innerHTML = studioInfo.timeSlots
+        .map((t, i) => {
+          const off = busy.has(t);
+          return `<label class="lg-slot${off ? ' is-busy' : ''}"><input type="radio" name="time" value="${t}" ${off ? 'disabled' : ''} ${i === 0 ? 'required' : ''} data-summary="Время" /><span>${t}</span>${off ? '<small>занято</small>' : ''}</label>`;
+        })
+        .join('');
+      // required должен стоять на первом доступном слоте, чтобы проверка формы работала
+      const radios = [...slotsEl.querySelectorAll<HTMLInputElement>('input')];
+      radios.forEach((r) => (r.required = false));
+      radios.find((r) => !r.disabled)!.required = true;
+    };
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'date') renderSlots(t.value);
+    });
+
+    const wrap = form.querySelector<HTMLElement>('[data-estimate-wrap]')!;
+    const est = form.querySelector<HTMLTextAreaElement>('#lg-estimate')!;
+    const cls = form.querySelector<HTMLSelectElement>('#lg-class')!;
+    document.addEventListener('lg:prefill', (e) => {
+      const { text, classLabel } = (e as CustomEvent<{ text: string; classLabel: string }>).detail;
+      est.value = text;
+      wrap.hidden = false;
+      if (classLabel) cls.value = classLabel;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('booking')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      form.querySelector<HTMLInputElement>('#lg-name')?.focus({ preventScroll: true });
+    });
+    form.querySelector('[data-estimate-clear]')?.addEventListener('click', () => {
+      est.value = '';
+      wrap.hidden = true;
+    });
+  }
+</script>

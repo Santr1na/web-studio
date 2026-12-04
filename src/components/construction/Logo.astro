@@ -1,0 +1,14 @@
+---
+/** Знак «Рельеф»: три вложенные линии рельефа, складывающиеся во фронтон дома. */
+interface Props { withWord?: boolean }
+const { withWord = true } = Astro.props;
+---
+<span class="rf-logo">
+  <svg class="rf-logo__mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+    <path d="M3 27 16 6l13 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" />
+    <path d="M8.2 27 16 14.2 23.8 27" fill="none" stroke="currentColor" stroke-width="1.6" />
+    <path d="M13.2 27 16 22.4l2.8 4.6" fill="none" stroke="var(--oak, #A2774C)" stroke-width="1.6" />
+    <path d="M1 27h30" stroke="currentColor" stroke-width="1.6" />
+  </svg>
+  {withWord && <span class="rf-logo__word">Рельеф</span>}
+</span>

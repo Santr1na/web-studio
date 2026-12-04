@@ -1,0 +1,182 @@
+---
+import { seating, occasions, guestsRange, reservationDays } from '../../data/restaurant';
+import { url } from '../../utils/url';
+---
+<form class="zl-reserve" data-demo-form data-reserve aria-label="Бронирование стола">
+  <div class="zl-reserve__fields">
+    <p class="zl-reserve__event" data-event-note hidden></p>
+    <input type="hidden" name="event" data-summary="Вечер" />
+
+    <fieldset class="zl-step field">
+      <legend><span class="zl-step__n">1</span> День</legend>
+      <div class="zl-dates" data-date-strip data-name="date" data-days={reservationDays} aria-label="Ближайшие 30 дней"></div>
+    </fieldset>
+
+    <fieldset class="zl-step field">
+      <legend><span class="zl-step__n">2</span> Время</legend>
+      <div class="zl-slots" data-slots><p class="zl-muted">Сначала выберите день.</p></div>
+      <p class="zl-hint">Зачёркнутое время уже занято. Стол держим 15 минут.</p>
+    </fieldset>
+
+    <fieldset class="zl-step field">
+      <legend><span class="zl-step__n">3</span> Гости и место</legend>
+      <div class="zl-guests">
+        <label for="zl-guests">Гостей</label>
+        <div class="zl-stepper">
+          <button type="button" data-step="-1" aria-label="Меньше гостей">−</button>
+          <input id="zl-guests" name="guests" type="number" inputmode="numeric" min={guestsRange.min} max={guestsRange.max} value="2" required data-summary="Гости" />
+          <button type="button" data-step="1" aria-label="Больше гостей">+</button>
+        </div>
+      </div>
+      <p class="zl-advice" data-advice="banquet" hidden aria-live="polite">Для компании от 9 человек удобнее банкет: отдельный зал и своё меню. <a href={url('demos/restaurant/#banquet')}>Посмотреть залы и рассчитать банкет</a></p>
+      <p class="zl-advice" data-advice="bar-limit" hidden aria-live="polite">У бара помещаются до 4 гостей. Выберите зал или террасу.</p>
+      <div class="zl-seats" role="radiogroup" aria-label="Где сидеть">
+        {seating.map((s, i) => (
+          <label class="zl-seat">
+            <input type="radio" name="seat" value={s.id} data-label={s.label} data-summary="Место" checked={i === 0} required={i === 0} />
+            <span class="zl-seat__name">{s.label}</span>
+            <span class="zl-seat__note">{s.note}</span>
+          </label>
+        ))}
+      </div>
+      <div class="zl-field">
+        <label for="zl-occasion">Повод</label>
+        <select id="zl-occasion" name="occasion" data-summary="Повод">
+          {occasions.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset class="zl-step field">
+      <legend><span class="zl-step__n">4</span> Контакт</legend>
+      <div class="zl-field-row">
+        <div class="zl-field">
+          <label for="zl-name">Имя</label>
+          <input id="zl-name" name="name" autocomplete="given-name" required minlength="2" data-summary="Имя" />
+        </div>
+        <div class="zl-field">
+          <label for="zl-phone">Телефон</label>
+          <input id="zl-phone" name="phone" type="tel" autocomplete="tel" required pattern="\+?[\d\s\(\)\-]{10,}" placeholder="+7 900 000-00-00" data-summary="Телефон" />
+        </div>
+      </div>
+      <div class="zl-field">
+        <label for="zl-comment">Пожелания <span class="zl-muted">(необязательно)</span></label>
+        <textarea id="zl-comment" name="comment" rows="2" placeholder="Детский стул, аллергия, стол подальше от двери" data-summary="Пожелания"></textarea>
+      </div>
+    </fieldset>
+  </div>
+
+  <aside class="zl-slip" aria-label="Ваша бронь">
+    <div class="zl-slip__paper">
+      <p class="zl-slip__head"><span>Зола</span><span>бронь стола</span></p>
+      <dl class="zl-slip__rows" aria-live="polite">
+        <div><dt>День</dt><dd data-s="date">не выбран</dd></div>
+        <div><dt>Время</dt><dd data-s="time">не выбрано</dd></div>
+        <div><dt>Гостей</dt><dd data-s="guests">2</dd></div>
+        <div><dt>Место</dt><dd data-s="seat">Зал</dd></div>
+        <div><dt>Повод</dt><dd data-s="occasion">Без повода</dd></div>
+      </dl>
+      <button class="zl-btn zl-btn--ember zl-slip__submit" type="submit">Забронировать стол</button>
+      <p class="zl-slip__fine">Демо-режим: бронь никуда не отправляется.</p>
+    </div>
+    <div class="zl-result" data-demo-result data-title="Бронь сформирована" hidden></div>
+  </aside>
+</form>
+
+<script>
+  import { initDateStrips, busySlots, formatDateLong } from '../../scripts/date-strip';
+  import { initDemoForms } from '../../scripts/demo-form';
+  import { slots, allSlots, clampGuests, guestAdvice, seating, toIso } from '../../data/restaurant';
+
+  const form = document.querySelector<HTMLFormElement>('[data-reserve]');
+  if (form) {
+    initDateStrips(form);
+    form.querySelectorAll<HTMLInputElement>('input[name="date"]').forEach((r) => {
+      r.dataset.summary = 'День';
+      r.dataset.label = formatDateLong(r.value);
+    });
+    initDemoForms(form.parentElement!);
+
+    const box = form.querySelector<HTMLElement>('[data-slots]')!;
+    const guests = form.querySelector<HTMLInputElement>('#zl-guests')!;
+    const S = (k: string) => form.querySelector<HTMLElement>(`[data-s="${k}"]`)!;
+    let forced: { date: string; time: string } | null = null;
+
+    const renderSlots = (date: string, keep?: string) => {
+      const busy = busySlots(date, allSlots, 7);
+      const now = new Date();
+      const isToday = date === toIso(now);
+      const past = (t: string) => {
+        if (!isToday) return false;
+        const [h, m] = t.split(':').map(Number);
+        return h * 60 + m < now.getHours() * 60 + now.getMinutes() + 45;
+      };
+      const group = (title: string, list: string[]) => `
+        <div class="zl-slots__group"><p class="zl-slots__title">${title}</p><div class="zl-slots__list">
+        ${list.map((t) => {
+          const isForced = forced && forced.date === date && forced.time === t;
+          const off = !isForced && (busy.has(t) || past(t));
+          return `<label class="zl-slot${off ? ' is-busy' : ''}"><input type="radio" name="time" value="${t}" data-summary="Время" ${off ? 'disabled' : ''} ${keep === t && !off ? 'checked' : ''} required /><span>${t}</span></label>`;
+        }).join('')}
+        </div></div>`;
+      box.innerHTML = group('Обед', slots.lunch) + group('Ужин', slots.dinner);
+      if (!box.querySelector('input:not(:disabled)')) box.insertAdjacentHTML('beforeend', '<p class="zl-hint">На этот день свободного времени нет — выберите другой.</p>');
+    };
+
+    const update = () => {
+      const fd = new FormData(form);
+      const d = fd.get('date') as string | null;
+      S('date').textContent = d ? formatDateLong(d) : 'не выбран';
+      S('time').textContent = (fd.get('time') as string) || 'не выбрано';
+      const g = clampGuests(Number(guests.value));
+      S('guests').textContent = String(g);
+      const seat = (fd.get('seat') as string) || 'hall';
+      S('seat').textContent = seating.find((s) => s.id === seat)?.label ?? '';
+      S('occasion').textContent = (fd.get('occasion') as string) || '';
+      const adv = guestAdvice(g, seat);
+      form.querySelectorAll<HTMLElement>('[data-advice]').forEach((p) => (p.hidden = p.dataset.advice !== adv));
+    };
+
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'date') {
+        const cur = (new FormData(form).get('time') as string) || undefined;
+        renderSlots(t.value, cur);
+      }
+      if (t.name === 'guests') guests.value = String(clampGuests(Number(guests.value)));
+      update();
+    });
+    form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        guests.value = String(clampGuests(Number(guests.value) + Number(b.dataset.step)));
+        update();
+      }),
+    );
+    guests.addEventListener('input', update);
+
+    document.addEventListener('zl:prefill', (ev) => {
+      const { date, time, occasion, note } = (ev as CustomEvent).detail as { date: string; time: string; occasion: string; note: string };
+      const radio = form.querySelector<HTMLInputElement>(`input[name="date"][value="${date}"]`);
+      if (radio) {
+        radio.checked = true;
+        forced = { date, time };
+        renderSlots(date, time);
+      }
+      const sel = form.querySelector<HTMLSelectElement>('#zl-occasion')!;
+      sel.value = occasion;
+      (form.querySelector<HTMLInputElement>('input[name="event"]')!).value = note;
+      const n = form.querySelector<HTMLElement>('[data-event-note]')!;
+      n.textContent = `${note}: ${formatDateLong(date)}, ${time}. День, время и повод уже выбраны — осталось указать гостей и контакт.`;
+      n.hidden = false;
+      update();
+    });
+
+    // по умолчанию — ближайший открытый день, чтобы время было видно сразу
+    for (const r of form.querySelectorAll<HTMLInputElement>('input[name="date"]:not(:disabled)')) {
+      r.checked = true;
+      renderSlots(r.value);
+      if (box.querySelector('input[name="time"]:not(:disabled)')) break;
+    }
+    update();
+  }
+</script>

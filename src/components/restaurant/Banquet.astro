@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { halls, formats, banquetOptions, calcBanquet } from '../../data/restaurant';
+import { money } from '../../utils/format';
+const img = siteImages('restaurant');
+const init = calcBanquet({ hall: 'fireplace', format: 'banquet', guests: 20 });
+---
+<div class="zl-halls">
+  {halls.map((h, i) => (
+    <article class="zl-hall">
+      <Image class="zl-hall__img" src={img[h.image]} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 30vw" alt={`${h.name}: иллюстрация`} loading="lazy" />
+      <div class="zl-hall__text">
+        <p class="zl-hall__cap">до <b>{h.max}</b> гостей</p>
+        <h3>{h.name}</h3>
+        <p>{h.note}</p>
+        <p class="zl-hall__min">Минимальный заказ {money(h.minSpend)}</p>
+      </div>
+    </article>
+  ))}
+</div>
+
+<form class="zl-bq" data-demo-form data-banquet aria-label="Расчёт и заявка на банкет">
+  <div class="zl-bq__calc">
+    <fieldset class="zl-bq__group">
+      <legend>Зал</legend>
+      <div class="zl-pills">
+        {halls.map((h, i) => (
+          <label class="zl-pill"><input type="radio" name="hall" value={h.id} checked={i === 0} data-label={h.name} data-summary="Зал" /><span>{h.name}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="zl-bq__group">
+      <legend>Формат</legend>
+      <div class="zl-formats">
+        {formats.map((f) => (
+          <label class="zl-format">
+            <input type="radio" name="format" value={f.id} checked={f.id === 'banquet'} data-label={f.name} data-summary="Формат" />
+            <span class="zl-format__name">{f.name}</span>
+            <span class="zl-format__price">от {money(f.perGuest)} за гостя</span>
+            <span class="zl-format__note">{f.note}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="zl-bq__group">
+      <legend>Гостей</legend>
+      <div class="zl-range">
+        <input type="range" name="guestsRange" min="8" max="90" value="20" aria-label="Количество гостей, ползунок" data-bq-range />
+        <input type="number" name="guests" min="8" max="90" value="20" aria-label="Количество гостей" data-bq-guests data-summary="Гостей" />
+      </div>
+      <p class="zl-hint" data-bq-cap>Каминный зал: от 8 до 24 гостей.</p>
+    </fieldset>
+    <fieldset class="zl-bq__group">
+      <legend>Дополнительно</legend>
+      {Object.entries(banquetOptions).map(([k, o]) => (
+        <label class="zl-check"><input type="checkbox" name={k} value="1" data-label={o.label} data-summary={o.label} /><span>{o.label}, +{money(o.perGuest)} за гостя</span></label>
+      ))}
+    </fieldset>
+  </div>
+
+  <div class="zl-bq__sum">
+    <p class="zl-label">Ориентир бюджета</p>
+    <p class="zl-bq__total" data-bq="total" aria-live="polite">{money(init.total)}</p>
+    <dl class="zl-bq__rows">
+      <div><dt>За гостя</dt><dd data-bq="per">{money(init.perGuest)}</dd></div>
+      <div><dt>Меню на всех</dt><dd data-bq="menu">{money(init.menu)}</dd></div>
+      <div><dt>Гостей в расчёте</dt><dd data-bq="guests">{init.guests}</dd></div>
+      <div><dt>Предоплата 30%</dt><dd data-bq="deposit">{money(init.deposit)}</dd></div>
+    </dl>
+    <p class="zl-bq__min" data-bq="min" hidden>Меню не дотягивает до минимального заказа зала — в расчёте учтён минимум. Разницу можно добрать вином или ужином шефа.</p>
+    <input type="hidden" name="estimate" data-bq-estimate data-summary="Ориентир" value={money(init.total)} />
+
+    <div class="zl-bq__contact">
+      <div class="zl-field"><label for="bq-name">Имя</label><input id="bq-name" name="name" required minlength="2" autocomplete="name" data-summary="Имя" /></div>
+      <div class="zl-field"><label for="bq-phone">Телефон</label><input id="bq-phone" name="phone" type="tel" required pattern="\+?[\d\s\(\)\-]{10,}" autocomplete="tel" placeholder="+7 900 000-00-00" data-summary="Телефон" /></div>
+      <div class="zl-field"><label for="bq-date">Желаемая дата</label><input id="bq-date" name="date" type="date" required data-summary="Дата" /></div>
+    </div>
+    <button class="zl-btn zl-btn--cream" type="submit">Отправить заявку на банкет</button>
+    <p class="zl-slip__fine">Менеджер перезвонит и пришлёт меню — в рабочей версии. Сейчас это демо.</p>
+    <div class="zl-result zl-result--dark" data-demo-result data-title="Заявка на банкет сформирована" hidden></div>
+  </div>
+</form>
+
+<script>
+  import { calcBanquet, halls } from '../../data/restaurant';
+  import { money } from '../../utils/format';
+  import { initDemoForms } from '../../scripts/demo-form';
+  const f = document.querySelector<HTMLFormElement>('[data-banquet]');
+  if (f) {
+    initDemoForms(f.parentElement!);
+    const range = f.querySelector<HTMLInputElement>('[data-bq-range]')!;
+    const num = f.querySelector<HTMLInputElement>('[data-bq-guests]')!;
+    const date = f.querySelector<HTMLInputElement>('#bq-date')!;
+    const t = new Date(); t.setDate(t.getDate() + 3);
+    date.min = t.toISOString().slice(0, 10);
+    const B = (k: string) => f.querySelector<HTMLElement>(`[data-bq="${k}"]`)!;
+    const run = (src?: 'range' | 'num') => {
+      const fd = new FormData(f);
+      const hall = halls.find((h) => h.id === fd.get('hall'))!;
+      if (src === 'range') num.value = range.value;
+      const r = calcBanquet({ hall: hall.id, format: String(fd.get('format')), guests: Number(src === 'range' ? range.value : num.value) || hall.min, pairing: fd.has('pairing'), welcome: fd.has('welcome') });
+      range.min = String(hall.min); range.max = String(hall.max); num.min = String(hall.min); num.max = String(hall.max);
+      if (src !== 'num' || Number(num.value) !== r.guests) { range.value = String(r.guests); }
+      if (src !== 'num') num.value = String(r.guests);
+      f.querySelector<HTMLElement>('[data-bq-cap]')!.textContent = `${hall.name}: от ${hall.min} до ${hall.max} гостей.`;
+      B('total').textContent = money(r.total);
+      B('per').textContent = money(r.perGuest);
+      B('menu').textContent = money(r.menu);
+      B('guests').textContent = String(r.guests);
+      B('deposit').textContent = money(r.deposit);
+      B('min').hidden = !r.belowMin;
+      f.querySelector<HTMLInputElement>('[data-bq-estimate]')!.value = money(r.total);
+    };
+    range.addEventListener('input', () => run('range'));
+    num.addEventListener('input', () => run('num'));
+    num.addEventListener('change', () => run());
+    f.addEventListener('change', (e) => { const n = (e.target as HTMLInputElement).name; if (n !== 'guests' && n !== 'guestsRange') run(); });
+    run();
+  }
+</script>

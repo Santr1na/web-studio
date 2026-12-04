@@ -1,0 +1,20 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { info } from '../../data/restaurant';
+---
+<footer class="zl-footer">
+  <div class="zl-wrap zl-footer__in">
+    <div class="zl-footer__brand">
+      <Logo />
+      <p>Кухня открытого огня. {info.address}, {info.hoursShort}.</p>
+    </div>
+    <nav class="zl-footer__nav" aria-label="Подвал">
+      <a href={url('demos/restaurant/menu/')}>Меню</a>
+      <a href={url('demos/restaurant/#events')}>Афиша</a>
+      <a href={url('demos/restaurant/#banquet')}>Банкеты</a>
+      <a href={url('demos/restaurant/#reserve')}>Бронь стола</a>
+    </nav>
+    <p class="zl-footer__legal">Демонстрационный сайт. Ресторан «Зола», шеф, блюда, цены и события вымышлены; фотографии — стоковые иллюстрации. Бронирование и заявки ничего не отправляют.</p>
+  </div>
+</footer>

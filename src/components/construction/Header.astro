@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { bureau } from '../../data/construction';
+const home = 'demos/construction/';
+const links = [
+  { href: url(`${home}#projects`), label: 'Проекты', no: '01' },
+  { href: url(`${home}#stages`), label: 'Этапы', no: '02' },
+  { href: url(`${home}#calc`), label: 'Бюджет', no: '03' },
+  { href: url(`${home}#request`), label: 'Заявка', no: '04' },
+];
+---
+<header class="rf-header">
+  <div class="rf-header__in">
+    <a class="rf-header__logo" href={url(home)} aria-label="Рельеф — на главную"><Logo /></a>
+    <nav class="rf-header__nav" aria-label="Основная навигация">
+      <ul>{links.map((l) => <li><a href={l.href}><span>{l.no}</span>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="rf-header__phone" href={bureau.phoneHref}>{bureau.phone}</a>
+    <a class="rf-btn rf-btn--dark rf-header__cta" href={url(`${home}#request`)}>Обсудить дом</a>
+    <button class="rf-header__burger" type="button" data-nav-toggle aria-controls="rf-menu" aria-expanded="false">
+      <span class="rf-burger" aria-hidden="true"><i></i><i></i></span><span class="rf-sr">Меню</span>
+    </button>
+  </div>
+  <div class="rf-menu" id="rf-menu" data-open="false">
+    <nav aria-label="Мобильная навигация">
+      <ol>
+        {links.map((l) => <li><a href={l.href}><small>§ {l.no}</small><span>{l.label}</span></a></li>)}
+      </ol>
+    </nav>
+    <p class="rf-menu__foot"><a href={bureau.phoneHref}>{bureau.phone}</a> — демо-номер<br />{bureau.hours}</p>
+  </div>
+</header>
+<script>
+  import { initNav } from '../../scripts/nav';
+  initNav();
+</script>

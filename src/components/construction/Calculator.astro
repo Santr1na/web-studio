@@ -1,0 +1,150 @@
+---
+import { techs, foundations, roofs, facades, finishes, options, areaLimits, defaultBudget, calcBudget, type TechKey } from '../../data/construction';
+import { money } from '../../utils/format';
+const init = calcBudget(defaultBudget);
+const radio = (name: string, map: Record<string, { label: string; perM2: number }>, def: string) =>
+  Object.entries(map).map(([k, v]) => ({ name, k, label: v.label, note: v.perM2 ? `${money(v.perM2)} / м²` : 'входит', checked: k === def }));
+const groups = [
+  { title: 'Фундамент', items: radio('foundation', foundations, defaultBudget.foundation) },
+  { title: 'Кровля', items: radio('roof', roofs, defaultBudget.roof) },
+  { title: 'Фасад', items: radio('facade', facades, defaultBudget.facade) },
+];
+const optFmt = (o: { fixed?: number; perM2?: number }) => (o.fixed ? money(o.fixed) : `${money(o.perM2 ?? 0)} / м²`);
+---
+<form class="rf-calc" data-calc aria-label="Калькулятор бюджета дома" onsubmit="return false">
+  <div class="rf-calc__inputs">
+    <p class="rf-calc__house" data-calc-house hidden></p>
+    <fieldset class="rf-calc__area">
+      <legend>Площадь дома</legend>
+      <p class="rf-calc__readout"><output data-area-out for="rf-area">{defaultBudget.area}</output> м²</p>
+      <input id="rf-area" type="range" name="area" min={areaLimits.min} max={areaLimits.max} step={areaLimits.step} value={defaultBudget.area} aria-label="Площадь, м²" />
+      <div class="rf-calc__ticks" aria-hidden="true"><span>80</span><span>150</span><span>250</span><span>350 м²</span></div>
+      <label class="rf-calc__num">Точно: <input type="number" name="areaNum" min={areaLimits.min} max={areaLimits.max} value={defaultBudget.area} aria-label="Площадь числом, м²" /> м²</label>
+    </fieldset>
+
+    <fieldset class="rf-calc__group">
+      <legend>Технология</legend>
+      <div class="rf-opts rf-opts--tech">
+        {(Object.keys(techs) as TechKey[]).map((k) => (
+          <label class="rf-opt"><input type="radio" name="tech" value={k} checked={k === defaultBudget.tech} /><span class="rf-opt__l">{techs[k].label}</span><span class="rf-opt__n">{money(techs[k].perM2)} / м² · {techs[k].note}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    {groups.map((g) => (
+      <fieldset class="rf-calc__group">
+        <legend>{g.title}</legend>
+        <div class="rf-opts">
+          {g.items.map((it) => <label class="rf-opt"><input type="radio" name={it.name} value={it.k} checked={it.checked} /><span class="rf-opt__l">{it.label}</span><span class="rf-opt__n">{it.note}</span></label>)}
+        </div>
+      </fieldset>
+    ))}
+
+    <fieldset class="rf-calc__group">
+      <legend>Готовность</legend>
+      <div class="rf-finish">
+        {Object.entries(finishes).map(([k, f]) => (
+          <label class="rf-finish__step"><input type="radio" name="finish" value={k} checked={k === defaultBudget.finish} /><span class="rf-finish__l">{f.label}</span><span class="rf-finish__n">{f.note}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="rf-calc__group">
+      <legend>Опции</legend>
+      <div class="rf-checks">
+        {Object.entries(options).map(([k, o]) => (
+          <label class="rf-check"><input type="checkbox" name="options" value={k} /><span>{o.label}</span><span class="rf-check__p">{optFmt(o)}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <aside class="rf-calc__result" aria-label="Результат расчёта">
+    <p class="rf-calc__label">Ориентир бюджета</p>
+    <p class="rf-calc__range" aria-live="polite"><span>от <b data-out="min">{money(init.min)}</b></span><span>до <b data-out="max">{money(init.max)}</b></span></p>
+    <ul class="rf-bars" data-bars>
+      {init.parts.map((p) => (
+        <li data-part={p.key}><span class="rf-bars__l">{p.label}</span><span class="rf-bars__v">{money(p.sum)}</span><span class="rf-bars__t"><i style={`width:${(p.sum / init.total) * 100}%`}></i></span></li>
+      ))}
+    </ul>
+    <div class="rf-calc__time">
+      <p><span class="rf-calc__label">Срок строительства</span> <b data-out="months">{String(init.months).replace('.', ',')}</b> <span data-out="monthsWord">мес.</span></p>
+      <div class="rf-months" data-months aria-hidden="true"></div>
+    </div>
+    <p class="rf-calc__fine">Расчёт ориентировочный: точная смета — после эскиза и выезда на участок. Цены демонстрационные.</p>
+    <button type="button" class="rf-btn rf-btn--paper" data-calc-send>Отправить расчёт в заявку</button>
+  </aside>
+</form>
+
+<script>
+  import { calcBudget, getHouse, areaLimits, type BudgetInput, type OptionKey, type TechKey } from '../../data/construction';
+  import { money, plural } from '../../utils/format';
+  const f = document.querySelector<HTMLFormElement>('[data-calc]');
+  if (f) {
+    const range = f.querySelector<HTMLInputElement>('input[name="area"]')!;
+    const num = f.querySelector<HTMLInputElement>('input[name="areaNum"]')!;
+    const out = (k: string) => f.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    let last = '';
+    const read = (): BudgetInput => {
+      const fd = new FormData(f);
+      return {
+        area: Number(range.value), tech: fd.get('tech') as TechKey, foundation: fd.get('foundation') as BudgetInput['foundation'],
+        roof: fd.get('roof') as BudgetInput['roof'], facade: fd.get('facade') as BudgetInput['facade'], finish: fd.get('finish') as BudgetInput['finish'],
+        options: fd.getAll('options') as OptionKey[],
+      };
+    };
+    const render = () => {
+      const input = read();
+      const r = calcBudget(input);
+      f.querySelector<HTMLElement>('[data-area-out]')!.textContent = String(r.area);
+      out('min').textContent = money(r.min);
+      out('max').textContent = money(r.max);
+      out('months').textContent = String(r.months).replace('.', ',');
+      out('monthsWord').textContent = Number.isInteger(r.months) ? plural(r.months, ['месяц', 'месяца', 'месяцев']) : 'месяца';
+      r.parts.forEach((p) => {
+        const li = f.querySelector<HTMLElement>(`[data-part="${p.key}"]`)!;
+        li.querySelector('.rf-bars__l')!.textContent = p.label;
+        li.querySelector('.rf-bars__v')!.textContent = money(p.sum);
+        li.querySelector<HTMLElement>('i')!.style.width = `${r.total ? (p.sum / r.total) * 100 : 0}%`;
+        li.hidden = p.key === 'options' && p.sum === 0 || p.key === 'finish' && p.sum === 0;
+      });
+      const m = f.querySelector<HTMLElement>('[data-months]')!;
+      m.innerHTML = Array.from({ length: Math.ceil(r.months) }, (_, i) => `<i class="${i + 1 > r.months ? 'half' : ''}"></i>`).join('');
+      const labels: Record<string, string> = { frame: 'каркас', aerated: 'газобетон', glulam: 'клеёный брус', brick: 'кирпич' };
+      last = `${r.area} м², ${labels[input.tech]}, ${money(r.min)} – ${money(r.max)}, ~${String(r.months).replace('.', ',')} мес.`;
+      f.dataset.summary = last;
+    };
+    range.addEventListener('input', () => { num.value = range.value; render(); });
+    num.addEventListener('change', () => {
+      const v = Math.min(areaLimits.max, Math.max(areaLimits.min, Math.round(Number(num.value) || areaLimits.min)));
+      num.value = String(v); range.value = String(v); render();
+    });
+    f.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name !== 'areaNum') render(); });
+
+    // префилл из ссылки со страницы проекта: ?area=186&tech=glulam&house=sosny
+    const q = new URLSearchParams(location.search);
+    const house = getHouse(q.get('house') || '');
+    if (q.get('area')) { const v = Math.min(areaLimits.max, Math.max(areaLimits.min, Number(q.get('area')) || 150)); range.value = String(v); num.value = String(v); }
+    const tech = q.get('tech');
+    if (tech) f.querySelector<HTMLInputElement>(`input[name="tech"][value="${CSS.escape(tech)}"]`)?.click();
+    if (house) {
+      const note = f.querySelector<HTMLElement>('[data-calc-house]')!;
+      note.textContent = `Расчёт для проекта «${house.name}», ${house.area} м². Поменяйте параметры, если хотите сравнить варианты.`;
+      note.hidden = false;
+      const opt = document.querySelector<HTMLOptionElement>(`#rq-project option[data-slug="${house.slug}"]`);
+      if (opt) opt.selected = true;
+    }
+    render();
+    f.dataset.ready = '1';
+
+    f.querySelector('[data-calc-send]')?.addEventListener('click', () => {
+      const field = document.querySelector<HTMLInputElement>('#rq-estimate');
+      if (field) field.value = last;
+      const box = document.querySelector<HTMLElement>('[data-estimate-box]');
+      if (box) { box.hidden = false; box.querySelector('b')!.textContent = last; }
+      const target = document.getElementById('request');
+      target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      document.querySelector<HTMLInputElement>('#rq-name')?.focus({ preventScroll: true });
+    });
+  }
+</script>

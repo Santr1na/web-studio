@@ -1,0 +1,86 @@
+---
+import { plans, compare, planPrice, YEAR_MONTHS_PAID } from '../../data/fitness';
+import { money } from '../../utils/format';
+import { url } from '../../utils/url';
+const cell = (v: string | boolean) => (v === true ? 'yes' : v === false ? 'no' : v);
+---
+<section class="tp-sec tp-sec--light tp-plans" id="plans" aria-labelledby="tp-plans-h">
+  <div class="tp-wrap">
+    <div class="tp-sh">
+      <h2 id="tp-plans-h" class="tp-h2">Абонементы</h2>
+      <p>Годовой абонемент стоит как {YEAR_MONTHS_PAID} месяцев. Цены демонстрационные.</p>
+    </div>
+
+    <fieldset class="tp-period">
+      <legend class="tp-sr">Период абонемента</legend>
+      <label><input type="radio" name="period" value="month" checked data-period /><span>Месяц</span></label>
+      <label><input type="radio" name="period" value="year" data-period /><span>Год <small>−2 месяца</small></span></label>
+    </fieldset>
+
+    <!-- десктоп: таблица сравнения -->
+    <div class="tp-cmp-wrap">
+      <table class="tp-cmp">
+        <caption class="tp-sr">Сравнение абонементов</caption>
+        <thead>
+          <tr>
+            <td></td>
+            {plans.map((p) => (
+              <th scope="col" class:list={{ 'is-hot': p.id === 'full' }}>
+                <span class="tp-cmp__name">{p.name}</span>
+                <span class="tp-cmp__price"><b data-price={p.id} data-testid={`price-${p.id}`}>{money(planPrice(p.id, 'month').total)}</b><small data-unit>/ мес</small></span>
+                <span class="tp-cmp__per" data-per={p.id}>&nbsp;</span>
+                <span class="tp-cmp__tag">{p.tagline}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {compare.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {plans.map((p) => {
+                const v = cell(r.values[p.id]);
+                return (
+                  <td class:list={{ 'is-hot': p.id === 'full' }}>
+                    {v === 'yes' ? <span class="tp-yes"><span class="tp-sr">есть</span></span> : v === 'no' ? <span class="tp-no">—<span class="tp-sr">нет</span></span> : v}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+          <tr class="tp-cmp__act">
+            <td></td>
+            {plans.map((p) => (
+              <td class:list={{ 'is-hot': p.id === 'full' }}>
+                <a class:list={['tp-btn', p.id === 'full' ? 'tp-btn--lime' : 'tp-btn--dark']} href={url('demos/fitness/#trial')} data-plan-pick={p.id}>Начать с пробного<span class="tp-sr">: {p.name}</span></a>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- мобильный: переключатель тарифов -->
+    <div class="tp-pm" data-tabs>
+      <div class="tp-pm__tabs" role="tablist" aria-label="Тарифы">
+        {plans.map((p) => (
+          <button type="button" role="tab" id={`pm-tab-${p.id}`} aria-controls={`pm-${p.id}`} aria-selected={p.id === 'full' ? 'true' : 'false'}>{p.name}</button>
+        ))}
+      </div>
+      {plans.map((p) => (
+        <div class="tp-pm__panel" role="tabpanel" id={`pm-${p.id}`} aria-labelledby={`pm-tab-${p.id}`} hidden={p.id !== 'full'}>
+          <p class="tp-pm__price"><b data-price={p.id}>{money(planPrice(p.id, 'month').total)}</b><small data-unit>/ мес</small></p>
+          <p class="tp-pm__per" data-per={p.id}>&nbsp;</p>
+          <p class="tp-pm__tag">{p.tagline}</p>
+          <dl class="tp-pm__list">
+            {compare.map((r) => {
+              const v = cell(r.values[p.id]);
+              return <div class:list={{ 'is-no': v === 'no' }}><dt>{r.label}</dt><dd>{v === 'yes' ? 'есть' : v === 'no' ? 'нет' : v}</dd></div>;
+            })}
+          </dl>
+          <a class="tp-btn tp-btn--lime tp-btn--lg tp-btn--full" href={url('demos/fitness/#trial')}>Начать с пробного</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

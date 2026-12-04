@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { company } from '../../data/auto-service';
+const base = 'demos/auto-service/';
+const links = [
+  ['Виды работ', 'works'],
+  ['Прайс и смета', 'price'],
+  ['Порядок', 'process'],
+  ['Мастерская', 'workshop'],
+  ['Вопросы', 'faq'],
+  ['Контакты', 'contacts'],
+];
+---
+<header class="as-head">
+  <div class="as-head__in">
+    <a class="as-head__brand" href={url(base)} aria-label="Кардан — на главную">
+      <Logo />
+    </a>
+    <nav class="as-head__nav" aria-label="Разделы">
+      <ul>
+        {links.map(([t, id]) => <li><a href={url(`${base}#${id}`)}>{t}</a></li>)}
+      </ul>
+    </nav>
+    <button type="button" class="as-head__search" data-palette-open aria-haspopup="dialog" aria-label="Найти работу в прайсе">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span class="as-head__search-t">Найти работу</span>
+      <kbd>/</kbd>
+    </button>
+    <a class="as-head__phone" href={company.phoneHref}><span>{company.phone}</span><small>демо-номер</small></a>
+    <a class="as-btn as-btn--sig as-head__cta" href={url(`${base}#request`)}>Заявка</a>
+    <button type="button" class="as-head__burger" data-nav-toggle aria-controls="as-menu" aria-expanded="false">
+      <span class="as-head__burger-l" aria-hidden="true"></span>
+      <span class="as-head__burger-t">Меню</span>
+    </button>
+  </div>
+  <div class="as-menu" id="as-menu" data-open="false">
+    <nav aria-label="Мобильное меню">
+      <ol>
+        {links.map(([t, id], i) => (
+          <li><a href={url(`${base}#${id}`)}><span>{String(i + 1).padStart(2, '0')}</span>{t}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="as-menu__foot">
+      <button type="button" class="as-btn as-btn--line" data-palette-open>Поиск по 40 работам</button>
+      <a class="as-btn as-btn--sig" href={company.phoneHref}>Позвонить: {company.phone}</a>
+      <p>Номер демонстрационный. {company.hours.map(([d, h]) => `${d} ${h}`).join(', ')}.</p>
+    </div>
+  </div>
+</header>

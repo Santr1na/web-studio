@@ -1,0 +1,235 @@
+---
+/**
+ * Запись: направление → врач → дата и время → контакты → сводка.
+ * Шаги переключаются кнопками «Далее/Назад» с проверкой текущего шага; отправка — честная демо.
+ */
+import { directions, doctors, categories } from '../../data/dental';
+import { money } from '../../utils/format';
+const steps = ['Направление', 'Врач', 'Дата и время', 'Контакты'];
+---
+<div class="dn-book" data-booking>
+  <ol class="dn-steps" aria-label="Шаги записи">
+    {steps.map((s, i) => <li data-step-tab={i} aria-current={i === 0 ? 'step' : undefined}><span>{i + 1}</span>{s}</li>)}
+  </ol>
+
+  <form class="dn-book__form" data-demo-form data-book-form novalidate aria-label="Запись на приём">
+    <input type="hidden" name="reason" data-summary="Ваш вопрос" value="" />
+
+    <fieldset class="dn-panel" data-step="0">
+      <legend class="dn-panel__title">Что нужно сделать?</legend>
+      <p class="dn-reason" data-reason-note hidden></p>
+      <div class="dn-dirs">
+        {categories.map((c) => {
+          const list = directions.filter((d) => d.cat === c.id);
+          return (
+            <div class="dn-dirs__group">
+              <p class="dn-dirs__cat">{c.label}</p>
+              {list.map((d) => (
+                <label class="dn-radio">
+                  <input type="radio" name="direction" value={d.id} required={d.id === directions[0].id} data-summary="Направление" data-label={d.name} />
+                  <span><b>{d.name}</b><small>от {money(d.from)}</small></span>
+                </label>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      <p class="dn-err" data-err hidden>Выберите направление — если не уверены, подойдёт «Осмотр и консультация».</p>
+    </fieldset>
+
+    <fieldset class="dn-panel" data-step="1" hidden>
+      <legend class="dn-panel__title">К кому записаться?</legend>
+      <div class="dn-docs" data-docs>
+        <label class="dn-radio dn-radio--doc" data-doc-any>
+          <input type="radio" name="doctor" value="any" required data-summary="Врач" data-label="Любой свободный врач" />
+          <span><i class="dn-mono dn-mono--any" aria-hidden="true">?</i><b>Любой свободный врач</b><small>подберём по направлению</small></span>
+        </label>
+        {doctors.map((d) => (
+          <label class="dn-radio dn-radio--doc" data-doc={d.id} data-dirs={d.directions.join(' ')}>
+            <input type="radio" name="doctor" value={d.id} data-summary="Врач" data-label={`${d.name}, ${d.role.toLowerCase()} (вымышленный)`} />
+            <span><i class="dn-mono" aria-hidden="true">{d.initials}</i><b>{d.name}</b><small>{d.role} · вымышленный специалист</small></span>
+          </label>
+        ))}
+      </div>
+      <p class="dn-err" data-err hidden>Выберите врача или «Любой свободный врач».</p>
+    </fieldset>
+
+    <fieldset class="dn-panel" data-step="2" hidden>
+      <legend class="dn-panel__title">Когда удобно?</legend>
+      <p class="dn-label" id="dn-date-l">Дата <small>в воскресенье клиника закрыта</small></p>
+      <div class="dn-dates" data-date-strip data-name="date" data-days="14" data-closed="0" role="radiogroup" aria-labelledby="dn-date-l"></div>
+      <input type="hidden" name="dateText" data-summary="Дата" value="" />
+      <p class="dn-label" id="dn-time-l">Время <small data-time-hint>сначала выберите дату</small></p>
+      <div class="dn-times" data-times role="radiogroup" aria-labelledby="dn-time-l"></div>
+      <p class="dn-err" data-err hidden>Выберите дату и свободное время.</p>
+    </fieldset>
+
+    <fieldset class="dn-panel" data-step="3" hidden>
+      <legend class="dn-panel__title">Как с вами связаться?</legend>
+      <div class="dn-fields">
+        <div class="field"><label for="dn-name">Имя</label><input id="dn-name" name="name" required minlength="2" autocomplete="name" data-summary="Имя" /></div>
+        <div class="field"><label for="dn-phone">Телефон</label><input id="dn-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern="[\d\s\(\)\+\-]{10,}" placeholder="+7 900 000-00-00" data-summary="Телефон" /></div>
+        <div class="field field--wide"><label for="dn-note">Комментарий <small>необязательно</small></label><textarea id="dn-note" name="note" rows="3" data-summary="Комментарий" placeholder="Например: боюсь уколов, нужен приём после 18:00"></textarea></div>
+        <label class="dn-check field--wide">
+          <input type="checkbox" name="anxious" value="yes" data-summary="Пожелание" data-label="Волнуюсь — нужно больше времени на разговор" />
+          <span>Я волнуюсь — пусть врач заложит больше времени на разговор</span>
+        </label>
+      </div>
+      <p class="dn-err" data-err hidden>Укажите имя и телефон — по нему администратор подтвердит запись.</p>
+    </fieldset>
+
+    <div class="dn-book__nav" data-nav>
+      <button type="button" class="dn-btn dn-btn--ghost" data-prev hidden>Назад</button>
+      <button type="button" class="dn-btn dn-btn--sage" data-next>Далее</button>
+      <button type="submit" class="dn-btn dn-btn--sage" data-submit hidden>Записаться</button>
+    </div>
+    <div class="dn-result" data-demo-result data-title="Запись сформирована" hidden></div>
+  </form>
+
+  <aside class="dn-book__sum" aria-label="Ваш выбор">
+    <p class="dn-book__sumtitle">Ваш выбор</p>
+    <dl>
+      <div><dt>Направление</dt><dd data-s="direction">не выбрано</dd></div>
+      <div><dt>Врач</dt><dd data-s="doctor">не выбран</dd></div>
+      <div><dt>Дата и время</dt><dd data-s="when">не выбраны</dd></div>
+      <div><dt>Первый приём</dt><dd data-s="price">—</dd></div>
+    </dl>
+    <p class="dn-book__sumnote">Цены демонстрационные. Информация на сайте не является медицинской рекомендацией.</p>
+  </aside>
+</div>
+
+<script>
+  import { initDateStrips, formatDateLong, busySlots } from '../../scripts/date-strip';
+  import { initDemoForms } from '../../scripts/demo-form';
+  import { directions, doctors, slotsForDate, doctorWorks, type DirectionId } from '../../data/dental';
+  import { money } from '../../utils/format';
+
+  const root = document.querySelector<HTMLElement>('[data-booking]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-book-form]')!;
+    initDateStrips(form);
+    initDemoForms(root);
+    const panels = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const tabs = [...root.querySelectorAll<HTMLElement>('[data-step-tab]')];
+    const prev = form.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const val = (n: string) => form.querySelector<HTMLInputElement>(`[name="${n}"]:checked`)?.value || '';
+    const s = (k: string) => root.querySelector<HTMLElement>(`[data-s="${k}"]`)!;
+    let step = 0;
+
+    const go = (i: number, focus = true) => {
+      step = Math.max(0, Math.min(panels.length - 1, i));
+      panels.forEach((p, j) => { p.hidden = j !== step; });
+      tabs.forEach((t, j) => { t.toggleAttribute('aria-current', j === step); if (j === step) t.setAttribute('aria-current', 'step'); t.classList.toggle('is-done', j < step); });
+      prev.hidden = step === 0;
+      next.hidden = step === panels.length - 1;
+      submit.hidden = step !== panels.length - 1;
+      if (focus) panels[step].querySelector<HTMLElement>('legend')?.setAttribute('tabindex', '-1');
+      if (focus) panels[step].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+    };
+    const validStep = (i: number) => {
+      const fields = [...panels[i].querySelectorAll<HTMLInputElement>('input, textarea')];
+      const bad = fields.find((f) => !f.checkValidity());
+      panels[i].querySelector<HTMLElement>('[data-err]')!.hidden = !bad;
+      fields.forEach((f) => f.removeAttribute('aria-invalid'));
+      if (bad) { bad.setAttribute('aria-invalid', 'true'); if (bad.type !== 'radio') bad.focus(); }
+      return !bad;
+    };
+    next.addEventListener('click', () => { if (validStep(step)) go(step + 1); });
+    prev.addEventListener('click', () => go(step - 1));
+
+    function filterDoctors() {
+      const dir = val('direction');
+      form.querySelectorAll<HTMLElement>('[data-doc]').forEach((l) => {
+        const ok = !dir || (l.dataset.dirs || '').split(' ').includes(dir);
+        l.hidden = !ok;
+        if (!ok) l.querySelector<HTMLInputElement>('input')!.checked = false;
+      });
+    }
+    const times = form.querySelector<HTMLElement>('[data-times]')!;
+    function renderTimes() {
+      const date = val('date');
+      const docId = val('doctor');
+      const doc = doctors.find((d) => d.id === docId);
+      const hint = form.querySelector<HTMLElement>('[data-time-hint]')!;
+      if (!date) { times.innerHTML = ''; hint.textContent = 'сначала выберите дату'; return; }
+      if (doc && !doctorWorks(doc, date)) {
+        times.innerHTML = `<p class="dn-times__none">${doc.name} не принимает в этот день. Выберите другую дату или «Любой свободный врач».</p>`;
+        hint.textContent = '';
+        return;
+      }
+      const all = slotsForDate(date);
+      const salt = doc ? doctors.indexOf(doc) + 11 : 7;
+      const busy = busySlots(date, all, salt);
+      const now = new Date();
+      const today = date === `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const past = (t: string) => today && Number(t.slice(0, 2)) * 60 <= now.getHours() * 60 + now.getMinutes() + 60;
+      const prevT = val('time');
+      const free = all.filter((t) => !busy.has(t) && !past(t));
+      times.innerHTML = all.map((t) => {
+        const ok = free.includes(t);
+        return `<label class="dn-time${ok ? '' : ' is-busy'}"><input type="radio" name="time" value="${t}" data-summary="Время" ${ok ? '' : 'disabled'} ${t === free[0] ? 'required' : ''} ${ok && t === prevT ? 'checked' : ''}/><span>${t}</span></label>`;
+      }).join('') + (free.length ? '' : '<p class="dn-times__none">На этот день свободного времени нет.</p>');
+      hint.textContent = free.length ? `свободно ${free.length} из ${all.length}` : '';
+    }
+    function summary() {
+      const d = directions.find((x) => x.id === val('direction'));
+      const doc = doctors.find((x) => x.id === val('doctor'));
+      const date = val('date');
+      const time = val('time');
+      s('direction').textContent = d ? d.name : 'не выбрано';
+      s('doctor').textContent = doc ? doc.name : val('doctor') === 'any' ? 'любой свободный' : 'не выбран';
+      s('when').textContent = date ? `${formatDateLong(date)}${time ? `, ${time}` : ''}` : 'не выбраны';
+      s('price').textContent = d ? `от ${money(d.from)}` : '—';
+      form.querySelector<HTMLInputElement>('[name="dateText"]')!.value = date ? formatDateLong(date) : '';
+    }
+    form.addEventListener('change', (e) => {
+      const n = (e.target as HTMLInputElement).name;
+      if (n === 'direction') filterDoctors();
+      if (n === 'date' || n === 'doctor' || n === 'direction') renderTimes();
+      // текстовые поля прячут ошибку по вводу, а не по blur — иначе кнопка «Записаться» сдвигается прямо под курсором
+      const t = (e.target as HTMLInputElement).type;
+      if (t === 'radio' || t === 'checkbox') panels[step].querySelector<HTMLElement>('[data-err]')!.hidden = true;
+      summary();
+    });
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.type === 'radio' || el.type === 'checkbox') return;
+      if (el.checkValidity()) el.removeAttribute('aria-invalid');
+      const ok = [...panels[step].querySelectorAll<HTMLInputElement>('input, textarea')].every((f) => f.checkValidity());
+      if (ok) panels[step].querySelector<HTMLElement>('[data-err]')!.hidden = true;
+    });
+    form.addEventListener('demo:invalid', (e) => {
+      const f = (e as CustomEvent).detail.field as string;
+      const i = panels.findIndex((p) => p.querySelector(`[name="${f}"]`));
+      if (i >= 0 && i !== step) go(i);
+      if (i >= 0) panels[i].querySelector<HTMLElement>('[data-err]')!.hidden = false;
+    });
+    form.addEventListener('demo:submitted', () => {
+      form.querySelector<HTMLElement>('[data-nav]')!.hidden = true;
+      panels.forEach((p) => { p.hidden = true; });
+      tabs.forEach((t) => { t.classList.add('is-done'); t.removeAttribute('aria-current'); });
+    });
+
+    // Предзаполнение со схемы, из каталога направлений и карточек врачей
+    document.addEventListener('dental:book', (e) => {
+      const { direction, doctor, reason } = (e as CustomEvent).detail as { direction?: DirectionId; doctor?: string; reason?: string };
+      if (direction) { const r = form.querySelector<HTMLInputElement>(`[name="direction"][value="${direction}"]`); if (r) r.checked = true; }
+      filterDoctors();
+      if (doctor) { const r = form.querySelector<HTMLInputElement>(`[name="doctor"][value="${doctor}"]`); if (r) r.checked = true; }
+      const note = form.querySelector<HTMLElement>('[data-reason-note]')!;
+      form.querySelector<HTMLInputElement>('[name="reason"]')!.value = reason || '';
+      note.hidden = !reason;
+      note.textContent = reason ? `Ваш вопрос: ${reason}. Мы передадим его врачу.` : '';
+      renderTimes();
+      summary();
+      go(doctor ? 2 : direction ? 1 : 0, false);
+      root.closest('section')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => panels[step].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true }), 50);
+    });
+    panels.forEach((p) => p.querySelector('legend')?.setAttribute('tabindex', '-1'));
+    go(0, false);
+    summary();
+  }
+</script>

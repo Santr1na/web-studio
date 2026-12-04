@@ -1,0 +1,52 @@
+---
+/** План этажа, нарисованный из данных: наружные стены 0,4 м, перегородки 0,12 м, проёмы с дугой открывания, площади, общие размеры. */
+import { roomArea, floorArea, type Floor } from '../../data/construction';
+interface Props { floor: Floor; title: string }
+const { floor, title } = Astro.props;
+const S = 38; // px на метр
+const P = 46; // поле под размерные линии
+const W = floor.w * S, H = floor.h * S;
+const fmt = (n: number) => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const doors = floor.doors.map((d) => {
+  const w = (d.w ?? 0.9) * S;
+  const x = d.x * S, y = d.y * S;
+  if (d.o === 'h') {
+    const dir = d.y * S >= H - 0.5 ? -1 : 1;
+    return { gap: { x, y: y - 9, w, h: 18 }, leaf: `M${x} ${y} L${x} ${y + dir * w}`, arc: `M${x + w} ${y} A${w} ${w} 0 0 ${dir > 0 ? 1 : 0} ${x} ${y + dir * w}`, entry: d.entry };
+  }
+  const dir = d.x * S >= W - 0.5 ? -1 : 1;
+  return { gap: { x: x - 9, y, w: 18, h: w }, leaf: `M${x} ${y} L${x + dir * w} ${y}`, arc: `M${x} ${y + w} A${w} ${w} 0 0 ${dir > 0 ? 0 : 1} ${x + dir * w} ${y}`, entry: d.entry };
+});
+const fs = (r: { name: string; w: number }) => Math.max(9, Math.min(13, (r.w * S - 10) / (r.name.length * 0.62)));
+---
+<figure class="rf-plan">
+  <div class="rf-plan__scroll" tabindex="0" role="group" aria-label={`${title}: план, ${fmt(floorArea(floor))} м²`}>
+    <svg viewBox={`0 0 ${W + P * 2} ${H + P * 2}`} width={W + P * 2} height={H + P * 2} role="img" aria-labelledby={`plan-${floor.id}-t`}>
+      <title id={`plan-${floor.id}-t`}>{title}: {floor.rooms.map((r) => `${r.name} ${fmt(roomArea(r))} м²`).join(', ')}</title>
+      <g transform={`translate(${P} ${P})`}>
+        <rect class="pl-fill" x="0" y="0" width={W} height={H} />
+        {floor.rooms.map((r) => <rect class="pl-room" x={r.x * S} y={r.y * S} width={r.w * S} height={r.h * S} />)}
+        <rect class="pl-outer" x="0" y="0" width={W} height={H} />
+        {doors.map((d) => (
+          <g class:list={['pl-door', { 'is-entry': d.entry }]}>
+            <rect class="pl-gap" x={d.gap.x} y={d.gap.y} width={d.gap.w} height={d.gap.h} />
+            <path class="pl-leaf" d={d.leaf} /><path class="pl-arc" d={d.arc} />
+          </g>
+        ))}
+        {floor.rooms.map((r) => (
+          <g class="pl-label" transform={`translate(${(r.x + r.w / 2) * S} ${(r.y + r.h / 2) * S})`}>
+            <text y="-3" style={`font-size:${fs(r)}px`}>{r.name}</text>
+            <text y={fs(r) + 1} class="pl-area" style={`font-size:${fs(r) - 1}px`}>{fmt(roomArea(r))} м²</text>
+          </g>
+        ))}
+        <g class="pl-dim">
+          <path d={`M0 -26 H${W} M0 -32 V-20 M${W} -32 V-20`} />
+          <text x={W / 2} y="-32">{fmt(floor.w)} м</text>
+          <path d={`M-26 0 V${H} M-32 0 H-20 M-32 ${H} H-20`} />
+          <text transform={`translate(-32 ${H / 2}) rotate(-90)`}>{fmt(floor.h)} м</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption>{title}. Площадь по внутреннему контуру {fmt(floorArea(floor))} м². Схема для демонстрации, не рабочий чертёж.</figcaption>
+</figure>

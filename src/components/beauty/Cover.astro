@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { directions, salon } from '../../data/beauty';
+const img = siteImages('beauty');
+---
+<section class="ob-cover" aria-labelledby="ob-h1">
+  <p class="ob-cover__kicker">Салон на Малой Садовой<span class="ob-cover__since">волосы, ногти, лицо, брови, макияж</span></p>
+
+  <h1 class="ob-cover__h1" id="ob-h1">
+    <span class="ob-cover__l1">Красота&nbsp;—</span>
+    <span class="ob-cover__l2">это ремесло</span>
+  </h1>
+
+  <figure class="ob-cover__main">
+    <Image
+      src={img['makeup']}
+      alt="Визажист подводит губы клиентке, крупный план лица"
+      widths={[480, 720, 960, 1280]}
+      sizes="(min-width: 1000px) 40vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <figcaption class="ob-vcap">Кадр 01 — иллюстрация, фотобанк</figcaption>
+  </figure>
+
+  <figure class="ob-cover__detail">
+    <Image
+      src={img['salon-mirrors']}
+      alt="Зал салона: круглые зеркала, кирпичная стена, чёрные кресла"
+      widths={[320, 520, 760]}
+      sizes="(min-width: 1000px) 22vw, 50vw"
+    />
+    <figcaption>Зал со светом без теней. Иллюстрация</figcaption>
+  </figure>
+
+  <div class="ob-cover__text">
+    <p class="ob-cover__lead">
+      Стрижки и окрашивание, маникюр, уход за лицом, брови и макияж. Цены с длительностью — открыто,
+      запись к конкретному мастеру — за пять шагов.
+    </p>
+    <div class="ob-cover__act">
+      <a class="ob-btn ob-btn--fill" href={url('#booking')} data-book-open>Записаться</a>
+      <a class="ob-link" href={url('#services')}>Смотреть цены</a>
+    </div>
+    <p class="ob-cover__hours">{salon.hours}</p>
+  </div>
+
+  <nav class="ob-toc" aria-label="Оглавление услуг">
+    <p class="ob-toc__h">В этом выпуске</p>
+    <ol>
+      {directions.map((d) => (
+        <li><a href={url(`#ch-${d.id}`)}><span class="ob-toc__n">{d.numeral}.</span> {d.title}</a></li>
+      ))}
+    </ol>
+  </nav>
+</section>

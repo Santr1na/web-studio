@@ -1,0 +1,8 @@
+---
+/** Размерная линия как на чертеже: засечки на концах и подпись по центру. */
+interface Props { label: string; class?: string }
+const { label, class: cls = '' } = Astro.props;
+---
+<div class:list={['rf-dim', cls]} aria-hidden="true">
+  <span class="rf-dim__line"></span><span class="rf-dim__label">{label}</span><span class="rf-dim__line"></span>
+</div>

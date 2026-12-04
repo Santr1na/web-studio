@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+const img = siteImages('detailing');
+const photo = img['panamera'];
+---
+<section class="lg-section lg-ba-sec" aria-labelledby="lg-ba-h">
+  <div class="lg-ba-sec__text">
+    <h2 id="lg-ba-h">Полировка в одном кадре</h2>
+    <p>Потяните шторку: слева — уставший лак с матовой дымкой и потерей цвета, справа — после полировки и керамики.</p>
+    <p class="lg-ba-sec__note">Это демонстрация эффекта, а не наша работа: слева то же фото, обработанное фильтрами.</p>
+  </div>
+  <div class="lg-ba" data-ba style="--ba:50%">
+    <Image
+      class="lg-ba__img"
+      src={photo}
+      alt="Чёрный седан на дороге, лак блестит — состояние после полировки"
+      widths={[640, 1000, 1400, 1800]}
+      sizes="(min-width: 1100px) 88vw, 100vw"
+    />
+    <div class="lg-ba__before" aria-hidden="true">
+      <Image class="lg-ba__img" src={photo} alt="" widths={[640, 1000, 1400, 1800]} sizes="(min-width: 1100px) 88vw, 100vw" />
+      <span class="lg-ba__haze"></span>
+    </div>
+    <span class="lg-ba__line" aria-hidden="true"></span>
+    <span class="lg-ba__tag lg-ba__tag--l" aria-hidden="true">До</span>
+    <span class="lg-ba__tag lg-ba__tag--r" aria-hidden="true">После</span>
+    <label class="lg-visually-hidden" for="lg-ba-range">Положение шторки «до / после», в процентах</label>
+    <input id="lg-ba-range" class="lg-ba__range" type="range" min="0" max="100" value="50" data-ba-range />
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { categories, categoryRange } from '../../data/auto-service';
+import { money, plural } from '../../utils/format';
+const img = siteImages('auto-service');
+---
+<section class="as-sec as-cat" id="works" aria-labelledby="as-cat-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 2</span>
+    <h2 id="as-cat-h">Виды работ</h2>
+    <p>Восемь разделов, сорок позиций. Цены — для легкового автомобиля, без запчастей.</p>
+  </header>
+  <div class="as-cat__grid">
+    <div class="as-cat__photo" aria-hidden="true">
+      {categories.map((c, i) => (
+        <div class="as-cat__ph" data-cat-photo={c.id} data-active={i === 0 ? 'true' : 'false'}>
+          <Image src={img[c.photo]} alt="" widths={[480, 720, 960]} sizes="(min-width: 1024px) 38vw, 1px" loading="lazy" />
+        </div>
+      ))}
+      <span class="as-cat__note">Фото — иллюстрация</span>
+    </div>
+    <ol class="as-cat__list">
+      {categories.map((c) => {
+        const [min, max, n] = categoryRange(c.id);
+        return (
+          <li class="as-cat__row" data-cat-row={c.id}>
+            <span class="as-cat__code">{c.code}</span>
+            <div class="as-cat__body">
+              <h3>{c.name}</h3>
+              <p>{c.desc}</p>
+            </div>
+            <div class="as-cat__meta">
+              <span>{n} {plural(n, ['работа', 'работы', 'работ'])}</span>
+              <span class="as-cat__range">{money(min)} — {money(max)}</span>
+            </div>
+            <a class="as-cat__go" href={url('demos/auto-service/#price')} data-open-cat={c.id}>
+              Открыть в прайсе<span class="as-sr"> раздел «{c.name}»</span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

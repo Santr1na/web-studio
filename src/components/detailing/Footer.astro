@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+---
+<footer class="lg-footer">
+  <div class="lg-footer__in">
+    <Logo />
+    <p class="lg-footer__txt">
+      Lumen Garage — вымышленная студия. Демонстрационный сайт: цены условные, фотографии — стоковые иллюстрации,
+      формы ничего не отправляют.
+    </p>
+    <nav class="lg-footer__nav" aria-label="Разделы в подвале">
+      <a href={url('#services')}>Услуги</a>
+      <a href={url('#works')}>Работы</a>
+      <a href={url('#calc')}>Расчёт</a>
+      <a href={url('#booking')}>Запись</a>
+      <a href={url('#contacts')}>Контакты</a>
+    </nav>
+    <p class="lg-footer__made">Дизайн и разработка — <a href={url('/')}>Santrina Studio</a></p>
+  </div>
+</footer>

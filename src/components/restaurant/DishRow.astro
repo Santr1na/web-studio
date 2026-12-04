@@ -1,0 +1,18 @@
+---
+/** Строка меню как в печатной карте: название … цена, описание мелко. Кнопка открывает карточку блюда. */
+import TagMark from './TagMark.astro';
+import { money } from '../../utils/format';
+import type { Dish } from '../../data/restaurant';
+interface Props { dish: Dish; filterable?: boolean }
+const { dish, filterable = false } = Astro.props;
+---
+<li class="zl-dish" data-filter-item={filterable ? '' : undefined} data-tag={dish.tags.join(' ')} data-search={`${dish.name} ${dish.desc} ${dish.composition}`} data-cat={dish.cat}>
+  <button type="button" class="zl-dish__btn" data-dish={dish.id} aria-haspopup="dialog">
+    <span class="zl-dish__line">
+      <span class="zl-dish__name">{dish.name}{dish.tags.length > 0 && <span class="zl-dish__tags">{dish.tags.map((t) => <TagMark tag={t} />)}</span>}</span>
+      <span class="zl-dish__dots" aria-hidden="true"></span>
+      <span class="zl-dish__price">{money(dish.price)}</span>
+    </span>
+    <span class="zl-dish__desc">{dish.desc}<span class="zl-dish__weight">, {dish.weight}</span></span>
+  </button>
+</li>

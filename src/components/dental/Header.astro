@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { clinic } from '../../data/dental';
+const links = [
+  { href: '#directions', label: 'Направления' },
+  { href: '#prices', label: 'Цены' },
+  { href: '#doctors', label: 'Врачи' },
+  { href: '#visit', label: 'Первый визит' },
+  { href: '#contacts', label: 'Контакты' },
+];
+---
+<header class="dn-header">
+  <div class="dn-header__in">
+    <a class="dn-header__logo" href={url('demos/dental/')} aria-label="Тридцать два — в начало"><Logo /></a>
+    <nav class="dn-header__nav" aria-label="Основная навигация">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="dn-header__phone" href={clinic.phoneHref}>{clinic.phone}<small>демо-номер</small></a>
+    <a class="dn-btn dn-btn--pine dn-header__cta" href="#booking">Записаться</a>
+    <button class="dn-header__burger" type="button" data-nav-toggle aria-controls="dn-menu" aria-expanded="false">
+      <span class="dn-burger" aria-hidden="true"><i></i><i></i></span><span class="dn-sr">Меню</span>
+    </button>
+  </div>
+  <div class="dn-menu" id="dn-menu" data-open="false">
+    <nav aria-label="Мобильное меню">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="dn-menu__foot">
+      <a class="dn-btn dn-btn--mint" href="#booking">Записаться на приём</a>
+      <a class="dn-menu__phone" href={clinic.phoneHref}>{clinic.phone} <small>демо-номер</small></a>
+      <p>{clinic.address}</p>
+    </div>
+  </div>
+</header>

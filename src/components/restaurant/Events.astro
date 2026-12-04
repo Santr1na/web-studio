@@ -1,0 +1,61 @@
+---
+/** Афиша: даты считаются в браузере от сегодняшнего дня (на сервере — запасной вариант на момент сборки). */
+import { upcomingEvents } from '../../data/restaurant';
+import { money } from '../../utils/format';
+import { url } from '../../utils/url';
+const events = upcomingEvents(new Date());
+const parts = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return {
+    day: String(d),
+    month: new Intl.DateTimeFormat('ru-RU', { month: 'long', day: 'numeric' }).format(dt).replace(/^\d+\s/, ''),
+    wd: new Intl.DateTimeFormat('ru-RU', { weekday: 'long' }).format(dt),
+  };
+};
+---
+<ol class="zl-events" data-events>
+  {events.map((e, i) => {
+    const p = parts(e.date);
+    return (
+      <li class="zl-event" data-event={e.id} data-date={e.date} data-time={e.time} data-title={e.title}>
+        <p class="zl-event__date">
+          <span class="zl-event__day" data-ev="day">{p.day}</span>
+          <span class="zl-event__month"><span data-ev="month">{p.month}</span><span data-ev="wd">{p.wd}</span></span>
+        </p>
+        <div class="zl-event__text">
+          <h3 class="zl-event__title">{e.title}</h3>
+          <p>{e.lede}</p>
+        </div>
+        <dl class="zl-event__meta">
+          <div><dt>Начало</dt><dd>{e.time}</dd></div>
+          <div><dt>За гостя</dt><dd>{money(e.price)}</dd></div>
+          <div><dt>Мест</dt><dd>{e.seats}</dd></div>
+        </dl>
+        <a class="zl-btn zl-btn--line" href={url('demos/restaurant/#reserve')} data-event-book={e.id}>Забронировать на этот вечер</a>
+      </li>
+    );
+  })}
+</ol>
+<script>
+  import { upcomingEvents } from '../../data/restaurant';
+  const ev = upcomingEvents(new Date());
+  const mf = new Intl.DateTimeFormat('ru-RU', { month: 'long', day: 'numeric' });
+  const wf = new Intl.DateTimeFormat('ru-RU', { weekday: 'long' });
+  document.querySelectorAll<HTMLElement>('[data-event]').forEach((li) => {
+    const e = ev.find((x) => x.id === li.dataset.event);
+    if (!e) return;
+    const [y, m, d] = e.date.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    li.dataset.date = e.date;
+    li.querySelector('[data-ev="day"]')!.textContent = String(d);
+    li.querySelector('[data-ev="month"]')!.textContent = mf.format(dt).replace(/^\d+\s/, '');
+    li.querySelector('[data-ev="wd"]')!.textContent = wf.format(dt);
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-event-book]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const li = a.closest<HTMLElement>('[data-event]')!;
+      document.dispatchEvent(new CustomEvent('zl:prefill', { detail: { date: li.dataset.date, time: li.dataset.time, occasion: 'Гастрономический вечер', note: `Вечер «${li.dataset.title}»` } }));
+    });
+  });
+</script>

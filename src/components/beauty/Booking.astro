@@ -1,0 +1,361 @@
+---
+import { money } from '../../utils/format';
+import { directions, services, hairLengths, formatMinutes } from '../../data/beauty';
+const stepNames = ['Услуга', 'Мастер', 'День', 'Время', 'Контакты'];
+const roman = ['I', 'II', 'III', 'IV', 'V'];
+---
+<section class="ob-book" id="booking" aria-labelledby="ob-book-h">
+  <div class="ob-book__in">
+    <div class="ob-book__head">
+      <h2 id="ob-book-h">Запись</h2>
+      <p>Пять коротких шагов. В конце — сводка с ценой и длительностью; подтверждение придёт звонком администратора.</p>
+    </div>
+
+    <ol class="ob-steps" aria-label="Шаги записи" data-steps>
+      {stepNames.map((s, i) => (
+        <li>
+          <button type="button" data-goto={i} disabled={i > 0} aria-current={i === 0 ? 'step' : undefined}>
+            <span class="ob-steps__n">{roman[i]}</span><span class="ob-steps__t">{s}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ob-book__grid">
+      <form class="ob-wiz" data-demo-form data-wizard aria-label="Запись в салон" novalidate>
+        <fieldset class="ob-step" data-step="0" tabindex="-1">
+          <legend><span>I.</span> Выберите услугу</legend>
+          <p class="ob-preset" data-preset hidden>
+            Показаны услуги мастера <b data-preset-name></b>.
+            <button type="button" class="ob-link" data-preset-clear>Показать все услуги</button>
+          </p>
+          <div class="ob-search">
+            <label class="ob-lbl" for="ob-q">Поиск по услугам</label>
+            <input id="ob-q" type="search" placeholder="Например, окрашивание или брови" autocomplete="off" data-svc-search />
+          </div>
+          <div class="ob-svc-list" data-svc-list>
+            {directions.map((d) => (
+              <div class="ob-svc-group" data-svc-group={d.id}>
+                <p class="ob-svc-group__h">{d.numeral}. {d.title}</p>
+                {services.filter((s) => s.dir === d.id).map((s) => (
+                  <label class="ob-opt" data-svc-item={s.id} data-search={`${s.title} ${d.title} ${s.note ?? ''}`}>
+                    <input type="radio" name="service" value={s.id} data-label={s.title} data-summary="Услуга" required={s.id === services[0].id} />
+                    <span class="ob-opt__n">{s.title}</span>
+                    <span class="ob-opt__m">{formatMinutes(s.minutes)}, {s.byLength ? 'от ' : ''}{money(s.price)}</span>
+                  </label>
+                ))}
+              </div>
+            ))}
+            <p class="ob-empty" data-svc-empty hidden>Такой услуги нет. Попробуйте другое слово — например, «стрижка» или «маникюр».</p>
+          </div>
+          <fieldset class="ob-length" data-length hidden>
+            <legend>Длина волос — от неё зависят цена и время</legend>
+            <div class="ob-chips">
+              {hairLengths.map((h, i) => (
+                <label class="ob-chip">
+                  <input type="radio" name="length" value={h.id} data-label={h.label} checked={i === 0} disabled data-summary="Длина волос" />
+                  <span>{h.label}<small>{h.hint}</small></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="ob-step" data-step="1" tabindex="-1" hidden>
+          <legend><span>II.</span> Мастер</legend>
+          <p class="ob-step__hint">Показаны только мастера, которые делают выбранную услугу. Все мастера вымышлены.</p>
+          <div class="ob-mlist" data-master-list></div>
+        </fieldset>
+
+        <fieldset class="ob-step" data-step="2" tabindex="-1" hidden>
+          <legend><span>III.</span> День</legend>
+          <div class="ob-dates" data-date-strip data-name="date" data-days="14" data-closed=""></div>
+        </fieldset>
+
+        <fieldset class="ob-step" data-step="3" tabindex="-1" hidden>
+          <legend><span>IV.</span> Время</legend>
+          <p class="ob-step__hint" data-slot-hint></p>
+          <div class="ob-slots" data-slot-list></div>
+        </fieldset>
+
+        <fieldset class="ob-step" data-step="4" tabindex="-1" hidden>
+          <legend><span>V.</span> Контакты</legend>
+          <div class="ob-fields">
+            <div class="field ob-field">
+              <label for="ob-name">Имя</label>
+              <input id="ob-name" name="name" type="text" required autocomplete="name" data-summary="Имя" />
+            </div>
+            <div class="field ob-field">
+              <label for="ob-phone">Телефон</label>
+              <input id="ob-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 \(\)\+\-]{10,}" placeholder="+7 900 000-00-00" data-summary="Телефон" />
+            </div>
+            <div class="field ob-field ob-field--wide">
+              <label for="ob-comment">Комментарий <span class="ob-opt-lbl">по желанию</span></label>
+              <textarea id="ob-comment" name="comment" rows="3" placeholder="Например: аллергия на аммиак, хочу сохранить длину" data-summary="Комментарий"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <input type="hidden" name="masterFinal" data-summary="Мастер" />
+        <input type="hidden" name="visitTime" data-summary="Длительность" />
+        <input type="hidden" name="visitPrice" data-summary="Стоимость" />
+
+        <p class="ob-err" data-step-err role="alert"></p>
+        <div class="ob-wiz__nav">
+          <button type="button" class="ob-link" data-prev hidden>Назад</button>
+          <button type="button" class="ob-btn ob-btn--bone" data-next>Далее</button>
+          <button type="submit" class="ob-btn ob-btn--bone" data-submit hidden>Записаться</button>
+        </div>
+        <div class="ob-result" data-demo-result hidden role="status" data-title="Вы записаны — демо-режим"></div>
+      </form>
+
+      <aside class="ob-sum" aria-labelledby="ob-sum-h">
+        <h3 id="ob-sum-h">Ваша запись</h3>
+        <dl>
+          <div><dt>Услуга</dt><dd data-sum="service">не выбрана</dd></div>
+          <div><dt>Мастер</dt><dd data-sum="master">—</dd></div>
+          <div><dt>День</dt><dd data-sum="date">—</dd></div>
+          <div><dt>Время</dt><dd data-sum="time">—</dd></div>
+          <div><dt>Длительность</dt><dd data-sum="minutes">—</dd></div>
+        </dl>
+        <p class="ob-sum__price"><span>Стоимость</span><b data-sum="price">—</b></p>
+        <p class="ob-sum__fine">Цены демонстрационные. Оплата в салоне после визита.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initDateStrips, busySlots, formatDateLong } from '../../scripts/date-strip';
+  import { initDemoForms } from '../../scripts/demo-form';
+  import { masters, services, salon, mastersFor, servicesOf, calcVisit, formatMinutes, type HairLength } from '../../data/beauty';
+  import { money } from '../../utils/format';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wizard]');
+  if (form) {
+    initDateStrips(form);
+    initDemoForms(form.parentElement ?? document);
+    const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = form) => r.querySelector<T>(s)!;
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-step]')];
+    const stepBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-steps] [data-goto]')];
+    const prev = $<HTMLButtonElement>('[data-prev]');
+    const next = $<HTMLButtonElement>('[data-next]');
+    const submit = $<HTMLButtonElement>('[data-submit]');
+    const err = $('[data-step-err]');
+    const sum = (k: string) => document.querySelector<HTMLElement>(`.ob-sum [data-sum="${k}"]`)!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let step = 0;
+    let maxStep = 0;
+    let preset: string | null = null;
+    let assigned: string | null = null;
+
+    // даты: подписи для сводки
+    const dates = [...form.querySelectorAll<HTMLInputElement>('input[name="date"]')];
+    dates.forEach((d) => { d.dataset.label = formatDateLong(d.value); d.dataset.summary = 'День'; });
+
+    const val = (name: string) => (new FormData(form).get(name) as string | null) || '';
+    const service = () => services.find((s) => s.id === val('service'));
+
+    /* ── Шаг I: поиск и фильтр услуг ── */
+    const search = $<HTMLInputElement>('[data-svc-search]');
+    const items = [...form.querySelectorAll<HTMLElement>('[data-svc-item]')];
+    const groups = [...form.querySelectorAll<HTMLElement>('[data-svc-group]')];
+    const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е').trim();
+    const filterServices = () => {
+      const q = norm(search.value);
+      const allowed = preset ? new Set(servicesOf(preset).map((s) => s.id)) : null;
+      let shown = 0;
+      items.forEach((it) => {
+        const ok = (!allowed || allowed.has(it.dataset.svcItem!)) && (!q || q.split(/\s+/).every((w) => norm(it.dataset.search || '').includes(w)));
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach((g) => (g.hidden = !g.querySelector('[data-svc-item]:not([hidden])')));
+      $('[data-svc-empty]').hidden = shown > 0;
+    };
+    search.addEventListener('input', filterServices);
+    const presetBox = $('[data-preset]');
+    const setPreset = (id: string | null) => {
+      preset = id;
+      presetBox.hidden = !id;
+      if (id) $('[data-preset-name]').textContent = masters.find((m) => m.id === id)!.name;
+      const cur = val('service');
+      if (id && cur && !servicesOf(id).some((s) => s.id === cur)) {
+        form.querySelector<HTMLInputElement>('input[name="service"]:checked')!.checked = false;
+      }
+      filterServices();
+    };
+    $('[data-preset-clear]').addEventListener('click', () => { setPreset(null); search.focus(); });
+
+    const lengthBox = $<HTMLFieldSetElement>('[data-length]');
+    const syncLength = () => {
+      const s = service();
+      const on = !!s?.byLength;
+      lengthBox.hidden = !on;
+      lengthBox.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.disabled = !on));
+    };
+
+    /* ── Шаг II: мастера под услугу ── */
+    const mlist = $('[data-master-list]');
+    const renderMasters = () => {
+      const s = service();
+      if (!s) { mlist.innerHTML = ''; return; }
+      const cur = val('master');
+      const list = mastersFor(s.id);
+      const pick = list.some((m) => m.id === cur) ? cur : preset && list.some((m) => m.id === preset) ? preset : 'any';
+      mlist.innerHTML =
+        `<label class="ob-mopt"><input type="radio" name="master" value="any" data-label="Любой мастер" required ${pick === 'any' ? 'checked' : ''}/><span class="ob-mopt__mono">—</span><span class="ob-mopt__n">Любой мастер<small>подберём свободного</small></span></label>` +
+        list.map((m) => `<label class="ob-mopt ob-mopt--${m.tone}"><input type="radio" name="master" value="${m.id}" data-label="${m.name}" ${pick === m.id ? 'checked' : ''}/><span class="ob-mopt__mono">${m.initials}</span><span class="ob-mopt__n">${m.name}<small>${m.role}</small></span></label>`).join('');
+    };
+
+    /* ── Шаг IV: слоты ── */
+    const slotList = $('[data-slot-list]');
+    const slotHint = $('[data-slot-hint]');
+    const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const CLOSE = 21 * 60;
+    const renderSlots = () => {
+      const s = service();
+      const date = val('date');
+      const m = val('master');
+      assigned = null;
+      if (!s || !date || !m) { slotList.innerHTML = ''; slotHint.textContent = 'Сначала выберите услугу, мастера и день.'; return; }
+      const visit = calcVisit(s.id, (val('length') || 'short') as HairLength);
+      const pool = m === 'any' ? mastersFor(s.id) : masters.filter((x) => x.id === m);
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      slotHint.textContent = `Визит займёт ${formatMinutes(visit.minutes)}. Салон работает до 21:00.`;
+      slotList.innerHTML = salon.slots.map((t) => {
+        let reason = '';
+        let who = '';
+        if (toMin(t) + visit.minutes > CLOSE) reason = 'не успеем';
+        else if (date === todayIso && toMin(t) <= nowMin + 30) reason = 'прошло';
+        else {
+          const free = pool.find((x) => !busySlots(date, salon.slots, masters.indexOf(x) + 1).has(t));
+          if (!free) reason = 'занято'; else who = free.id;
+        }
+        return `<label class="ob-slot${reason ? ' is-off' : ''}"><input type="radio" name="time" value="${t}" data-who="${who}" data-summary="Время" ${reason ? 'disabled' : ''}/><span>${t}</span>${reason ? `<small>${reason}</small>` : ''}</label>`;
+      }).join('');
+      const first = slotList.querySelector<HTMLInputElement>('input:not(:disabled)');
+      if (first) first.required = true;
+      else slotHint.textContent = 'На этот день свободного времени нет — выберите другой день или «Любой мастер».';
+    };
+
+    /* ── Сводка ── */
+    const updateSummary = () => {
+      const s = service();
+      const len = (val('length') || 'short') as HairLength;
+      const visit = s ? calcVisit(s.id, len) : null;
+      const lenLabel = s?.byLength ? form.querySelector<HTMLInputElement>('input[name="length"]:checked')?.dataset.label?.toLowerCase() : '';
+      sum('service').textContent = s ? `${s.title}${lenLabel ? `, ${lenLabel} волосы` : ''}` : 'не выбрана';
+      const m = val('master');
+      const t = form.querySelector<HTMLInputElement>('input[name="time"]:checked');
+      assigned = t?.dataset.who || null;
+      const mName = m === 'any'
+        ? `Любой мастер${assigned ? ` (свободна запись: ${masters.find((x) => x.id === assigned)!.name})` : ''}`
+        : masters.find((x) => x.id === m)?.name || '—';
+      sum('master').textContent = m ? mName : '—';
+      const d = val('date');
+      sum('date').textContent = d ? formatDateLong(d) : '—';
+      sum('time').textContent = t ? t.value : '—';
+      sum('minutes').textContent = visit ? formatMinutes(visit.minutes) : '—';
+      sum('price').textContent = visit ? money(visit.price) : '—';
+      $<HTMLInputElement>('[name="masterFinal"]').value = m ? mName : '';
+      $<HTMLInputElement>('[name="visitTime"]').value = visit ? formatMinutes(visit.minutes) : '';
+      $<HTMLInputElement>('[name="visitPrice"]').value = visit ? money(visit.price) : '';
+    };
+
+    form.addEventListener('change', (e) => {
+      const n = (e.target as HTMLInputElement).name;
+      if (n === 'service') { syncLength(); renderMasters(); renderSlots(); }
+      if (n === 'length' || n === 'master' || n === 'date') renderSlots();
+      err.textContent = '';
+      updateSummary();
+    });
+
+    /* ── Навигация по шагам ── */
+    const show = (i: number, focus = true) => {
+      step = i;
+      maxStep = Math.max(maxStep, i);
+      steps.forEach((f, k) => (f.hidden = k !== i));
+      stepBtns.forEach((b, k) => {
+        b.disabled = k > maxStep;
+        if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.classList.toggle('is-done', k < maxStep && k !== i);
+      });
+      prev.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      err.textContent = '';
+      if (focus) {
+        steps[i].focus({ preventScroll: true });
+        const top = (document.querySelector('[data-steps]') as HTMLElement).getBoundingClientRect().top;
+        if (top < 0 || top > innerHeight * 0.6) document.querySelector('[data-steps]')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+    const messages = ['Выберите услугу.', 'Выберите мастера или «Любой мастер».', 'Выберите день.', 'Выберите свободное время.', 'Заполните имя и телефон.'];
+    const stepValid = (i: number, clear = true) => {
+      const els = [...steps[i].querySelectorAll<HTMLInputElement>('input, textarea')].filter((x) => x.name && !x.disabled);
+      const bad = els.find((x) => !x.checkValidity());
+      if (clear) steps[i].querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+      if (i === 0 && !val('service')) return { ok: false, el: els.find((x) => x.name === 'service' && !x.closest('[hidden]')) };
+      if (i === 1 && !val('master')) return { ok: false, el: els[0] };
+      if (i === 2 && !val('date')) return { ok: false, el: els.find((x) => !x.disabled) };
+      if (i === 3 && !val('time')) return { ok: false, el: els.find((x) => !x.disabled) };
+      if (bad) return { ok: false, el: bad };
+      return { ok: true, el: undefined };
+    };
+    next.addEventListener('click', () => {
+      const r = stepValid(step);
+      if (!r.ok) {
+        err.textContent = messages[step];
+        r.el?.setAttribute('aria-invalid', 'true');
+        r.el?.focus();
+        return;
+      }
+      show(step + 1);
+    });
+    prev.addEventListener('click', () => show(Math.max(0, step - 1)));
+    stepBtns.forEach((b, k) => b.addEventListener('click', () => { if (k <= maxStep) show(k); }));
+    form.addEventListener('demo:invalid', () => {
+      // проверка перед отправкой нашла пустое поле на одном из шагов — показываем этот шаг
+      const bad = steps.findIndex((_, i) => !stepValid(i, false).ok);
+      if (bad >= 0 && bad !== step) show(bad, false);
+      if (bad >= 0) err.textContent = messages[bad];
+    });
+    form.addEventListener('demo:submitted', () => { err.textContent = ''; });
+
+    /* ── Входы из каталога и карточек мастеров ── */
+    const go = (i: number) => {
+      document.getElementById('booking')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      maxStep = Math.max(maxStep, i);
+      show(i);
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-book-service]').forEach((b) =>
+      b.addEventListener('click', () => {
+        setPreset(null);
+        search.value = '';
+        filterServices();
+        const r = form.querySelector<HTMLInputElement>(`input[name="service"][value="${b.dataset.bookService}"]`);
+        if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+        go(service()?.byLength ? 0 : 1);
+      }),
+    );
+    document.querySelectorAll<HTMLButtonElement>('[data-book-master]').forEach((b) =>
+      b.addEventListener('click', () => {
+        search.value = '';
+        setPreset(b.dataset.bookMaster!);
+        renderMasters();
+        renderSlots();
+        updateSummary();
+        go(0);
+      }),
+    );
+
+    syncLength();
+    filterServices();
+    renderSlots();
+    updateSummary();
+    show(0, false);
+  }
+</script>

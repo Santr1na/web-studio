@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../../utils/url';
+import { club } from '../../data/fitness';
+const base = 'demos/fitness/';
+const links = [
+  ['Направления', 'workouts'],
+  ['Расписание', 'schedule'],
+  ['Подбор', 'quiz'],
+  ['Тренеры', 'trainers'],
+  ['Абонементы', 'plans'],
+  ['Клуб', 'club'],
+  ['Вопросы', 'faq'],
+];
+---
+<header class="tp-head">
+  <div class="tp-head__in">
+    <a class="tp-head__brand" href={url(base)} aria-label="Темп — на главную"><Logo /></a>
+    <nav class="tp-head__nav" aria-label="Разделы">
+      <ul>{links.map(([t, id]) => <li><a href={url(`${base}#${id}`)}>{t}</a></li>)}</ul>
+    </nav>
+    <a class="tp-btn tp-btn--lime tp-head__cta" href={url(`${base}#trial`)}>Пробное занятие</a>
+    <button type="button" class="tp-head__burger" data-nav-toggle aria-controls="tp-menu" aria-expanded="false">
+      <span class="tp-head__burger-l" aria-hidden="true"><i></i><i></i></span>
+      <span class="tp-sr">Меню</span>
+    </button>
+  </div>
+  <div class="tp-menu" id="tp-menu" data-open="false">
+    <nav aria-label="Мобильное меню">
+      <ul>{links.map(([t, id]) => <li><a href={url(`${base}#${id}`)}>{t}</a></li>)}</ul>
+    </nav>
+    <div class="tp-menu__foot">
+      <a class="tp-btn tp-btn--lime" href={url(`${base}#trial`)}>Записаться на пробное</a>
+      <p>{club.hours}<br /><a href={club.phoneHref}>{club.phone}</a> — демо-номер</p>
+    </div>
+  </div>
+</header>

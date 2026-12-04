@@ -1,0 +1,97 @@
+---
+/**
+ * Прайс «услуги × диаметры». Переключатель типа авто, линейка диаметров R13…R22.
+ * Десктоп — полная таблица с подсветкой выбранного столбца; мобильный — список по выбранному диаметру.
+ */
+import Icon from './Icon.astro';
+import { url } from '../../utils/url';
+import { money } from '../../utils/format';
+import { services, diameters, carTypes, unitPrice, seasonSetPrice } from '../../data/tire-service';
+const d0 = 16 as const;
+const unitLabel = { wheel: 'за колесо', once: 'за прокол', season: 'колесо / сезон' } as const;
+const priced = services.filter((s) => s.id !== 'storage');
+---
+<div class="ts-price" data-price data-d={d0} data-car="car">
+  <div class="ts-price__controls">
+    <div class="ts-seg" role="group" aria-label="Тип автомобиля">
+      {carTypes.map((c, i) => (
+        <button type="button" class="ts-seg__btn" data-car-btn={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>
+      ))}
+    </div>
+    <p class="ts-price__hint">Диаметр — число после R на боковине шины: 205/55 <b>R16</b></p>
+  </div>
+
+  <div class="ts-ruler" role="group" aria-label="Диаметр колеса">
+    {diameters.map((d) => (
+      <button type="button" class="ts-ruler__btn" data-d-btn={d} aria-pressed={d === d0 ? 'true' : 'false'} aria-label={`Диаметр R${d}`}>
+        <span class="ts-ruler__r">R</span>{d}
+      </button>
+    ))}
+  </div>
+
+  <div class="ts-price__readout">
+    <div>
+      <p class="ts-price__rlabel">Сезонная переобувка, 4 колеса, <span data-readout-d>R{d0}</span>, <span data-readout-car>легковой</span></p>
+      <p class="ts-price__rsum" data-readout-sum>{money(seasonSetPrice('car', d0))}</p>
+      <p class="ts-price__rnote">снятие и установка + монтаж + балансировка</p>
+    </div>
+    <a class="ts-btn ts-btn--dark" data-readout-link href={url(`demos/tire-service/calculator/`) + `?diameter=${d0}&type=car`}>Посчитать точнее <Icon name="arrow" /></a>
+  </div>
+
+  <div class="ts-table-wrap">
+    <table class="ts-table">
+      <caption class="ts-sr">Цены за единицу услуги по диаметрам, в рублях</caption>
+      <thead>
+        <tr><th scope="col">Услуга</th>{diameters.map((d) => <th scope="col" data-col={d} class:list={{ 'is-on': d === d0 }}>R{d}</th>)}</tr>
+      </thead>
+      <tbody>
+        {priced.map((s) => (
+          <tr>
+            <th scope="row">{s.name}<small>{unitLabel[s.unit]}</small></th>
+            {diameters.map((d) => <td data-col={d} data-cell={s.id} class:list={{ 'is-on': d === d0 }}>{unitPrice(s.id, 'car', d).toLocaleString('ru-RU')}</td>)}
+          </tr>
+        ))}
+        <tr class="ts-table__total">
+          <th scope="row">Комплекс на 4 колеса<small>переобувка под ключ</small></th>
+          {diameters.map((d) => <td data-col={d} data-cell="set" class:list={{ 'is-on': d === d0 }}>{seasonSetPrice('car', d).toLocaleString('ru-RU')}</td>)}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="ts-plist" aria-label="Цены для выбранного диаметра">
+    {priced.map((s) => (
+      <li><span>{s.name}<small>{unitLabel[s.unit]}</small></span><b data-plist={s.id}>{money(unitPrice(s.id, 'car', d0))}</b></li>
+    ))}
+  </ul>
+  <p class="ts-price__foot">Цены демонстрационные. Runflat +30 %, низкий профиль +20 % к шиномонтажным работам.</p>
+</div>
+
+<script>
+  import { carTypes, unitPrice, seasonSetPrice, type CarTypeId, type Diameter, type ServiceId } from '../../data/tire-service';
+  import { money } from '../../utils/format';
+  import { url } from '../../utils/url';
+  const root = document.querySelector<HTMLElement>('[data-price]');
+  if (root) {
+    let car = 'car' as CarTypeId;
+    let d = 16 as Diameter;
+    const render = () => {
+      root.querySelectorAll<HTMLElement>('[data-cell]').forEach((td) => {
+        const dd = Number(td.dataset.col) as Diameter;
+        const v = td.dataset.cell === 'set' ? seasonSetPrice(car, dd) : unitPrice(td.dataset.cell as ServiceId, car, dd);
+        td.textContent = v.toLocaleString('ru-RU');
+        td.classList.toggle('is-on', dd === d);
+      });
+      root.querySelectorAll<HTMLElement>('th[data-col]').forEach((th) => th.classList.toggle('is-on', Number(th.dataset.col) === d));
+      root.querySelectorAll<HTMLElement>('[data-plist]').forEach((b) => { b.textContent = money(unitPrice(b.dataset.plist as ServiceId, car, d)); });
+      root.querySelector('[data-readout-d]')!.textContent = `R${d}`;
+      root.querySelector('[data-readout-car]')!.textContent = carTypes.find((c) => c.id === car)!.label.toLowerCase();
+      root.querySelector('[data-readout-sum]')!.textContent = money(seasonSetPrice(car, d));
+      root.querySelector<HTMLAnchorElement>('[data-readout-link]')!.href = url(`demos/tire-service/calculator/`) + `?diameter=${d}&type=${car}`;
+      root.querySelectorAll<HTMLButtonElement>('[data-car-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.carBtn === car)));
+      root.querySelectorAll<HTMLButtonElement>('[data-d-btn]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.dBtn) === d)));
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-car-btn]').forEach((b) => b.addEventListener('click', () => { car = b.dataset.carBtn as CarTypeId; render(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-d-btn]').forEach((b) => b.addEventListener('click', () => { d = Number(b.dataset.dBtn) as Diameter; render(); }));
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import { trainers, workoutById, schedule } from '../../data/fitness';
+---
+<section class="tp-sec tp-sec--light tp-tr" id="trainers" aria-labelledby="tp-tr-h">
+  <div class="tp-wrap">
+    <div class="tp-sh">
+      <h2 id="tp-tr-h" class="tp-h2">Тренеры</h2>
+      <p>Пять человек, которые ведут группы. Имена и профили вымышлены — это демо, поэтому вместо фото монограммы.</p>
+    </div>
+    <ul class="tp-tr__list">
+      {trainers.map((t) => (
+        <li class="tp-tr__it">
+          <span class="tp-tr__mono" aria-hidden="true">{t.initials}</span>
+          <div class="tp-tr__body">
+            <h3>{t.name}</h3>
+            <p class="tp-tr__focus">{t.focus.map((f) => workoutById(f).name).join(' / ')}</p>
+            <p>{t.note}</p>
+            <p class="tp-tr__meta"><span class="tp-tag">вымышленный тренер</span> {schedule.filter((e) => e.trainer === t.id).length} групп в неделю</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+---
+/**
+ * Тонкая служебная панель поверх каждого демо-сайта.
+ * Нейтральная, системным шрифтом, не фиксированная — уходит при прокрутке и не спорит с дизайном сайта.
+ */
+import { projects } from '../../data/projects';
+import { studio } from '../../data/site';
+import { url } from '../../utils/url';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const current = projects.find((p) => p.slug === slug)!;
+---
+<div class="ws-demobar" role="region" aria-label="Панель демонстрационного проекта">
+  <div class="ws-demobar__in">
+    <a class="ws-demobar__back" href={url('/')} data-testid="back-to-portfolio">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>{studio.name}</span>
+    </a>
+    <p class="ws-demobar__meta">
+      <span class="ws-demobar__tag"><span class="ws-demobar__tag-long">Демонстрационный проект</span><span class="ws-demobar__tag-short">Демо</span></span>
+      <span class="ws-demobar__name">{current.name} · {current.niche}. Компания вымышлена.</span>
+    </p>
+    <details class="ws-demobar__more">
+      <summary>Другие работы</summary>
+      <ul>
+        {projects.map((p) => (
+          <li><a href={url(`demos/${p.slug}/`)} aria-current={p.slug === slug ? 'page' : undefined}>
+            <b>{p.name}</b><span>{p.niche}</span>
+          </a></li>
+        ))}
+        <li class="ws-demobar__case"><a href={url(`projects/${slug}/`)}>Описание кейса →</a></li>
+      </ul>
+    </details>
+  </div>
+</div>
+<style>
+  .ws-demobar {
+    --wsb-bg: #0f0f10; --wsb-fg: #e9e9e6; --wsb-mute: #9a9a96;
+    position: relative; z-index: 1000;
+    background: var(--wsb-bg); color: var(--wsb-fg);
+    font: 500 12.5px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.01em; border-bottom: 1px solid #ffffff14;
+  }
+  .ws-demobar__in { display: flex; align-items: center; gap: 16px; min-height: 38px; padding: 0 clamp(12px, 3vw, 28px); }
+  .ws-demobar a { color: inherit; text-decoration: none; }
+  .ws-demobar__back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; font-weight: 650; white-space: nowrap; }
+  .ws-demobar__back:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .ws-demobar__meta { margin: 0; display: flex; gap: 10px; align-items: center; min-width: 0; flex: 1; color: var(--wsb-mute); }
+  .ws-demobar__tag { color: #0f0f10; background: #e9e9e6; padding: 3px 7px; border-radius: 3px; font-weight: 650; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ws-demobar__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ws-demobar__more { position: relative; }
+  .ws-demobar__more summary { cursor: pointer; list-style: none; padding: 8px 10px; border: 1px solid #ffffff26; border-radius: 4px; white-space: nowrap; }
+  .ws-demobar__more summary::-webkit-details-marker { display: none; }
+  .ws-demobar__more summary::after { content: ' ▾'; color: var(--wsb-mute); }
+  .ws-demobar__more[open] summary::after { content: ' ▴'; }
+  .ws-demobar__more ul { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px; width: min(300px, 92vw); background: var(--wsb-bg); border: 1px solid #ffffff26; border-radius: 6px; box-shadow: 0 18px 40px #0007; }
+  .ws-demobar__more li a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 4px; }
+  .ws-demobar__more li a:hover, .ws-demobar__more li a:focus-visible { background: #ffffff12; }
+  .ws-demobar__more li a[aria-current] { box-shadow: inset 2px 0 0 #e9e9e6; }
+  .ws-demobar__more li a span { color: var(--wsb-mute); text-align: right; font-weight: 400; }
+  .ws-demobar__case { border-top: 1px solid #ffffff1a; margin-top: 4px; padding-top: 4px; }
+  .ws-demobar :focus-visible { outline: 2px solid #e9e9e6; outline-offset: 2px; }
+  @media (max-width: 720px) {
+    .ws-demobar__name { display: none; }
+    .ws-demobar__back span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+  }
+  .ws-demobar__tag-short { display: none; }
+  @media (max-width: 480px) {
+    .ws-demobar__in { gap: 10px; }
+    .ws-demobar__tag-long { display: none; }
+    .ws-demobar__tag-short { display: inline; }
+    .ws-demobar__more summary { padding: 8px; }
+  }
+  @media (max-width: 360px) { .ws-demobar__back span { max-width: 6.5em; } }
+</style>
+<script>
+  // Закрываем меню «Другие работы» по клику вне и по Escape
+  const d = document.querySelector<HTMLDetailsElement>('.ws-demobar__more');
+  if (d) {
+    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+  }
+</script>

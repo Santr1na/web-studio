@@ -1,0 +1,166 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ProjectShot from '../components/portfolio/ProjectShot.astro';
+import { projects, categories } from '../data/projects';
+import { services, process } from '../data/portfolio';
+import { studio } from '../data/site';
+import { url } from '../utils/url';
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+<PortfolioLayout>
+  <section class="pf-hero" aria-labelledby="hero-title">
+    <div class="pf-wrap pf-hero__grid">
+      <div>
+        <h1 id="hero-title" class="pf-display">Сайты, через которые записываются</h1>
+        <p class="pf-lede">
+          Я {studio.author}, независимый веб-разработчик. Проектирую и делаю сайты для автосервисов, ресторанов,
+          салонов, клиник и строительных компаний: с онлайн-записью, калькуляторами стоимости и мобильной версией,
+          которой удобно пользоваться одной рукой.
+        </p>
+        <p class="pf-meta pf-index-label" id="index-label">Восемь демонстрационных сайтов. <span class="pf-hint-hover">Наведите на название, чтобы увидеть сайт; нажмите, чтобы узнать, как он устроен.</span><span class="pf-hint-touch">Нажмите на проект, чтобы узнать, как он устроен.</span></p>
+        <ul class="pf-index" aria-labelledby="index-label" data-index>
+          {projects.map((p, i) => (
+            <li>
+              <a href={url(`projects/${p.slug}/`)} data-index-item={i} data-active={i === 0 ? 'true' : 'false'}>
+                <span class="pf-index__thumb" aria-hidden="true"><ProjectShot slug={p.slug} widths={[200]} sizes="92px" alt="" /></span>
+                <span class="pf-index__name">{p.name}</span>
+                <span class="pf-index__niche">{p.niche}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="pf-stage" aria-hidden="true">
+        <div class="pf-stage__frame">
+          {projects.map((p, i) => (
+            <div class="pf-stage__shot" data-stage={i} data-active={i === 0 ? 'true' : 'false'}>
+              <ProjectShot slug={p.slug} eager={i === 0} sizes="(max-width: 980px) 1px, 58vw" widths={[800, 1200, 1600]} />
+            </div>
+          ))}
+        </div>
+        <div class="pf-stage__cap">
+          <p data-stage-cap><b>{projects[0].name}</b>, {projects[0].niche.toLowerCase()}</p>
+          <a class="pf-btn" href={url(`demos/${projects[0].slug}/`)} data-stage-link tabindex="-1">Открыть сайт</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" id="work" aria-labelledby="work-title">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="work-title" class="pf-h2">Избранные работы</h2>
+        <p class="pf-lede">
+          Каждый сайт — отдельный бренд со своей типографикой, палитрой и сценарием. Калькуляторы считают,
+          фильтры фильтруют, запись проходит до конца — только без настоящей отправки данных.
+        </p>
+      </div>
+      <div class="pf-works">
+        {featured.map((p) => (
+          <article class="pf-work" aria-labelledby={`w-${p.slug}`}>
+            <a class="pf-work__media" href={url(`demos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+              <div class="pf-work__desk"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 60vw" widths={[640, 960, 1280, 1600]} alt="" /></div>
+              <div class="pf-work__phone"><ProjectShot slug={p.slug} kind="mobile" sizes="(max-width: 860px) 24vw, 15vw" widths={[200, 320, 480]} alt="" /></div>
+            </a>
+            <div class="pf-work__body">
+              <p class="pf-work__cat">{categories[p.category]}</p>
+              <h3 class="pf-h3" id={`w-${p.slug}`}>{p.name}</h3>
+              <p class="pf-work__niche">{p.niche}</p>
+              <p>{p.summary}</p>
+              <ul class="pf-work__features">{p.features.slice(0, 4).map((f) => <li>{f}</li>)}</ul>
+              <div class="pf-actions">
+                <a class="pf-btn" href={url(`demos/${p.slug}/`)}>Открыть сайт</a>
+                <a class="pf-link" href={url(`projects/${p.slug}/`)}>Подробнее о проекте</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="pf-more">
+        <h3 class="pf-h3">И ещё {rest.length} сайта</h3>
+        <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы по отраслям</a>
+      </div>
+      <div class="pf-grid" style="margin-top: 32px">
+        {rest.map((p) => (
+          <article class="pf-tile">
+            <a class="pf-tile__shot" href={url(`demos/${p.slug}/`)} tabindex="-1" aria-hidden="true"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 30vw" widths={[480, 800]} alt="" /></a>
+            <div class="pf-tile__row">
+              <h3 class="pf-h3"><a href={url(`projects/${p.slug}/`)}>{p.name}</a></h3>
+              <a class="pf-link" href={url(`demos/${p.slug}/`)} aria-label={`Открыть сайт ${p.name}`}>Открыть</a>
+            </div>
+            <p>{p.niche}. {p.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section pf-section--ink" aria-labelledby="services-title">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="services-title" class="pf-h2">Чем могу помочь</h2>
+        <p class="pf-lede">Обещаю только то, что действительно можно сделать. Где нужен сервер или сторонний сервис — говорю об этом заранее.</p>
+      </div>
+      <div class="pf-services">
+        {services.map((s) => (
+          <div class="pf-service"><h3>{s.title}</h3><p>{s.text}{s.note && <small>{s.note}</small>}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="process-title">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="process-title" class="pf-h2">Как идёт работа</h2>
+        <p class="pf-lede">Семь шагов от первого разговора до запущенного сайта. На каждом этапе вы видите результат и можете его поправить.</p>
+      </div>
+      <ol class="pf-steps">
+        {process.map((s) => <li class="pf-step"><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="about-title">
+    <div class="pf-wrap pf-about">
+      <h2 id="about-title" class="pf-h2">Обо мне</h2>
+      <div class="pf-about__text">
+        <p>Работаю без менеджеров и посредников: с вами общается тот же человек, который проектирует и пишет код. Так быстрее, и ничего не теряется по дороге.</p>
+        <p>Эта коллекция — не шаблоны, а восемь отдельных концептов. Они показывают, как по-разному может выглядеть и работать сайт для разных отраслей.</p>
+        <p><a class="pf-link" href={url('about/')}>Подробнее о подходе</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-cta" aria-labelledby="cta-title">
+    <div class="pf-wrap pf-cta__in">
+      <h2 id="cta-title" class="pf-display">Нужен такой сайт для вашего бизнеса?</h2>
+      <a class="pf-btn" href={url('contact/')}>Обсудить проект</a>
+    </div>
+  </section>
+</PortfolioLayout>
+
+<script>
+  // Индекс работ: наведение/фокус на название переключает большой скриншот
+  const list = document.querySelector('[data-index]');
+  const shots = [...document.querySelectorAll<HTMLElement>('[data-stage]')];
+  const cap = document.querySelector<HTMLElement>('[data-stage-cap]');
+  const link = document.querySelector<HTMLAnchorElement>('[data-stage-link]');
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('[data-index-item]')];
+  const desktop = matchMedia('(min-width: 981px)');
+  const activate = (i: number) => {
+    items.forEach((a, k) => (a.dataset.active = String(k === i)));
+    shots.forEach((s, k) => (s.dataset.active = String(k === i)));
+    const a = items[i];
+    if (cap) cap.innerHTML = `<b>${a.querySelector('.pf-index__name')!.textContent}</b>, ${a.querySelector('.pf-index__niche')!.textContent!.toLowerCase()}`;
+    if (link) link.href = a.href.replace('/projects/', '/demos/');
+  };
+  if (list) {
+    items.forEach((a, i) => {
+      a.addEventListener('mouseenter', () => desktop.matches && activate(i));
+      a.addEventListener('focus', () => desktop.matches && activate(i));
+    });
+  }
+</script>

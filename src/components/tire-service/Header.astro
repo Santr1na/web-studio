@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { url } from '../../utils/url';
+import { brand } from '../../data/tire-service';
+interface Props { page: 'home' | 'calc' }
+const { page } = Astro.props;
+const home = 'demos/tire-service/';
+const links = [
+  { href: url(`${home}#price`), label: 'Прайс' },
+  { href: url(`${home}#services`), label: 'Услуги' },
+  { href: url(`${home}#branches`), label: 'Филиалы' },
+  { href: url(`${home}#storage`), label: 'Хранение' },
+  { href: url(`${home}#faq`), label: 'Вопросы' },
+];
+---
+<header class="ts-header">
+  <div class="ts-header__in">
+    <a class="ts-header__logo" href={url(home)} aria-label="Протектор — на главную"><Logo inverse /></a>
+    <nav class="ts-header__nav" aria-label="Основная навигация">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="ts-header__phone" href={brand.phoneHref}><span>{brand.phone}</span><small>демо-номер</small></a>
+    <a class="ts-btn ts-btn--yellow ts-header__cta" href={url('demos/tire-service/calculator/#booking')} aria-current={page === 'calc' ? 'page' : undefined}>Записаться</a>
+    <button class="ts-header__burger" type="button" data-nav-toggle aria-controls="ts-menu" aria-expanded="false">
+      <span class="ts-burger-open"><Icon name="menu" /></span><span class="ts-burger-close"><Icon name="close" /></span>
+      <span class="ts-sr">Меню</span>
+    </button>
+  </div>
+  <div class="ts-menu" id="ts-menu" data-open="false">
+    <nav aria-label="Мобильное меню">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={url('demos/tire-service/calculator/')}>Калькулятор</a></li>
+      </ul>
+    </nav>
+    <div class="ts-menu__foot">
+      <a class="ts-btn ts-btn--yellow ts-btn--block" href={url('demos/tire-service/calculator/#booking')}>Записаться на шиномонтаж</a>
+      <a class="ts-menu__phone" href={brand.phoneHref}><Icon name="phone" /> {brand.phone} <small>демо-номер</small></a>
+    </div>
+  </div>
+</header>

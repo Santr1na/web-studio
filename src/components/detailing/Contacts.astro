@@ -1,0 +1,59 @@
+---
+import { studioInfo } from '../../data/detailing';
+import { url } from '../../utils/url';
+---
+<section class="lg-section lg-contacts" id="contacts" aria-labelledby="lg-contacts-h">
+  <div class="lg-sec-head">
+    <span class="lg-sec-head__i" aria-hidden="true">05</span>
+    <h2 id="lg-contacts-h">Контакты</h2>
+    <p>Въезд со стороны Литейной, ворота с белой полосой. Парковка для клиентов — у бокса 2.</p>
+  </div>
+
+  <div class="lg-contacts__grid">
+    <figure class="lg-map">
+      <svg viewBox="0 0 800 460" role="img" aria-labelledby="lg-map-t">
+        <title id="lg-map-t">Схема проезда: студия на улице Литейной, 7, рядом с перекрёстком с Заводским проездом</title>
+        <rect width="800" height="460" fill="#191B1F" />
+        <g fill="none" stroke="#2A2E33" stroke-width="1">
+          {Array.from({ length: 16 }, (_, i) => <path d={`M${i * 52} 0V460`} />)}
+          {Array.from({ length: 9 }, (_, i) => <path d={`M0 ${i * 56}H800`} />)}
+        </g>
+        <path d="M-10 380 C 160 350 260 420 420 395 S 690 330 810 360" fill="none" stroke="#23272c" stroke-width="34" />
+        <g fill="#20242A" stroke="#2F343A">
+          <rect x="70" y="60" width="160" height="110" />
+          <rect x="70" y="210" width="160" height="90" />
+          <rect x="300" y="60" width="140" height="90" />
+          <rect x="520" y="60" width="200" height="110" />
+          <rect x="520" y="210" width="90" height="90" />
+          <rect x="300" y="210" width="140" height="90" />
+        </g>
+        <rect x="640" y="210" width="80" height="90" fill="#2A2E33" stroke="#F2A33A" stroke-width="1.5" />
+        <g fill="none" stroke="#8B9097" stroke-width="10" stroke-linecap="square" opacity=".55">
+          <path d="M0 190H800" />
+          <path d="M475 0V340" />
+          <path d="M260 0V340" />
+        </g>
+        <path d="M475 460V190H680V210" fill="none" stroke="#F2A33A" stroke-width="2.5" stroke-dasharray="7 6" />
+        <circle cx="680" cy="255" r="9" fill="#F2A33A" />
+        <circle cx="680" cy="255" r="20" fill="none" stroke="#F2A33A" stroke-opacity=".45" />
+        <g font-family="Manrope, sans-serif" font-size="15" fill="#C9CCD1">
+          <text x="20" y="182">ул. Литейная</text>
+          <text x="485" y="30" transform="rotate(90 485 30)">Заводской проезд</text>
+          <text x="610" y="330">Lumen Garage, бокс 2</text>
+          <text x="20" y="440" fill="#8B9097">река</text>
+        </g>
+      </svg>
+      <figcaption>Схема условная, город и адрес вымышлены.</figcaption>
+    </figure>
+
+    <div class="lg-contacts__info">
+      <dl class="lg-spec__dl">
+        <div><dt>Адрес</dt><dd>{studioInfo.address}<small>{studioInfo.district}</small></dd></div>
+        <div><dt>Режим</dt><dd>{studioInfo.hours}<small>{studioInfo.hoursNote}</small></dd></div>
+        <div><dt>Телефон</dt><dd><a href={studioInfo.phoneHref}>{studioInfo.phone}</a><small>демо-номер, звонок никуда не пройдёт</small></dd></div>
+        <div><dt>Осмотр</dt><dd>Бесплатно, 20–30 минут<small>по записи, чтобы бокс был свободен</small></dd></div>
+      </dl>
+      <a class="lg-btn lg-btn--amber" href={url('#booking')}>Записаться на осмотр</a>
+    </div>
+  </div>
+</section>

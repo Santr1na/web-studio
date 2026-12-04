@@ -1,0 +1,50 @@
+---
+/**
+ * Общие метаданные: title, description, canonical, Open Graph, favicon, noindex.
+ * Шрифты и стили подключает каждый layout самостоятельно.
+ */
+import { url, absoluteUrl } from '../../utils/url';
+interface Props {
+  title: string;
+  description: string;
+  /** путь страницы без base, например 'demos/detailing/' */
+  path?: string;
+  /** путь к og-картинке в public без base, например 'og/detailing.jpg' */
+  ogImage?: string;
+  favicon?: string;
+  themeColor?: string;
+  noindex?: boolean;
+  siteName?: string;
+}
+const {
+  title,
+  description,
+  path = Astro.url.pathname.replace(import.meta.env.BASE_URL, ''),
+  ogImage = 'og/portfolio.jpg',
+  favicon = 'favicon.svg',
+  themeColor = '#111111',
+  noindex = false,
+  siteName = 'Santrina Studio',
+} = Astro.props;
+const canonical = absoluteUrl(path, Astro.site);
+const og = absoluteUrl(ogImage, Astro.site);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="theme-color" content={themeColor} />
+<link rel="icon" type="image/svg+xml" href={url(favicon)} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="generator" content={Astro.generator} />

@@ -1,0 +1,67 @@
+---
+import { company } from '../../data/auto-service';
+import { url } from '../../utils/url';
+---
+<section class="as-sec as-con" id="contacts" aria-labelledby="as-con-h">
+  <header class="as-sh">
+    <span class="as-sh__sheet">Лист 8</span>
+    <h2 id="as-con-h">Как доехать</h2>
+    <p>Въезд со стороны Литейной, ворота с оранжевой полосой. Парковка для клиентов — у административного корпуса.</p>
+  </header>
+  <div class="as-con__grid">
+    <figure class="as-plan">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="as-plan-t">
+        <title id="as-plan-t">Схема проезда: технический центр на углу Литейной улицы и Заводского проезда, въезд с Литейной</title>
+        <defs>
+          <pattern id="as-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#15181A" stroke-width="1.2" />
+          </pattern>
+          <marker id="as-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" fill="#15181A" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="640" height="400" fill="none" />
+        <!-- улицы -->
+        <rect x="0" y="250" width="640" height="56" fill="#F8F8F5" stroke="#15181A" stroke-width="1.2" />
+        <line x1="0" y1="278" x2="640" y2="278" stroke="#5C6367" stroke-dasharray="14 10" />
+        <rect x="412" y="0" width="48" height="250" fill="#F8F8F5" stroke="#15181A" stroke-width="1.2" />
+        <text x="24" y="272" class="as-plan__t">Литейная улица</text>
+        <text x="444" y="40" class="as-plan__t" transform="rotate(90 444 40)">Заводской проезд</text>
+        <!-- соседние корпуса -->
+        <rect x="40" y="60" width="140" height="110" fill="url(#as-hatch)" opacity=".28" stroke="#15181A" />
+        <rect x="490" y="60" width="120" height="150" fill="url(#as-hatch)" opacity=".28" stroke="#15181A" />
+        <rect x="40" y="330" width="220" height="50" fill="url(#as-hatch)" opacity=".28" stroke="#15181A" />
+        <!-- участок сервиса -->
+        <rect x="210" y="50" width="180" height="170" fill="#FF5A1A" stroke="#15181A" stroke-width="2" />
+        <text x="226" y="84" class="as-plan__b">Кардан</text>
+        <text x="226" y="104" class="as-plan__s">корп. 2 · 6 постов</text>
+        <rect x="226" y="150" width="58" height="56" fill="#F8F8F5" stroke="#15181A" />
+        <text x="232" y="184" class="as-plan__s">приёмка</text>
+        <!-- въезд -->
+        <line x1="330" y1="292" x2="330" y2="228" stroke="#15181A" stroke-width="2" marker-end="url(#as-arr)" />
+        <text x="340" y="244" class="as-plan__s">въезд</text>
+        <!-- парковка -->
+        <g stroke="#15181A">
+          <rect x="40" y="200" width="150" height="42" fill="none" />
+          <line x1="70" y1="200" x2="70" y2="242" /><line x1="100" y1="200" x2="100" y2="242" /><line x1="130" y1="200" x2="130" y2="242" /><line x1="160" y1="200" x2="160" y2="242" />
+        </g>
+        <text x="48" y="194" class="as-plan__s">P — клиенты</text>
+        <!-- север -->
+        <g transform="translate(600 360)"><path d="M0 -22 7 0 0 -5 -7 0z" fill="#15181A" /><text x="-4" y="16" class="as-plan__s">С</text></g>
+      </svg>
+      <figcaption>Схема условная, город не указан: адрес вымышлен.</figcaption>
+    </figure>
+    <div class="as-con__info">
+      <dl class="as-con__dl">
+        <div><dt>Адрес</dt><dd>{company.address}</dd></div>
+        <div><dt>Телефон</dt><dd><a href={company.phoneHref}>{company.phone}</a> <small>демо</small></dd></div>
+        {company.hours.map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}
+      </dl>
+      <div class="as-con__actions">
+        <a class="as-btn as-btn--sig" href={url('demos/auto-service/#request')}>Записаться на приёмку</a>
+        <a class="as-btn as-btn--line" href={company.phoneHref}>Позвонить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
