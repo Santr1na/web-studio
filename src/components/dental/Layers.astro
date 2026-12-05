@@ -1,0 +1,56 @@
+---
+/** «Как устроен зуб» — тёмный технологичный раздел: схема в разрезе, слои переключаются кнопками. Схема упрощённая, не медицинская. */
+import Icon from './Icon.astro';
+const layers = [
+  { id: 'enamel', name: 'Эмаль', text: 'Самая твёрдая ткань организма, но не восстанавливается сама. Её бережёт профессиональная гигиена раз в полгода.', dir: 'Гигиена и профилактика' },
+  { id: 'dentin', name: 'Дентин', text: 'Под эмалью — более мягкий слой с микроканальцами. Когда кариес доходит до него, появляется чувствительность к холодному и сладкому.', dir: 'Лечение кариеса' },
+  { id: 'pulp', name: 'Пульпа', text: 'Нерв и сосуды внутри зуба. Воспаление пульпы — причина сильной ночной боли; лечится через каналы под микроскопом.', dir: 'Эндодонтия' },
+  { id: 'gum', name: 'Десна и корень', text: 'Корень держится в кости, десна защищает шейку. Кровоточивость — повод прийти на осмотр, а не менять пасту.', dir: 'Пародонтология' },
+];
+---
+<section class="dn-layers" id="tooth" aria-labelledby="dn-layers-h">
+  <div class="dn-layers__in" data-layers data-active="enamel">
+    <div class="dn-layers__head">
+      <h2 id="dn-layers-h">Как устроен зуб</h2>
+      <p>Выберите слой — покажем его на схеме и расскажем, какие проблемы с ним связаны. Схема упрощённая и не заменяет осмотр.</p>
+    </div>
+    <div class="dn-layers__stage" aria-hidden="true">
+      <svg viewBox="0 0 200 300" class="dn-layers__svg">
+        <defs>
+          <pattern id="dn-wire" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#7fe0b8" stroke-width=".4" opacity=".35" /></pattern>
+        </defs>
+        <path class="dn-ly dn-ly--gum" d="M10 128 C40 118 60 136 100 130 C140 136 160 118 190 128 L190 300 L10 300Z" />
+        <path class="dn-ly dn-ly--enamel" d="M38 42 C36 12 78 4 100 18 C122 4 164 12 162 42 C164 74 156 98 150 116 L50 116 C44 98 36 74 38 42Z" />
+        <path class="dn-ly dn-ly--dentin" d="M50 50 C52 28 82 24 100 34 C118 24 148 28 150 50 C150 82 146 102 144 120 C140 172 132 230 121 278 C117 292 107 290 107 278 L103 204 L97 204 L93 278 C93 290 83 292 79 278 C68 230 60 172 56 120 C54 102 50 82 50 50Z" />
+        <path class="dn-ly dn-ly--pulp" d="M82 64 C82 52 118 52 118 64 L115 122 C112 172 108 228 104 268 L102 268 L100 206 L98 268 L96 268 C92 228 88 172 85 122Z" />
+        <path class="dn-layers__mesh" d="M38 42 C36 12 78 4 100 18 C122 4 164 12 162 42 C164 74 156 98 150 116 L144 120 C140 172 132 230 121 278 C117 292 107 290 107 278 L103 204 L97 204 L93 278 C93 290 83 292 79 278 C68 230 60 172 56 120 L50 116 C44 98 36 74 38 42Z" fill="url(#dn-wire)" />
+      </svg>
+      <span class="dn-layers__glow"></span>
+    </div>
+    <div class="dn-layers__side">
+      <div class="dn-layers__list" role="group" aria-label="Слои зуба">
+        {layers.map((l, i) => <button type="button" data-layer={l.id} aria-pressed={i === 0 ? 'true' : 'false'}><span>{String(i + 1).padStart(2, '0')}</span>{l.name}</button>)}
+      </div>
+      <div class="dn-layers__card" aria-live="polite">
+        {layers.map((l, i) => (
+          <div data-layer-info={l.id} hidden={i !== 0}>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+            <a href="#directions"><Icon name="arrow" /> Направление: {l.dir}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-layers]');
+  root?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-layer]');
+    if (!b) return;
+    const id = b.dataset.layer!;
+    root.dataset.active = id;
+    root.querySelectorAll<HTMLElement>('[data-layer]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    root.querySelectorAll<HTMLElement>('[data-layer-info]').forEach((x) => (x.hidden = x.dataset.layerInfo !== id));
+  });
+</script>

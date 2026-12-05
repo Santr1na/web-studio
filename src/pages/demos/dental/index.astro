@@ -1,4 +1,6 @@
 ---
+import '@fontsource/rubik/cyrillic-500-italic.css';
+import '@fontsource/rubik/latin-500-italic.css';
 import '@fontsource/rubik/cyrillic-400.css';
 import '@fontsource/rubik/latin-400.css';
 import '@fontsource/rubik/cyrillic-500.css';
@@ -11,6 +13,8 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/dental/Header.astro';
 import Logo from '../../../components/dental/Logo.astro';
 import Arch from '../../../components/dental/Arch.astro';
+import Layers from '../../../components/dental/Layers.astro';
+import Icon from '../../../components/dental/Icon.astro';
 import Booking from '../../../components/dental/Booking.astro';
 import { siteImages } from '../../../utils/images';
 import { money } from '../../../utils/format';
@@ -25,27 +29,94 @@ const catPhotos = [
   { cat: 'surgery', src: img['xray'], alt: 'Врач рассматривает рентгеновские снимки на просвет' },
   { cat: 'kids', src: img['model'], alt: 'Руки врача держат учебную модель челюсти' },
 ];
+const svcCards = [
+  { cat: 'treatment', title: 'Лечение зубов', text: 'Кариес, каналы, реставрации', photo: 'smile' },
+  { cat: 'ortho', title: 'Исправление прикуса', text: 'Элайнеры и брекеты', photo: 'aligner' },
+  { cat: 'implant', title: 'Имплантация', text: 'Восстановление утраченных зубов', photo: 'implant-model' },
+  { cat: 'prevention', title: 'Гигиена', text: 'Чистка и профилактика', photo: 'brushes' },
+];
 const catLabel = (id: string) => categories.find((c) => c.id === id)!.label;
 const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !== 'checkup') || d.directions[0];
 ---
 <DemoLayout slug="dental" title="Тридцать два — стоматологическая клиника" description="Спокойная стоматология: схема зубного ряда, понятные цены, вымышленные врачи и запись на приём. Демо-сайт." themeColor="#F7F4EE" bodyClass="site-dental">
   <Header />
   <main id="main">
-    <section class="dn-hero" aria-labelledby="dn-h1">
-      <div class="dn-hero__text">
-        <p class="dn-hero__place">Стоматология в Тихом переулке</p>
-        <h1 id="dn-h1" class="dn-hero__title">Сначала объясним. Потом лечим.</h1>
-        <p class="dn-hero__lead">Покажите на схеме, что беспокоит, — подскажем, к какому врачу записаться и сколько стоит первый приём. План лечения с ценами вы забираете домой и решаете без спешки.</p>
-        <div class="dn-hero__actions">
-          <a class="dn-btn dn-btn--pine" href="#booking">Записаться на приём</a>
-          <a class="dn-link" href="#visit">Как проходит первый визит</a>
+    <section class="dn-hero3" aria-labelledby="dn-h1">
+      <span class="dn-hero3__arc dn-hero3__arc--1" aria-hidden="true"></span>
+      <span class="dn-hero3__arc dn-hero3__arc--2" aria-hidden="true"></span>
+      <div class="dn-hero3__text">
+        <p class="dn-hero3__k">Стоматология в Тихом переулке</p>
+        <h1 id="dn-h1" class="dn-hero3__title">Здоровая улыбка&nbsp;— <em>уверенность в&nbsp;жизни</em></h1>
+        <ul class="dn-hero3__feats">
+          <li><Icon name="doc" /><span>План и цена<br />до лечения</span></li>
+          <li><Icon name="shield" /><span>Стерильность<br />на виду</span></li>
+          <li><Icon name="heart" /><span>Взрослым<br />и детям</span></li>
+        </ul>
+        <div class="dn-hero3__act">
+          <a class="dn-btn dn-btn--em" href="#booking">Записаться на приём <Icon name="arrow" /></a>
+          <a class="dn-hero3__play" href="#clinic"><span><Icon name="play" /></span>О клинике</a>
         </div>
       </div>
-      <div class="dn-hero__tool">
-        <Arch />
-        <p class="dn-hero__disc">Схема помогает выбрать врача и примерно оценить первый приём. Она не заменяет осмотр и медицинскую диагностику.</p>
-      </div>
+      <figure class="dn-hero3__ph">
+        <Picture fallbackFormat="webp" src={img['patient-chair']} widths={[600, 1000, 1400, 1800]} sizes="(max-width: 900px) 100vw, 62vw" formats={['avif', 'webp']} alt="Улыбающаяся пациентка в стоматологическом кресле — иллюстрация" loading="eager" fetchpriority="high" />
+      </figure>
+      <p class="dn-hero3__cap">Фото — иллюстрация, фотобанк</p>
     </section>
+
+    <section class="dn-svc" aria-labelledby="dn-svc-h">
+      <div class="dn-svc__head">
+        <h2 id="dn-svc-h">Наши услуги</h2>
+        <a href="#directions" class="dn-svc__all"><span><Icon name="arrow" /></span>Весь список услуг</a>
+      </div>
+      <ul class="dn-svc__grid" data-stagger>
+        {svcCards.map((c) => (
+          <li class="dn-svc__card" data-reveal="up">
+            <span class="dn-svc__ph"><Picture fallbackFormat="webp" src={img[c.photo]} widths={[360, 600]} sizes="(max-width: 700px) 100vw, 22vw" formats={['avif', 'webp']} alt="" loading="lazy" /></span>
+            <h3><a href="#directions" data-dir-cat={c.cat}>{c.title}</a></h3>
+            <p>{c.text}</p>
+            <span class="dn-svc__arr" aria-hidden="true"><Icon name="arrow" /></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="dn-care" aria-labelledby="dn-care-h">
+      <figure class="dn-care__ph">
+        <Picture fallbackFormat="webp" src={img['reception']} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" formats={['avif', 'webp']} alt="Стойка администратора в светлом холле клиники — иллюстрация" loading="lazy" />
+      </figure>
+      <div class="dn-care__txt" data-reveal="up">
+        <p class="dn-hero3__k">Клиника</p>
+        <h2 id="dn-care-h">Забота о&nbsp;здоровье <em>ваших зубов</em></h2>
+        <p>Четыре кабинета с дневным светом. Сначала разговор и осмотр, потом письменный план с ценой — решение вы принимаете дома, без спешки.</p>
+        <a class="dn-btn dn-btn--outline" href="#visit">Как проходит первый визит <Icon name="arrow" /></a>
+      </div>
+      <ul class="dn-care__facts">
+        <li><Icon name="calendar" /><span><b>{clinic.hours[0].h}</b>{clinic.hours[0].d}, суббота {clinic.hours[1].h}</span></li>
+        <li><Icon name="pin" /><span><b>Тихий переулок, 7</b>первый этаж, без ступенек</span></li>
+        <li><Icon name="doc" /><span><b>Снимки — ваши</b>отдаём копии на руки</span></li>
+      </ul>
+    </section>
+
+    <section class="dn-why" aria-labelledby="dn-why-h">
+      <h2 id="dn-why-h">Почему выбирают нас</h2>
+      <ul>
+        <li><Icon name="leaf" /><span>Спокойный приём<br />без спешки</span></li>
+        <li><Icon name="screen" /><span>Снимки и план<br />на экране</span></li>
+        <li><Icon name="shield" /><span>Пакет с инструментами<br />вскрывают при вас</span></li>
+        <li><Icon name="heart" /><span>Без лишних<br />назначений</span></li>
+        <li><Icon name="coin" /><span>Цена в плане<br />до лечения</span></li>
+      </ul>
+    </section>
+
+    <section class="dn-sec dn-archsec" id="scheme" aria-labelledby="dn-arch-h">
+      <div class="dn-sec__head">
+        <h2 id="dn-arch-h" class="dn-h2">Что беспокоит?</h2>
+        <p class="dn-lead">Покажите на схеме зуб или выберите жалобу — подскажем, к какому врачу записаться и сколько стоит первый приём. Схема не заменяет осмотр.</p>
+      </div>
+      <Arch />
+    </section>
+
+    <Layers />
 
     <section class="dn-sec dn-dirsec" id="directions" aria-labelledby="dn-dir-h" data-filter-root>
       <div class="dn-sec__head">
@@ -188,6 +259,16 @@ const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !
       </div>
     </section>
 
+    <section class="dn-cta" aria-labelledby="dn-cta-h">
+      <h2 id="dn-cta-h">Запишитесь на приём в&nbsp;удобное время</h2>
+      <ul>
+        <li><Icon name="check" />Подскажем, к какому врачу</li>
+        <li><Icon name="check" />Назовём цену первого приёма</li>
+        <li><Icon name="check" />Найдём удобное время</li>
+      </ul>
+      <a class="dn-btn dn-btn--white" href="#booking"><Icon name="calendar" /> Записаться онлайн</a>
+    </section>
+
     <section class="dn-booksec" id="booking" aria-labelledby="dn-book-h">
       <div class="dn-booksec__head">
         <h2 id="dn-book-h" class="dn-h2">Запись на приём</h2>
@@ -236,6 +317,11 @@ const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !
 </DemoLayout>
 
 <script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-dir-cat]').forEach((a) =>
+    a.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>(`#directions [data-filter-btn][data-value="${a.dataset.dirCat}"]`)?.click();
+    }),
+  );
   import { initNav } from '../../../scripts/nav';
   import { initFilters } from '../../../scripts/filter';
   import { initTabs } from '../../../scripts/tabs';
