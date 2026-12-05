@@ -3,9 +3,10 @@ import Logo from './Logo.astro';
 import { url } from '../../utils/url';
 import { salon } from '../../data/beauty';
 const items = [
-  { id: 'services', label: 'Услуги и цены' },
+  { id: 'services', label: 'Услуги' },
   { id: 'masters', label: 'Мастера' },
-  { id: 'works', label: 'Работы' },
+  { id: 'about', label: 'О салоне' },
+  { id: 'works', label: 'Галерея' },
   { id: 'faq', label: 'Вопросы' },
   { id: 'contacts', label: 'Контакты' },
 ];
@@ -16,7 +17,7 @@ const items = [
     <nav class="ob-nav" aria-label="Разделы">
       <ul>{items.map((it) => <li><a href={url(`#${it.id}`)}>{it.label}</a></li>)}</ul>
     </nav>
-    <a class="ob-btn ob-head__cta" href={url('#booking')} data-book-open>Записаться</a>
+    <a class="ob-btn ob-head__cta" href={url('#booking')} data-book-open>Записаться <span aria-hidden="true">↗</span></a>
     <button class="ob-burger" type="button" data-nav-toggle aria-controls="ob-menu" aria-expanded="false">
       <span class="ob-burger__o">Меню</span><span class="ob-burger__c">Закрыть</span>
     </button>

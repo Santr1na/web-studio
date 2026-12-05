@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { directions, services } from '../../data/beauty';
+const img = siteImages('beauty');
+const tiles = [
+  { id: 'hair', photo: 'hair-copper', pos: '50% 40%' },
+  { id: 'face', photo: 'eye-freckles', pos: '55% 50%' },
+  { id: 'makeup', photo: 'foundation', pos: '80% 30%' },
+  { id: 'nails', photo: 'nails-red', pos: '50% 55%' },
+].map((t) => ({ ...t, title: directions.find((d) => d.id === t.id)!.title }));
+---
+<section class="ob-about" id="about" aria-labelledby="ob-about-h">
+  <figure class="ob-about__ph">
+    <Image src={img['salon-mirrors']} alt="Зал салона: круглые зеркала с подсветкой, кресла, кирпичная стена" widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 55vw" />
+    <figcaption>Иллюстрация, фотобанк</figcaption>
+  </figure>
+  <div class="ob-about__txt" data-reveal="up">
+    <p class="ob-about__k">О салоне</p>
+    <h2 id="ob-about-h">Пространство красоты и&nbsp;заботы</h2>
+    <p>Пять мастеров, свет без теней у каждого кресла и инструменты, которые стерилизуем при вас. Записываем к конкретному мастеру, а цену с длительностью показываем до визита.</p>
+    <a class="ob-btn" href={url('#masters')}>Познакомиться с мастерами <span aria-hidden="true">→</span></a>
+  </div>
+  <span class="ob-about__smear" aria-hidden="true"></span>
+</section>
+
+<section class="ob-tiles" aria-labelledby="ob-tiles-h">
+  <div class="ob-tiles__head">
+    <h2 id="ob-tiles-h" class="ob-tiles__h">Услуги</h2>
+    <p>Подробные цены с длительностью — в прайсе ниже. Нажмите на направление, чтобы перейти к нему.</p>
+  </div>
+  <ul class="ob-tiles__grid" data-stagger>
+    {tiles.map((t) => (
+      <li data-reveal="up">
+        <a href={url(`#ch-${t.id}`)}>
+          <Image src={img[t.photo]} alt="" widths={[360, 600]} sizes="(max-width: 700px) 50vw, 24vw" style={`object-position:${t.pos}`} />
+          <span>{t.title} <i aria-hidden="true">↗</i></span>
+          <small>{services.filter((s) => s.dir === t.id).length} услуг</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

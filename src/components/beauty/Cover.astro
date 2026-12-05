@@ -2,57 +2,34 @@
 import { Image } from 'astro:assets';
 import { siteImages } from '../../utils/images';
 import { url } from '../../utils/url';
-import { directions, salon } from '../../data/beauty';
+import { directions } from '../../data/beauty';
 const img = siteImages('beauty');
+const side = directions.filter((d) => ['hair', 'face', 'brows', 'nails'].includes(d.id));
+const short: Record<string, string> = { hair: 'Стрижки, окрашивание, уход', face: 'Уход и чистки по типу кожи', brows: 'Форма, цвет, ламинирование', nails: 'Маникюр, педикюр, покрытия' };
 ---
-<section class="ob-cover" aria-labelledby="ob-h1">
-  <p class="ob-cover__kicker">Салон на Малой Садовой<span class="ob-cover__since">волосы, ногти, лицо, брови, макияж</span></p>
-
-  <h1 class="ob-cover__h1" id="ob-h1">
-    <span class="ob-cover__l1">Красота&nbsp;—</span>
-    <span class="ob-cover__l2">это ремесло</span>
-  </h1>
-
-  <figure class="ob-cover__main">
-    <Image
-      src={img['makeup']}
-      alt="Визажист подводит губы клиентке, крупный план лица"
-      widths={[480, 720, 960, 1280]}
-      sizes="(min-width: 1000px) 40vw, 100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <figcaption class="ob-vcap">Кадр 01 — иллюстрация, фотобанк</figcaption>
+<section class="ob-cv" aria-labelledby="ob-h1">
+  <span class="ob-cv__slash ob-cv__slash--1" aria-hidden="true"></span>
+  <span class="ob-cv__slash ob-cv__slash--2" aria-hidden="true"></span>
+  <figure class="ob-cv__portrait">
+    <Image src={img['portrait-red']} alt="Девушка с рыжими волнистыми волосами — иллюстрация" widths={[480, 800, 1100, 1400]} sizes="(min-width: 900px) 48vw, 100vw" loading="eager" fetchpriority="high" />
   </figure>
-
-  <figure class="ob-cover__detail">
-    <Image
-      src={img['salon-mirrors']}
-      alt="Зал салона: круглые зеркала, кирпичная стена, чёрные кресла"
-      widths={[320, 520, 760]}
-      sizes="(min-width: 1000px) 22vw, 50vw"
-    />
-    <figcaption>Зал со светом без теней. Иллюстрация</figcaption>
-  </figure>
-
-  <div class="ob-cover__text">
-    <p class="ob-cover__lead">
-      Стрижки и окрашивание, маникюр, уход за лицом, брови и макияж. Цены с длительностью — открыто,
-      запись к конкретному мастеру — за пять шагов.
-    </p>
-    <div class="ob-cover__act">
-      <a class="ob-btn ob-btn--fill" href={url('#booking')} data-book-open>Записаться</a>
-      <a class="ob-link" href={url('#services')}>Смотреть цены</a>
+  <p class="ob-cv__word" aria-hidden="true">Охра</p>
+  <div class="ob-cv__text">
+    <p class="ob-cv__kicker">Салон красоты на&nbsp;Малой Садовой</p>
+    <h1 id="ob-h1" class="ob-cv__h1">Красота <span>в&nbsp;деталях.</span></h1>
+    <p class="ob-cv__lead">Волосы, ногти, лицо, брови и макияж. Цены с длительностью — открыто, запись к конкретному мастеру — за пять шагов.</p>
+    <div class="ob-cv__act">
+      <a class="ob-btn ob-btn--fill" href={url('#booking')} data-book-open>Записаться на услугу <span aria-hidden="true">↗</span></a>
+      <a class="ob-cv__about" href={url('#about')}><span class="ob-cv__ring" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3l7 5-7 5z" fill="currentColor"/></svg></span>О салоне</a>
     </div>
-    <p class="ob-cover__hours">{salon.hours}</p>
   </div>
-
-  <nav class="ob-toc" aria-label="Оглавление услуг">
-    <p class="ob-toc__h">В этом выпуске</p>
-    <ol>
-      {directions.map((d) => (
-        <li><a href={url(`#ch-${d.id}`)}><span class="ob-toc__n">{d.numeral}.</span> {d.title}</a></li>
-      ))}
-    </ol>
+  <figure class="ob-cv__bw" aria-hidden="true">
+    <Image src={img['face-bw']} alt="" widths={[240, 400]} sizes="160px" />
+  </figure>
+  <nav class="ob-cv__side" aria-label="Направления">
+    <ul>
+      {side.map((d) => <li><a href={url(`#ch-${d.id}`)}><b>{d.title}</b><span>{short[d.id]}</span></a></li>)}
+    </ul>
   </nav>
+  <p class="ob-cv__cap">Фото — иллюстрации, фотобанк</p>
 </section>

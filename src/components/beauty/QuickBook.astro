@@ -1,0 +1,27 @@
+---
+/** Бордовый блок «Запишитесь на удобное время»: выбор услуги открывает мастер записи ниже с этой услугой. */
+import { directions, services } from '../../data/beauty';
+---
+<section class="ob-qb" aria-labelledby="ob-qb-h">
+  <div class="ob-qb__in">
+    <h2 id="ob-qb-h">Запишитесь на&nbsp;удобное время</h2>
+    <label class="ob-qb__f"><span>Услуга</span>
+      <select data-qb-select>
+        {directions.map((d) => (
+          <optgroup label={d.title}>{services.filter((s) => s.dir === d.id).map((s) => <option value={s.id}>{s.title}</option>)}</optgroup>
+        ))}
+      </select>
+    </label>
+    <p class="ob-qb__note">Дальше — мастер, дата и свободное время. Пять шагов, около минуты.</p>
+    <button type="button" class="ob-qb__go" data-qb-go>Найти свободное время <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+<script>
+  const sel = document.querySelector<HTMLSelectElement>('[data-qb-select]');
+  const go = document.querySelector<HTMLButtonElement>('[data-qb-go]');
+  go?.addEventListener('click', () => {
+    const v = sel?.value;
+    const b = document.querySelector<HTMLButtonElement>(`#services [data-book-service="${v}"]`);
+    if (b) b.click(); else document.getElementById('booking')?.scrollIntoView();
+  });
+</script>

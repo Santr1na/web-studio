@@ -17,7 +17,7 @@ const step = (page: Page, i: number) => page.locator(`fieldset[data-step="${i}"]
 test.describe('Охра — салон красоты', () => {
   test('загружается без ошибок, один h1, без горизонтальной прокрутки, все фото на месте', async ({ page }) => {
     const errors = await open(page);
-    await expect(page.locator('#ob-h1')).toContainText('ремесло');
+    await expect(page.locator('#ob-h1')).toContainText('деталях');
     expect(await countH1(page)).toBe(1);
     await expectNoHorizontalScroll(page);
     await expectImagesLoaded(page);
@@ -192,4 +192,11 @@ test.describe('Охра — салон красоты', () => {
     expect(parseMoney(await res.locator('div', { hasText: 'Стоимость' }).last().locator('dd').textContent())).toBe(v.price);
     await expect(res).toContainText('не отправлены');
   });
+});
+
+test('быстрая запись: выбранная услуга переносится в мастер записи', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.locator('[data-qb-select]').selectOption('color');
+  await page.locator('[data-qb-go]').click();
+  await expect(page.locator('input[name="service"][value="color"]')).toBeChecked();
 });
