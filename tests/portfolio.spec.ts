@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { trackErrors, expectNoHorizontalScroll, expectImagesLoaded } from './helpers';
 import { projects } from '../src/data/projects';
 
-const pages = ['', 'projects/', 'services/', 'about/', 'contact/', ...projects.map((p) => `projects/${p.slug}/`)];
+const pages = ['', 'projects/', 'services/', 'about/', 'studios/', 'contact/', ...projects.map((p) => `projects/${p.slug}/`)];
 
 for (const path of pages) {
   test(`портфолио: /${path} открывается без ошибок`, async ({ page }) => {
@@ -37,6 +37,7 @@ test('витрина: компьютер и телефон показывают 
   await expect(page.locator('[data-show-n]')).toHaveText('02');
   await expect(page.locator('[data-show-title]')).toHaveText(projects[1].name);
   await expect(page.locator('[data-show-name]')).toHaveAttribute('href', /demos\/tire-service\/$/);
+  await expect(page.locator('[data-show-desc]')).toHaveText(projects[1].niche);
   // назад с первого — на последний
   await page.locator('[data-show-prev]').click();
   await page.locator('[data-show-prev]').click();
@@ -139,4 +140,15 @@ test('контакты: бриф собирается из выбранных в
   await expect(out).toContainText('Сфера: Ресторан или кафе.');
   await expect(out).toContainText('новый сайт, онлайн-запись');
   await expect(out).toContainText('Нужна запись на банкеты');
+});
+
+test('страница «Для веб-студий»: направления, без фиксированных цен субподряда, контакты с текстом для студии', async ({ page }) => {
+  await page.goto('studios/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('.pf-st-list > li')).toHaveCount(8);
+  await expect(page.locator('main')).not.toContainText(/субподряд[^.]*от \d/i);
+  const tg = page.locator('main a[href^="https://t.me/"]').first();
+  await expect(tg).toBeVisible();
+  const mail = page.locator('main a[href^="mailto:"]').first();
+  await expect(mail).toHaveAttribute('href', /%D1%81%D1%83%D0%B1%D0%BF%D0%BE%D0%B4%D1%80%D1%8F%D0%B4|субподряд/i);
 });

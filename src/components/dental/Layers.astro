@@ -14,18 +14,36 @@ const layers = [
       <h2 id="dn-layers-h">Как устроен зуб</h2>
       <p>Выберите слой — покажем его на схеме и расскажем, какие проблемы с ним связаны. Схема упрощённая и не заменяет осмотр.</p>
     </div>
-    <div class="dn-layers__stage" aria-hidden="true">
-      <svg viewBox="0 0 200 300" class="dn-layers__svg">
+    <div class="dn-layers__stage" aria-hidden="true" data-tilt>
+      <svg viewBox="0 0 320 430" class="dn-layers__svg">
         <defs>
-          <pattern id="dn-wire" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#7fe0b8" stroke-width=".4" opacity=".35" /></pattern>
+          <pattern id="dn-bone" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#7fe0b8" stroke-width=".6" opacity=".22" /></pattern>
+          <pattern id="dn-wire" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0M0 0l9 9" stroke="#7fe0b8" stroke-width=".35" opacity=".28" /></pattern>
+          <linearGradient id="dn-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ffe8" stop-opacity=".55" /><stop offset=".45" stop-color="#c9ffe8" stop-opacity="0" /></linearGradient>
         </defs>
-        <path class="dn-ly dn-ly--gum" d="M10 128 C40 118 60 136 100 130 C140 136 160 118 190 128 L190 300 L10 300Z" />
-        <path class="dn-ly dn-ly--enamel" d="M38 42 C36 12 78 4 100 18 C122 4 164 12 162 42 C164 74 156 98 150 116 L50 116 C44 98 36 74 38 42Z" />
-        <path class="dn-ly dn-ly--dentin" d="M50 50 C52 28 82 24 100 34 C118 24 148 28 150 50 C150 82 146 102 144 120 C140 172 132 230 121 278 C117 292 107 290 107 278 L103 204 L97 204 L93 278 C93 290 83 292 79 278 C68 230 60 172 56 120 C54 102 50 82 50 50Z" />
-        <path class="dn-ly dn-ly--pulp" d="M82 64 C82 52 118 52 118 64 L115 122 C112 172 108 228 104 268 L102 268 L100 206 L98 268 L96 268 C92 228 88 172 85 122Z" />
-        <path class="dn-layers__mesh" d="M38 42 C36 12 78 4 100 18 C122 4 164 12 162 42 C164 74 156 98 150 116 L144 120 C140 172 132 230 121 278 C117 292 107 290 107 278 L103 204 L97 204 L93 278 C93 290 83 292 79 278 C68 230 60 172 56 120 L50 116 C44 98 36 74 38 42Z" fill="url(#dn-wire)" />
+        <g class="dn-frame">
+          <path d="M14 40V14h26M280 14h26v26M306 390v26h-26M40 416H14v-26" />
+        </g>
+        <ellipse class="dn-orbit" cx="160" cy="140" rx="150" ry="34" transform="rotate(-10 160 140)" />
+        <g class="dn-ly-tooth">
+          <path class="dn-ly dn-ly--bone" data-pick="gum" d="M20 262H300V410H20Z" />
+          <path class="dn-ly dn-ly--gum" data-pick="gum" d="M20 236C46 218 70 204 94 214L98 264H20ZM300 236C274 218 250 204 226 214L222 264H300Z" />
+          <path class="dn-base" d="M86 196C78 168 70 130 76 104C80 78 92 60 112 58C130 56 142 68 152 80C156 85 164 85 168 80C178 68 190 56 208 58C228 60 240 78 244 104C250 130 242 168 234 196C228 240 216 300 206 352C202 376 186 380 182 356C178 320 174 280 168 250C164 236 156 236 152 250C146 280 142 320 138 356C134 380 118 376 114 352C104 300 92 240 86 196Z" />
+          <path class="dn-ly dn-ly--enamel" data-pick="enamel" d="M86 196C78 168 70 130 76 104C80 78 92 60 112 58C130 56 142 68 152 80C156 85 164 85 168 80C178 68 190 56 208 58C228 60 240 78 244 104C250 130 242 168 234 196C200 206 120 206 86 196Z" />
+          <path class="dn-ly dn-ly--dentin" data-pick="dentin" d="M98 192C92 166 86 132 90 110C94 90 104 78 118 76C132 76 142 86 150 94C156 99 164 99 170 94C178 86 188 76 202 76C216 78 226 90 230 110C234 132 228 166 222 192C220 240 214 300 206 352C202 376 186 380 182 356C178 320 174 280 168 250C164 236 156 236 152 250C146 280 142 320 138 356C134 380 118 376 114 352C106 300 100 240 98 192Z" />
+          <path class="dn-ly dn-ly--root" d="M98 214C102 262 106 306 114 352C118 376 134 380 138 356C142 320 146 280 152 250C156 236 164 236 168 250C174 280 178 320 182 356C186 380 202 376 206 352C214 300 218 262 222 214" />
+          <path class="dn-ly dn-ly--pulp" data-pick="pulp" d="M124 112C130 100 142 104 150 116C156 122 164 122 170 116C178 104 190 100 196 112C200 130 198 160 192 186C190 230 186 290 186 340C186 350 180 350 179 340C176 290 172 240 166 214C162 204 158 204 154 214C148 240 144 290 141 340C140 350 134 350 134 340C134 290 130 230 128 186C122 160 120 130 124 112Z" />
+          <path class="dn-mesh" d="M86 196C78 168 70 130 76 104C80 78 92 60 112 58C130 56 142 68 152 80C156 85 164 85 168 80C178 68 190 56 208 58C228 60 240 78 244 104C250 130 242 168 234 196C228 240 216 300 206 352C202 376 186 380 182 356C178 320 174 280 168 250C164 236 156 236 152 250C146 280 142 320 138 356C134 380 118 376 114 352C104 300 92 240 86 196Z" fill="url(#dn-wire)" />
+          <path class="dn-shine" d="M84 150C80 120 84 92 104 70C96 92 92 120 96 150Z" fill="url(#dn-shine)" />
+        </g>
+        <line class="dn-scan" x1="20" x2="300" y1="0" y2="0" />
+        <g class="dn-tag" data-tag="enamel"><circle cx="78" cy="122" r="3.5" /><path d="M78 122H22V70" /><text x="16" y="60">ЭМАЛЬ</text></g>
+        <g class="dn-tag" data-tag="dentin"><circle cx="226" cy="150" r="3.5" /><path d="M226 150H272V124" /><text x="272" y="116" text-anchor="end">ДЕНТИН</text></g>
+        <g class="dn-tag" data-tag="pulp"><circle cx="184" cy="260" r="3.5" /><path d="M184 260H262V236" /><text x="262" y="228" text-anchor="end">ПУЛЬПА</text></g>
+        <g class="dn-tag" data-tag="gum"><circle cx="58" cy="236" r="3.5" /><path d="M58 236V300H34" /><text x="34" y="318">ДЕСНА, КОСТЬ</text></g>
       </svg>
       <span class="dn-layers__glow"></span>
+      <p class="dn-layers__hint">Схема в разрезе — нажмите на слой</p>
     </div>
     <div class="dn-layers__side">
       <div class="dn-layers__list" role="group" aria-label="Слои зуба">
@@ -45,12 +63,28 @@ const layers = [
 </section>
 <script>
   const root = document.querySelector<HTMLElement>('[data-layers]');
-  root?.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-layer]');
-    if (!b) return;
-    const id = b.dataset.layer!;
-    root.dataset.active = id;
-    root.querySelectorAll<HTMLElement>('[data-layer]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    root.querySelectorAll<HTMLElement>('[data-layer-info]').forEach((x) => (x.hidden = x.dataset.layerInfo !== id));
-  });
+  if (root) {
+    const select = (id: string) => {
+      root.dataset.active = id;
+      root.querySelectorAll<HTMLElement>('[data-layer]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.layer === id)));
+      root.querySelectorAll<HTMLElement>('[data-layer-info]').forEach((x) => (x.hidden = x.dataset.layerInfo !== id));
+    };
+    root.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const b = t.closest<HTMLElement>('[data-layer]');
+      const pick = t.closest<SVGElement>('[data-pick]');
+      if (b) select(b.dataset.layer!);
+      else if (pick) select(pick.dataset.pick!);
+    });
+    // лёгкий наклон схемы за курсором; без анимаций — схема неподвижна
+    const stage = root.querySelector<HTMLElement>('[data-tilt]');
+    if (stage && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 18}deg`);
+        stage.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -12}deg`);
+      });
+      stage.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+    }
+  }
 </script>

@@ -60,7 +60,7 @@ test.describe('адаптивность: 8 ширин экрана × все с�
   test.skip(({ isMobile }) => isMobile, 'ширины задаются вручную');
   const widths = [1920, 1440, 1280, 1024, 768, 430, 390, 360];
   const pages = [
-    '', 'projects/', 'services/', 'about/', 'contact/', 'projects/detailing/',
+    '', 'projects/', 'services/', 'about/', 'studios/', 'contact/', 'projects/detailing/',
     ...projects.map((p) => `demos/${p.slug}/`),
     'demos/tire-service/calculator/', 'demos/restaurant/menu/', 'demos/construction/houses/sosny/',
   ];

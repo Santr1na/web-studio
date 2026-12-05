@@ -3,9 +3,8 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ProjectShot from '../components/portfolio/ProjectShot.astro';
 import Showroom from '../components/portfolio/Showroom.astro';
 import { projects, categories } from '../data/projects';
-import { process } from '../data/portfolio';
-import { included } from '../data/pricing';
-import { studio, generalMessage } from '../data/site';
+import { studioWork } from '../data/portfolio';
+import { generalMessage } from '../data/site';
 import ContactLinks from '../components/portfolio/ContactLinks.astro';
 import Prices from '../components/portfolio/Prices.astro';
 import { url } from '../utils/url';
@@ -14,22 +13,19 @@ import { url } from '../utils/url';
   <section class="pf-hero3" aria-labelledby="hero-title">
     <div class="pf-wrap pf-hero3__grid">
       <div class="pf-hero3__text">
-        <p class="pf-hero3__k">Веб-разработка / дизайн / запуск</p>
-        <h1 id="hero-title" class="pf-hero3__h1">Создаю сайты, которые <em>работают<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 18C70 6 170 2 296 10" /></svg></em></h1>
-        <p class="pf-hero3__lede">Сайты для малого и среднего бизнеса — с онлайн-записью, калькуляторами и мобильной версией. От идеи и дизайна до запуска и поддержки. Лендинг — от&nbsp;15&nbsp;000&nbsp;₽.</p>
+        <p class="pf-hero3__k">Дизайн / frontend / интеграции</p>
+        <h1 id="hero-title" class="pf-hero3__h1">Создаю современные сайты для <em>бизнеса<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 18C70 6 170 2 296 10" /></svg></em></h1>
+        <p class="pf-hero3__lede">Дизайн и разработка сайтов, адаптивная вёрстка, интерактивные интерфейсы, интеграции API и Telegram-боты. Работаю напрямую с бизнесом и с веб-студиями.</p>
         <div class="pf-hero3__act">
           <a class="pf-pill pf-pill--ink" href={url('contact/')}>Обсудить проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
-          <a class="pf-pill pf-pill--line" href="#work"><span class="pf-pill__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" /></svg></span>Смотреть демо</a>
+          <a class="pf-pill pf-pill--line" href="#work"><span class="pf-pill__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" /></svg></span>Смотреть работы</a>
         </div>
+      </div>
+      <div class="pf-hero3__aside">
         <div class="pf-hero__contact">
-          <span class="pf-hero3__note">Или напишите сразу:</span>
+          <span class="pf-hero3__note">Написать напрямую:</span>
           <ContactLinks variant="list" message={generalMessage} class="pf-contact--hero3" />
         </div>
-        <ul class="pf-hero3__feats">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg>Чистый<br />код</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" /></svg>Свой дизайн<br />для каждого</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>Быстрые<br />страницы</li>
-        </ul>
       </div>
       <Showroom />
     </div>
@@ -41,6 +37,7 @@ import { url } from '../utils/url';
       <p class="pf-lede" data-reveal="up">
         Каждый сайт — отдельный бренд со своей типографикой, палитрой и сценарием. Калькуляторы считают,
         фильтры фильтруют, запись проходит до конца — только без настоящей отправки данных.
+        <a class="pf-link pf-reel__all" href={url('projects/')}>Все работы по отраслям</a>
       </p>
     </div>
     <ol class="pf-reel__list">
@@ -66,47 +63,29 @@ import { url } from '../utils/url';
         </li>
       ))}
     </ol>
-    <div class="pf-wrap pf-reel__foot">
-      <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы по отраслям</a>
-    </div>
   </section>
 
   <section class="pf-section pf-section--ink" aria-labelledby="prices-title">
     <div class="pf-wrap">
       <Prices />
-      <div class="pf-included">
-        <h3 class="pf-h3">Что входит в разработку сайта</h3>
-        <ul class="pf-included__list">
-          {included.map((i) => <li><h4>{i.title}</h4><p>{i.text}</p></li>)}
-        </ul>
-        <div class="pf-actions">
-          <a class="pf-btn pf-btn--light" href={url('contact/')}>Узнать стоимость вашего проекта</a>
-          <a class="pf-link" href={url('services/')}>Все услуги и поддержка</a>
-        </div>
+      <div class="pf-actions">
+        <a class="pf-btn pf-btn--light" href={url('contact/')}>Узнать стоимость вашего проекта</a>
+        <a class="pf-link" href={url('services/')}>Что входит в работу и как она идёт</a>
       </div>
     </div>
   </section>
 
-  <section class="pf-section" aria-labelledby="process-title">
-    <div class="pf-wrap">
-      <div class="pf-section__head">
-        <h2 id="process-title" class="pf-h2">Как идёт работа</h2>
-        <p class="pf-lede">Семь шагов от первого разговора до запущенного сайта. На каждом этапе вы видите результат и можете его поправить.</p>
+  <section class="pf-studios" aria-labelledby="studios-title">
+    <div class="pf-wrap pf-studios__in">
+      <div class="pf-studios__head">
+        <p class="pf-hero3__k">Для веб-студий</p>
+        <h2 id="studios-title" class="pf-h2">Возьму часть проекта на субподряд</h2>
+        <p class="pf-lede">Вёрстка по вашим макетам, frontend, интерактивные блоки и интеграции — в срок и в вашем процессе. Условия обсуждаем под задачу.</p>
+        <a class="pf-pill pf-pill--ink" href={url('studios/')}>Как работаю со студиями <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
       </div>
-      <ol class="pf-steps">
-        {process.map((s) => <li class="pf-step"><h3>{s.title}</h3><p>{s.text}</p></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="pf-section" aria-labelledby="about-title">
-    <div class="pf-wrap pf-about">
-      <h2 id="about-title" class="pf-h2">Обо мне</h2>
-      <div class="pf-about__text">
-        <p>Работаю без менеджеров и посредников: с вами общается тот же человек, который проектирует и пишет код. Так быстрее, и ничего не теряется по дороге.</p>
-        <p>Эта коллекция — не шаблоны, а восемь отдельных концептов. Они показывают, как по-разному может выглядеть и работать сайт для разных отраслей.</p>
-        <p><a class="pf-link" href={url('about/')}>Подробнее о подходе</a></p>
-      </div>
+      <ul class="pf-studios__list">
+        {studioWork.slice(0, 6).map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ul>
     </div>
   </section>
 

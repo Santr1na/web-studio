@@ -6,9 +6,9 @@
 import ContactLinks from './ContactLinks.astro';
 import Icon from '../shared/Icon.astro';
 import { projectMessage, generalMessage } from '../../data/site';
-interface Props { project?: { name: string; of: string; slug: string }; title?: string; lede?: string; id?: string }
-const { project, title = project ? 'Хочу похожий сайт' : 'Обсудить проект', lede, id = 'inquiry' } = Astro.props;
-const msg = project ? projectMessage(project) : generalMessage;
+interface Props { project?: { name: string; of: string; slug: string }; title?: string; lede?: string; id?: string; message?: { subject: string; body: string } }
+const { project, title = project ? 'Хочу похожий сайт' : 'Обсудить проект', lede, id = 'inquiry', message } = Astro.props;
+const msg = message ?? (project ? projectMessage(project) : generalMessage);
 const textId = `${id}-text`;
 ---
 <section class="pf-inquiry" id={id} aria-labelledby={`${id}-title`} data-inquiry data-subject={msg.subject}>

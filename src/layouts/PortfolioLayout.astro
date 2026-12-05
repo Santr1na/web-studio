@@ -29,13 +29,14 @@ interface Props {
   description?: string;
   ogImage?: string;
   /** активный пункт меню */
-  current?: 'work' | 'services' | 'about' | 'contact';
+  current?: 'work' | 'services' | 'studios' | 'about' | 'contact';
 }
 const { title, description = studio.description, ogImage = 'og/portfolio.jpg', current } = Astro.props;
 const fullTitle = title ? `${title} — ${studio.name}` : `${studio.name} — сайты для бизнеса`;
 const nav = [
   { key: 'work', label: 'Работы', href: url('projects/') },
   { key: 'services', label: 'Услуги', href: url('services/') },
+  { key: 'studios', label: 'Для студий', href: url('studios/') },
   { key: 'about', label: 'Обо мне', href: url('about/') },
   { key: 'contact', label: 'Контакты', href: url('contact/') },
 ];

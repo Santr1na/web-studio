@@ -3,6 +3,7 @@ import { selfAndAll } from './dom';
 export function initTabs(scope: ParentNode = document) {
   selfAndAll<HTMLElement>(scope, '[data-tabs]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    if (!tabs.length) return;
     const select = (t: HTMLButtonElement, focus = false) => {
       tabs.forEach((x) => {
         const on = x === t;

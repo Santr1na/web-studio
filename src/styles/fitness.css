@@ -641,3 +641,59 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
 }
 .site-fitness .tp-more > * { min-width: 0; }
 @media (max-width: 860px) { .site-fitness .tp-more__ph { aspect-ratio: auto; min-height: 0; height: 240px; } }
+
+/* ════════════ Темп 3.1 — премиальная бежево-графитовая подача (SECONDARY) для абонементов, клуба и светлых секций ════════════ */
+.site-fitness { --cream: #ece4d8; --cream-2: #e2d7c7; --warm: #221e1a; --warm-2: #2d2722; --beige: #d9bf9f; --beige-2: #c4a37f; }
+/* светлые секции — тёплый крем вместо белого */
+.site-fitness .tp-sec--light { background: linear-gradient(180deg, var(--cream), #e8dfd2); color: #1f1b17; }
+.site-fitness .tp-sec--light .tp-sh p { color: #5a5046; }
+
+/* абонементы: тёмный тёплый графит, тарифы — отдельные карточки, рекомендуемый — бежевый */
+.site-fitness .tp-plans.tp-sec--light { background: radial-gradient(70% 60% at 90% 0%, rgb(217 191 159 / .16), transparent 70%), linear-gradient(180deg, var(--warm-2), var(--warm)); color: #efe7dc; }
+.site-fitness .tp-plans .tp-sh p { color: #b9ad9e; }
+.site-fitness .tp-plans .tp-h2 { color: #f4ede3; }
+.site-fitness .tp-plans :focus-visible { outline-color: var(--beige); }
+.site-fitness .tp-plans .tp-period { border: 1px solid rgb(239 231 220 / .3); border-radius: 999px; overflow: hidden; }
+.site-fitness .tp-plans .tp-period span { color: #efe7dc; font-weight: 600; }
+.site-fitness .tp-plans .tp-period input:checked + span { background: linear-gradient(180deg, #ead3b6, var(--beige-2)); color: #1f1b17; }
+.site-fitness .tp-plans .tp-cmp { border-collapse: separate; border-spacing: 12px 0; margin: 0 -12px; width: calc(100% + 24px); }
+.site-fitness .tp-plans .tp-cmp th, .site-fitness .tp-plans .tp-cmp td { border-bottom: 1px solid rgb(239 231 220 / .1); color: #e6ddd1; }
+.site-fitness .tp-plans .tp-cmp tbody th { color: #b9ad9e; font-weight: 500; }
+.site-fitness .tp-plans .tp-cmp td:not(:first-child), .site-fitness .tp-plans .tp-cmp thead th { background: rgb(255 255 255 / .035); }
+.site-fitness .tp-plans .tp-cmp thead th { border: 1px solid rgb(239 231 220 / .14); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 28px 22px 22px; }
+.site-fitness .tp-plans .tp-cmp__act td:not(:first-child) { border-radius: 0 0 18px 18px; }
+.site-fitness .tp-plans .tp-cmp__name { font: 500 15px/1 var(--f-t); letter-spacing: .14em; color: #f4ede3; }
+.site-fitness .tp-plans .tp-cmp__price b { font: 600 clamp(30px, 2.8vw, 42px)/1 var(--f-t); letter-spacing: -.01em; color: #f4ede3; }
+.site-fitness .tp-plans .tp-cmp__price small { color: #b9ad9e; font-weight: 500; }
+.site-fitness .tp-plans .tp-cmp__tag { color: #b9ad9e; font-weight: 400; }
+.site-fitness .tp-plans .tp-cmp__per { color: var(--beige); font-style: normal; font-weight: 600; }
+.site-fitness .tp-plans .tp-cmp .is-hot { background: rgb(217 191 159 / .1); color: #f4ede3; }
+.site-fitness .tp-plans .tp-cmp thead .is-hot { position: relative; background: linear-gradient(160deg, #efdcc3, var(--beige-2)); border-color: transparent; color: #1f1b17; }
+.site-fitness .tp-plans .tp-cmp thead .is-hot::before { content: 'Популярный'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px; background: #f4ede3; color: #1f1b17; font: 600 11.5px/1 var(--f-t); white-space: nowrap; }
+.site-fitness .tp-plans .tp-cmp thead .is-hot .tp-cmp__name, .site-fitness .tp-plans .tp-cmp thead .is-hot .tp-cmp__price b { color: #1f1b17; }
+.site-fitness .tp-plans .tp-cmp thead .is-hot .tp-cmp__tag, .site-fitness .tp-plans .tp-cmp thead .is-hot .tp-cmp__price small, .site-fitness .tp-plans .tp-cmp thead .is-hot .tp-cmp__per { color: #4a3d30; }
+.site-fitness .tp-plans .tp-yes, .site-fitness .tp-plans .tp-cmp .is-hot .tp-yes { color: var(--beige); border-width: 2.5px; }
+.site-fitness .tp-plans .tp-no { color: #6f655a; }
+.site-fitness .tp-plans .tp-btn { border-radius: 999px; }
+.site-fitness .tp-plans .tp-btn--dark { background: transparent; color: #efe7dc; border: 1px solid rgb(239 231 220 / .4); }
+.site-fitness .tp-plans .tp-btn--dark:hover { background: #efe7dc; color: #1f1b17; }
+.site-fitness .tp-plans .tp-btn--lime { background: linear-gradient(180deg, #efdcc3, var(--beige-2)); color: #1f1b17; border-color: transparent; }
+.site-fitness .tp-plans .tp-pm__tabs button { color: #efe7dc; }
+.site-fitness .tp-plans .tp-pm__tabs button[aria-selected='true'] { background: linear-gradient(180deg, #efdcc3, var(--beige-2)); color: #1f1b17; border-color: transparent; }
+.site-fitness .tp-plans .tp-pm__panel { border-radius: 18px; border: 1px solid rgb(239 231 220 / .16); background: rgb(255 255 255 / .04); }
+.site-fitness .tp-plans .tp-pm__price b { color: #f4ede3; }
+.site-fitness .tp-plans .tp-pm__list dt { color: #b9ad9e; }
+.motion .site-fitness .tp-plans .tp-cmp thead th { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+.motion .site-fitness .tp-plans .tp-cmp thead th:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgb(0 0 0 / .6); }
+
+/* клуб: интерьеры в единой тёплой тональности, подписи — стеклянные плашки */
+.site-fitness .tp-gal.tp-sec--dark { background: linear-gradient(180deg, #171512, var(--warm)); }
+.site-fitness .tp-gal .tp-duo, .site-fitness .tp-gal__it:not(.tp-gal__it--1) .tp-duo { background: #1a1714; border-radius: 14px; }
+.site-fitness .tp-gal .tp-duo img, .site-fitness .tp-gal__it:not(.tp-gal__it--1) .tp-duo img { mix-blend-mode: normal; filter: sepia(.32) saturate(.85) contrast(1.04) brightness(.9); transition: transform 1s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.site-fitness .tp-gal .tp-duo:hover img { filter: sepia(.15) saturate(1) brightness(1); }
+.site-fitness .tp-gal .tp-duo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 17 14 / .65), transparent 45%); pointer-events: none; }
+.site-fitness .tp-gal__cap { z-index: 1; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 999px; background: rgb(34 30 26 / .55); backdrop-filter: blur(8px); border: 1px solid rgb(239 231 220 / .2); color: #f4ede3; font: 500 13px/1 var(--f-t); }
+/* 3.1: вторичный текст в абонементах контрастнее */
+.site-fitness .tp-plans .tp-no { color: #9a8f82; }
+.site-fitness .tp-plans th, .site-fitness .tp-plans td { color: #e6ddd1; }
+.site-fitness .tp-plans .tp-pm__list dt { color: #cfc4b6; }

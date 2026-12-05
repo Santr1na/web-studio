@@ -579,3 +579,175 @@ html:has(body.site-construction) { background: #16130f; }
 .site-construction .rf-top__facts { padding-left: 24px; }
 @media (max-width: 860px) { .site-construction .rf-top__bg::after { background: linear-gradient(0deg, rgb(22 19 15 / .92) 30%, rgb(22 19 15 / .2) 70%); } .site-construction .rf-top__facts { padding-left: 0; } }
 .site-construction .rf-mbar__main { background: linear-gradient(180deg, #e2c39d, #c49b6c) !important; color: #1d1711 !important; border-color: transparent !important; }
+
+/* ════════════ Рельеф 3.1 — страницы проектов по графитовому макету (SECONDARY): диагональный кадр, тёплый графит, песочные акценты ════════════ */
+/* подвал — тёмный на всём сайте: светлый логотип 3.0 терялся на светлом фоне */
+.site-construction .rf-footer { background: #16130f; color: #e6ded3; border-top-color: rgb(244 239 232 / .1); --muted: #a89c8c; --line: rgb(244 239 232 / .14); --focus: var(--sand); }
+.site-construction .rf-footer a { color: #f4efe8; }
+.site-construction .rf-footer__h { font: 500 11px/1 var(--ui); letter-spacing: .2em; color: #a89c8c; }
+
+body.rf-hp { --ink2: #201d19; --ink3: #2a2621; --cream: #efe7dc; background: #1b1916; color: #e9e1d6; --muted: #b3a797; --line: rgb(244 239 232 / .14); --focus: var(--sand); }
+html:has(body.rf-hp) { background: #1b1916; }
+.rf-hp main { font-family: var(--ui); }
+.rf-hp .rf-ph__k { margin: 0; font: 500 11px/1.4 var(--ui); letter-spacing: .3em; text-transform: uppercase; color: #bfae96; }
+.rf-hp .rf-hp-h2 { margin: 12px 0 0; font: 500 clamp(30px, 3vw, 46px)/1.04 var(--ui); letter-spacing: -.02em; color: #f4efe8; }
+.rf-hp .rf-hp-h3 { margin: 0 0 12px; font: 500 13px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: #bfae96; }
+.rf-hp .rf-hp-lede { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 42ch; }
+
+/* первый экран проекта: фото срезано диагональю, текст на графите справа */
+.rf-hp .rf-ph { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: min(820px, calc(100svh - 120px)); background: linear-gradient(115deg, #1b1916 40%, #24211d); overflow: hidden; }
+.rf-hp .rf-ph__media { position: relative; margin: 0; clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); }
+.rf-hp .rf-ph__media a { display: block; height: 100%; cursor: zoom-in; }
+.rf-hp .rf-ph__media img { width: 100%; height: 100%; object-fit: cover; }
+.rf-hp .rf-ph__media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 60%, rgb(27 25 22 / .5)); }
+.rf-hp .rf-ph__media figcaption { position: absolute; left: var(--pad); bottom: 12px; z-index: 1; font: 400 11px var(--ui); color: rgb(244 239 232 / .6); }
+.rf-hp .rf-ph__body { position: relative; z-index: 2; align-self: center; padding: 40px var(--pad) 56px clamp(8px, 2vw, 32px); margin-left: -12%; }
+.rf-hp .rf-crumbs { padding: 0 0 clamp(28px, 4vw, 56px); font: 400 13px var(--ui); color: var(--muted); }
+.rf-hp .rf-crumbs a { color: #e6ded3; }
+.rf-hp .rf-ph__title { margin: 14px 0 0; font: 500 clamp(56px, 7vw, 116px)/.92 var(--ui); letter-spacing: -.04em; color: #f4efe8; }
+.rf-hp .rf-ph__lede { margin-top: 22px; max-width: 34ch; font: 400 17px/1.55 var(--ui); color: #d8cfc3; }
+.rf-hp .rf-ph__stats { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 30px; }
+.rf-hp .rf-ph__stats li { display: grid; grid-template-columns: 34px auto; column-gap: 12px; align-items: center; }
+.rf-hp .rf-ph__stats svg { grid-row: 1 / 3; width: 34px; height: 34px; fill: none; stroke: #e6ded3; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.rf-hp .rf-ph__stats b { font: 500 21px/1.1 var(--ui); color: #f4efe8; }
+.rf-hp .rf-ph__stats span { font: 400 12px/1.2 var(--ui); color: var(--muted); }
+.rf-hp .rf-ph__price { margin-top: 30px; display: grid; gap: 6px; font: 500 clamp(26px, 2.6vw, 36px)/1 var(--ui); letter-spacing: -.01em; color: #f4efe8; }
+.rf-hp .rf-ph__price span { font: 500 11px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--sand); }
+.rf-hp .rf-ph__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.rf-hp .rf-ph__btn { min-height: 54px; padding: 0 30px; border-radius: 4px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); font-size: 14px; }
+.rf-hp .rf-ph__btn svg, .rf-hp .rf-hp-steps__cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.motion .rf-hp .rf-ph__media img { animation: rf-dusk 2.2s cubic-bezier(.2,.6,.2,1) both; }
+.motion .rf-hp .rf-ph__body > * { animation: rf-up .9s var(--m-ease) both; }
+.motion .rf-hp .rf-ph__body > :nth-child(3) { animation-delay: .1s; } .motion .rf-hp .rf-ph__body > :nth-child(4) { animation-delay: .2s; } .motion .rf-hp .rf-ph__body > :nth-child(n + 5) { animation-delay: .32s; }
+
+/* второстепенные кадры — широкая полоса под первым экраном */
+.rf-hp .rf-hp-gal { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; padding: 6px 0 0; background: #1b1916; }
+.rf-hp .rf-hp-gal__item { position: relative; margin: 0; overflow: hidden; }
+.rf-hp .rf-hp-gal__item a { display: block; cursor: zoom-in; }
+.rf-hp .rf-hp-gal__item img { width: 100%; height: clamp(220px, 28vw, 420px); object-fit: cover; transition: transform 1.2s var(--m-ease); }
+.rf-hp .rf-hp-gal__item a:hover img { transform: scale(1.04); }
+.rf-hp .rf-hp-gal__item figcaption { position: absolute; left: 16px; bottom: 10px; font: 400 11px var(--ui); color: rgb(244 239 232 / .75); text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
+
+/* планировки: тёмная карточка с планом, этажи — капсулы */
+.rf-hp .rf-hp-plans { padding: clamp(72px, 8vw, 128px) 0; background: #1b1916; }
+.rf-hp .rf-hp-plans__in { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.rf-hp .rf-hp-floors { flex-direction: column; align-items: flex-start; gap: 10px; border: 0; margin: 30px 0 0; overflow: visible; }
+.rf-hp .rf-hp-floors button { min-height: 46px; padding: 0 22px; border: 1px solid rgb(244 239 232 / .3); border-radius: 999px; margin: 0; font: 500 14px/1 var(--ui); letter-spacing: 0; text-transform: none; color: #e6ded3; transition: background-color .3s, color .3s, border-color .3s; }
+.rf-hp .rf-hp-floors button span { color: var(--muted); }
+.rf-hp .rf-hp-floors button:hover { border-color: var(--sand); }
+.rf-hp .rf-hp-floors button[aria-selected='true'] { background: linear-gradient(180deg, #e2c39d, var(--sand-2)); border-color: transparent; color: #1d1711; }
+.rf-hp .rf-hp-floors button[aria-selected='true'] span { color: #4a3b2a; }
+.rf-hp .rf-plans__panel { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; padding: clamp(16px, 2vw, 28px); border: 1px solid rgb(244 239 232 / .12); border-radius: 14px; background: linear-gradient(160deg, #23201c, #191714); clip-path: polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }
+.motion .rf-hp .rf-plans__panel:not([hidden]) { animation: rf-up .6s var(--m-ease) both; }
+.rf-hp .rf-plan, .rf-hp .rf-rooms { grid-column: auto; }
+.rf-hp .rf-plan__scroll { background: transparent; border: 0; padding: 0; }
+.rf-hp .rf-plan .pl-fill, .rf-hp .rf-plan .pl-gap { fill: #1e1b18; }
+.rf-hp .rf-plan .pl-room { stroke: #cfc5b7; stroke-width: 3; }
+.rf-hp .rf-plan .pl-outer { stroke: #efe7dc; stroke-width: 12; }
+.rf-hp .rf-plan .pl-leaf { stroke: #cfc5b7; }
+.rf-hp .rf-plan .pl-arc { stroke: #8f8577; }
+.rf-hp .rf-plan .is-entry .pl-leaf { stroke: var(--sand); }
+.rf-hp .rf-plan .pl-label text { fill: #e6ded3; font-family: var(--ui); }
+.rf-hp .rf-plan .pl-area { fill: var(--sand) !important; }
+.rf-hp .rf-plan .pl-dim path { stroke: #8f8577; }
+.rf-hp .rf-plan .pl-dim text { fill: #bfae96; font-family: var(--ui); }
+.rf-hp .rf-rooms { font: 400 14px var(--ui); color: #e6ded3; }
+.rf-hp .rf-rooms caption, .rf-hp .rf-rooms thead th { font: 500 11px/1.4 var(--ui); letter-spacing: .16em; color: var(--muted); }
+.rf-hp .rf-rooms thead th { border-bottom-color: rgb(244 239 232 / .35); }
+.rf-hp .rf-rooms tfoot th, .rf-hp .rf-rooms tfoot td { font: 500 15px var(--ui); letter-spacing: .02em; text-transform: none; color: #f4efe8; border-top-color: rgb(244 239 232 / .35); }
+.rf-hp .rf-plans__hint { color: var(--muted); }
+
+/* спецификация */
+.rf-hp .rf-hp-spec { padding: clamp(64px, 7vw, 112px) 0; background: #221f1b; }
+.rf-hp .rf-hp-spec__in { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr); gap: clamp(28px, 4vw, 64px); }
+.rf-hp .rf-hp-dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.rf-hp .rf-hp-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rf-hp .rf-hp-dl dt { font: 400 14px/1.4 var(--ui); color: var(--muted); }
+.rf-hp .rf-hp-dl dd { margin: 0; font: 500 15px/1.4 var(--ui); color: #f4efe8; text-align: right; }
+.rf-hp .rf-hp-dl .is-price { grid-column: 1 / -1; align-items: baseline; padding-top: 22px; border-bottom: 0; }
+.rf-hp .rf-hp-dl .is-price dd { font-size: clamp(24px, 2.4vw, 34px); }
+.rf-hp .rf-hp-dl .is-price dd span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+
+/* материалы: срезанная бетонная плашка + ряд текстур */
+.rf-hp .rf-hp-mat { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 3fr); align-items: stretch; background: #1b1916; }
+.rf-hp .rf-hp-mat__head { position: relative; display: flex; align-items: center; padding: 40px var(--pad); isolation: isolate; overflow: hidden; background: #3a3631; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+.rf-hp .rf-hp-mat__head h2 { margin: 0; max-width: 9ch; font: 500 clamp(20px, 1.8vw, 28px)/1.1 var(--ui); letter-spacing: .06em; text-transform: uppercase; color: #efe7dc; }
+.rf-hp .rf-hp-mat__list { list-style: none; margin: 0; padding: 32px var(--pad) 32px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.rf-hp .rf-hp-mat__list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
+.rf-hp .rf-hp-mat__list img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+.rf-hp .rf-hp-mat__list h3 { margin: 0; font: 500 15px/1.2 var(--ui); color: #f4efe8; }
+.rf-hp .rf-hp-mat__list p { margin-top: 6px; font: 400 12.5px/1.45 var(--ui); color: var(--muted); }
+
+/* состав цены */
+.rf-hp .rf-hp-inc { padding: clamp(64px, 7vw, 112px) 0; background: #1b1916; }
+.rf-hp .rf-hp-inc__in { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); }
+.rf-hp .rf-list li { font: 400 15px/1.45 var(--ui); color: #e6ded3; }
+.rf-hp .rf-list--yes li::before { background: var(--sand); border-radius: 50%; width: 8px; height: 8px; top: 16px; }
+.rf-hp .rf-list--no li::before { background: #8f8577; }
+.rf-hp .rf-hp-inc__btn { margin-top: 28px; }
+
+/* этапы — светлая полоса с диагональными разделителями */
+.rf-hp .rf-hp-steps { padding: clamp(48px, 5vw, 72px) 0; background: linear-gradient(180deg, #efe7dc, #e6ddd0); color: #1d1711; }
+.rf-hp .rf-hp-steps__in { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 3fr) auto; gap: 32px; align-items: center; }
+.rf-hp .rf-hp-steps h2 { margin: 0; font: 500 clamp(22px, 2vw, 30px)/1.1 var(--ui); letter-spacing: .02em; text-transform: uppercase; }
+.rf-hp .rf-hp-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rf-hp .rf-hp-steps li { position: relative; display: grid; gap: 6px; padding: 0 24px; }
+.rf-hp .rf-hp-steps li + li::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: rgb(29 23 17 / .3); transform: skewX(-14deg); }
+.rf-hp .rf-hp-steps__n { font: 300 46px/1 var(--thin); }
+.rf-hp .rf-hp-steps li b { font: 500 15px/1.25 var(--ui); }
+.rf-hp .rf-hp-steps li span:last-child { font: 400 13px/1.3 var(--ui); color: #6b5f50; }
+.rf-hp .rf-hp-steps__cta { min-height: 58px; padding: 0 32px; border-radius: 4px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); background: #1d1a16; color: #f4efe8; border: 0; font-size: 14px; }
+.rf-hp .rf-hp-steps__cta:hover { background: #3a332b; }
+
+/* другие проекты — карточки с фото */
+.rf-hp .rf-hp-more { padding: clamp(64px, 7vw, 112px) 0; background: #1b1916; }
+.rf-hp .rf-hp-more__list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.rf-hp .rf-hp-more__list a { position: relative; display: grid; align-content: end; aspect-ratio: 3 / 4; padding: 18px; overflow: hidden; border-radius: 12px; color: #f4efe8; text-decoration: none; isolation: isolate; }
+.rf-hp .rf-hp-more__list img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--m-ease); }
+.rf-hp .rf-hp-more__list a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(16 13 10 / .88), rgb(16 13 10 / .1) 60%); }
+.rf-hp .rf-hp-more__list a:hover img { transform: scale(1.06); }
+.rf-hp .rf-hp-more__name { font: 500 22px/1.1 var(--ui); letter-spacing: -.01em; }
+.rf-hp .rf-hp-more__meta { margin-top: 6px; font: 400 12.5px/1.35 var(--ui); color: #d8cfc3; }
+.rf-hp .rf-hp-more__price { margin-top: 10px; font: 500 13px/1 var(--ui); color: var(--sand); }
+@media (max-width: 1100px) {
+  .rf-hp .rf-hp-mat { grid-template-columns: 1fr; }
+  .rf-hp .rf-hp-mat__head { clip-path: none; padding: 28px var(--pad); }
+  .rf-hp .rf-hp-mat__list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 28px var(--pad); }
+  .rf-hp .rf-hp-steps__in { grid-template-columns: 1fr; }
+  .rf-hp .rf-hp-more__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .rf-hp .rf-ph { grid-template-columns: 1fr; min-height: 0; }
+  .rf-hp .rf-ph__media { height: 62vw; min-height: 260px; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+  .rf-hp .rf-ph__body { margin: 0; padding: 20px var(--pad) 48px; }
+  .rf-hp .rf-crumbs { padding-bottom: 22px; }
+  .rf-hp .rf-hp-plans__in, .rf-hp .rf-hp-spec__in, .rf-hp .rf-hp-inc__in { grid-template-columns: minmax(0, 1fr); }
+  .rf-hp .rf-hp-floors { flex-direction: row; flex-wrap: wrap; }
+  .rf-hp .rf-plans__panel { grid-template-columns: minmax(0, 1fr); clip-path: none; }
+  .rf-hp .rf-plan__scroll { margin: 0; max-width: 100%; overflow-x: auto; }
+  .rf-hp .rf-hp-dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .rf-hp .rf-hp-gal { grid-template-columns: 1fr; }
+  .rf-hp .rf-hp-mat__list { grid-template-columns: 1fr; }
+  .rf-hp .rf-hp-steps ol { grid-template-columns: 1fr 1fr; gap: 22px 0; }
+  .rf-hp .rf-hp-steps li:nth-child(3)::before { display: none; }
+  .rf-hp .rf-hp-more__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .rf-hp .rf-hp-more__list li { scroll-snap-align: start; }
+  .rf-hp .rf-ph__act .rf-btn { flex: 1 1 100%; justify-content: center; }
+  .rf-hp .rf-ph__stats { display: grid; grid-template-columns: 1fr 1fr; }
+}
+.rf-hp .rf-mbar { background: #1b1916; border-top-color: rgb(244 239 232 / .2); }
+.rf-hp .rf-mbar a { color: #e6ded3; border-color: rgb(244 239 232 / .35); font-family: var(--ui); letter-spacing: .06em; }
+/* 3.1: новое фото виллы на закате — дом сдвинут вправо, под текстом спокойная тёмная зона, как в макете */
+@media (min-width: 861px) {
+  .site-construction .rf-top__bg img { object-position: 50% 62%; }
+  .site-construction .rf-top__bg::after { background: linear-gradient(90deg, rgb(22 19 15 / .86) 0%, rgb(22 19 15 / .55) 30%, rgb(22 19 15 / 0) 52%, rgb(22 19 15 / .2) 74%, rgb(22 19 15 / .78) 100%), linear-gradient(0deg, rgb(22 19 15 / .55), transparent 30%); }
+}
+
+.rf-hp .rf-hp-mat__tex { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.rf-hp .rf-hp-mat__head::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, rgb(27 25 22 / .55), rgb(27 25 22 / .2)); }
+@media (max-width: 900px) { .site-construction .rf-approach { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .site-construction .rf-approach ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-construction .rf-approach li { min-width: 0; overflow-wrap: anywhere; } }
+/* 3.1: на десктопе план целиком помещается в колонку — без системной полосы прокрутки */
+@media (min-width: 901px) { .rf-hp .rf-plan svg { min-width: 0; } .rf-hp .rf-plan__scroll { overflow: visible; } }

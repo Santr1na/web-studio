@@ -1,0 +1,75 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Inquiry from '../../components/portfolio/Inquiry.astro';
+import ContactLinks from '../../components/portfolio/ContactLinks.astro';
+import ProjectShot from '../../components/portfolio/ProjectShot.astro';
+import { studioWork, studioTerms } from '../../data/portfolio';
+import { studioMessage } from '../../data/site';
+import { projects } from '../../data/projects';
+import { url } from '../../utils/url';
+const examples = ['tire-service', 'beauty', 'construction'].map((s) => projects.find((p) => p.slug === s)!);
+---
+<PortfolioLayout title="Для веб-студий" description="Субподряд для веб-студий: адаптивная вёрстка по макетам, frontend, интерактивные элементы, калькуляторы, интеграции API, доработка сайтов и Telegram-боты." current="studios">
+  <section class="pf-hero pf-st-hero" aria-labelledby="st-title">
+    <div class="pf-wrap pf-st-hero__in">
+      <div>
+        <p class="pf-hero3__k">Для веб-студий</p>
+        <h1 id="st-title" class="pf-display">Субподряд на вёрстку, frontend и интерактив</h1>
+      </div>
+      <div class="pf-st-hero__side">
+        <p class="pf-lede">Беру часть проекта или проект целиком: вёрстка по вашим макетам, сложные интерфейсные блоки, интеграции. Работаю в вашем процессе и под вашим брендом.</p>
+        <p class="pf-st-hero__note">Стоимость и сроки называю после оценки макета или задания — фиксированного прайса на субподряд нет.</p>
+        <div class="pf-hero__contact">
+          <ContactLinks variant="buttons" message={studioMessage} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="st-work">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="st-work" class="pf-h2">Что могу взять</h2>
+        <p class="pf-lede">Направления, в которых готов работать сразу. Если задача рядом, но не в списке — напишите, отвечу честно, возьмусь или нет.</p>
+      </div>
+      <ol class="pf-st-list">
+        {studioWork.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pf-section pf-section--ink" aria-labelledby="st-terms">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="st-terms" class="pf-h2">Как устроена работа</h2>
+        <p class="pf-lede">Условия субподряда обсуждаем под каждую задачу. Вот что остаётся неизменным.</p>
+      </div>
+      <ul class="pf-included__list pf-included__list--4">
+        {studioTerms.map((t) => <li><h3>{t.title}</h3><p>{t.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="st-ex">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="st-ex" class="pf-h2">Примеры интерфейсов</h2>
+        <p class="pf-lede">Демо-сайты из портфолио: по ним видно уровень вёрстки и интерактива. Компании вымышлены, сами интерфейсы работают.</p>
+      </div>
+      <ul class="pf-st-ex">
+        {examples.map((p) => (
+          <li>
+            <a href={url(`demos/${p.slug}/`)}>
+              <ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 30vw" widths={[480, 720, 960]} alt={`${p.name}: первый экран демо-сайта`} />
+              <span class="pf-st-ex__name">{p.name}</span>
+              <span class="pf-st-ex__f">{p.features[0]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p style="margin-top: 28px"><a class="pf-link" href={url('projects/')}>Все восемь демо-сайтов</a></p>
+    </div>
+  </section>
+
+  <Inquiry title="Обсудить сотрудничество" lede="Опишите задачу, сроки и формат — отвечу, смогу ли взяться, и назову оценку после просмотра материалов." message={studioMessage} />
+</PortfolioLayout>

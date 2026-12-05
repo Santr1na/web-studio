@@ -7,17 +7,22 @@ import '@fontsource/literata/cyrillic-500.css';
 import '@fontsource/literata/latin-500.css';
 import '@fontsource/literata/cyrillic-400-italic.css';
 import '@fontsource/literata/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/cyrillic-300.css';
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/montserrat/cyrillic-400.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/cyrillic-500.css';
+import '@fontsource/montserrat/latin-500.css';
 import '../../../../../styles/construction.css';
 import { Image, getImage } from 'astro:assets';
 import DemoLayout from '../../../../../layouts/DemoLayout.astro';
 import Header from '../../../../../components/construction/Header.astro';
 import Footer from '../../../../../components/construction/Footer.astro';
 import FloorPlan from '../../../../../components/construction/FloorPlan.astro';
-import DimLine from '../../../../../components/construction/DimLine.astro';
 import { siteImages } from '../../../../../utils/images';
 import { url } from '../../../../../utils/url';
 import { money } from '../../../../../utils/format';
-import { houses, techs, floorsLabel, housePriceFrom, calcBudget, defaultBudget, included, roomArea, floorArea, type House } from '../../../../../data/construction';
+import { houses, techs, floorsLabel, housePriceFrom, calcBudget, defaultBudget, included, stages, roomArea, floorArea, type House } from '../../../../../data/construction';
 
 export function getStaticPaths() {
   return houses.map((h) => ({ params: { slug: h.slug }, props: { house: h } }));
@@ -32,81 +37,83 @@ const fmt1 = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 1
 const calcHref = `${url('demos/construction/')}?area=${house.area}&tech=${house.tech}&house=${house.slug}#calc`;
 const caps = house.images.map((k) => (k.startsWith('interior') ? 'интерьер' : 'фасад'));
 const others = houses.filter((h) => h.slug !== house.slug);
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+// материалы бюро — общие для всех проектов; текстуры из src/assets/construction
+const materials = [
+  { key: 'tex-concrete', title: 'Бетон', text: 'Фундаменты и монолитные перекрытия' },
+  { key: 'tex-wood', title: 'Дерево', text: 'Клеёный брус, планкен на фасаде' },
+  { key: 'tex-roof', title: 'Фальц', text: 'Кровля, которая служит десятилетиями' },
+  { key: 'white-cubes', title: 'Остекление', text: 'Панорамные окна в гостиной' },
+];
+// этапы с главной, сведённые в четыре шага
+const steps = [
+  { title: 'Участок и эскиз', time: `${stages[0].time} + ${stages[1].time}` },
+  { title: 'Рабочий проект', time: stages[2].time },
+  { title: 'Стройка и контроль', time: 'от 4 месяцев' },
+  { title: 'Отделка и сдача', time: stages[6].time },
+];
 ---
 <DemoLayout
   slug="construction"
   title={`Проект «${house.name}», ${house.area} м² — Рельеф`}
   description={`Демо-проект дома «${house.name}»: ${house.area} м², ${floorsLabel[house.floors]}, ${techs[house.tech].short}. Планировки, спецификация, ориентир бюджета.`}
-  themeColor="#F4F1EA"
-  bodyClass="site-construction"
+  themeColor="#1b1916"
+  bodyClass="site-construction rf-hp"
 >
   <Header />
   <main id="main">
-    <div class="rf-wrap">
-      <nav class="rf-crumbs" aria-label="Навигационная цепочка">
-        <a href={url('demos/construction/')}>Рельеф</a> <span aria-hidden="true">/</span> <a href={url('demos/construction/#projects')}>Проекты</a> <span aria-hidden="true">/</span> <span aria-current="page">{house.name}</span>
-      </nav>
-      <header class="rf-house__head">
-        <p class="rf-chapter">Проект {String(idx + 1).padStart(2, '0')}</p>
-        <h1 class="rf-house__title">{house.name}</h1>
-        <p class="rf-house__lede">{house.lede}</p>
-        <div class="rf-house__cta">
-          <a class="rf-btn rf-btn--moss" href={calcHref} data-calc-link>Рассчитать бюджет этого дома</a>
-          <a class="rf-btn rf-btn--line" href={`${url('demos/construction/')}?house=${house.slug}#request`}>Обсудить проект</a>
+    <section class="rf-ph" aria-labelledby="ph-title">
+      <figure class="rf-ph__media">
+        <a href={big[0].src} data-lightbox="house" data-caption={`Иллюстрация (${caps[0]}). Стоковое фото, не объект бюро.`}>
+          <Image src={img[house.images[0]]} widths={[640, 960, 1440, 1920]} sizes="(max-width: 900px) 100vw, 56vw" alt={`Дом, близкий по характеру к проекту «${house.name}»`} loading="eager" />
+        </a>
+        <figcaption>Иллюстрация, {caps[0]}. Стоковое фото, не объект бюро.</figcaption>
+      </figure>
+      <div class="rf-ph__body">
+        <nav class="rf-crumbs" aria-label="Навигационная цепочка">
+          <a href={url('demos/construction/')}>Рельеф</a> <span aria-hidden="true">/</span> <a href={url('demos/construction/#projects')}>Проекты</a> <span aria-hidden="true">/</span> <span aria-current="page">{house.name}</span>
+        </nav>
+        <p class="rf-ph__k">Проект дома {n2(idx)}</p>
+        <h1 id="ph-title" class="rf-ph__title">{house.name}</h1>
+        <p class="rf-ph__lede">{house.lede}</p>
+        <ul class="rf-ph__stats">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8" /></svg><b>{house.area} м²</b><span>Площадь</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24V10M4 18h24v6M28 24v-6M9 18v-4h7v4" /></svg><b>{house.bedrooms}</b><span>Спальни</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22v3a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6zM8 16V8a3 3 0 0 1 6 0M10 25l-1 3M22 25l1 3" /></svg><b>{house.bathrooms}</b><span>Санузлы</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V13l10-7 10 7v14zM6 19h20" /></svg><b>{house.floors === 'attic' ? '1 + м' : house.floors}</b><span>{floorsLabel[house.floors]}</span></li>
+        </ul>
+        <p class="rf-ph__price"><span>Тёплый контур</span>от {money(housePriceFrom(house))}</p>
+        <div class="rf-ph__act">
+          <a class="rf-btn rf-btn--sand rf-ph__btn" href={`${url('demos/construction/')}?house=${house.slug}#request`}>Оставить заявку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a class="rf-btn rf-btn--glass rf-ph__btn" href={calcHref} data-calc-link>Рассчитать бюджет</a>
         </div>
-      </header>
-    </div>
-
-    <section class="rf-house__gallery" aria-label="Иллюстрации">
-      <div class="rf-wrap rf-gal">
-        {house.images.map((k, i) => (
-          <figure class:list={['rf-gal__item', `rf-gal__item--${i}`]}>
-            <a href={big[i].src} data-lightbox="house" data-caption={`Иллюстрация (${caps[i]}). Стоковое фото, не объект бюро.`}>
-              <Image src={img[k]} widths={i === 0 ? [640, 960, 1440] : [400, 640, 900]} sizes={i === 0 ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 50vw, 30vw'} alt={i === 0 ? `Дом, близкий по характеру к проекту «${house.name}»` : caps[i] === 'интерьер' ? 'Интерьер жилого дома' : 'Фасад современного дома'} loading={i === 0 ? 'eager' : 'lazy'} />
-            </a>
-            <figcaption>Иллюстрация, {caps[i]}. Стоковое фото, не объект бюро.</figcaption>
-          </figure>
-        ))}
       </div>
     </section>
 
-    <section class="rf-section" aria-labelledby="spec-h">
-      <div class="rf-wrap rf-spec">
-        <div class="rf-spec__head">
-          <p class="rf-chapter">§ 1</p>
-          <h2 id="spec-h" class="rf-h2">Спецификация</h2>
-        </div>
-        <table class="rf-table">
-          <caption class="rf-sr">Характеристики проекта {house.name}</caption>
-          <tbody>
-            <tr><th scope="row">Общая площадь</th><td>{house.area} м²</td></tr>
-            <tr><th scope="row">Габариты</th><td>{house.size}</td></tr>
-            <tr><th scope="row">Этажность</th><td>{floorsLabel[house.floors]}</td></tr>
-            <tr><th scope="row">Технология</th><td>{techs[house.tech].label}</td></tr>
-            <tr><th scope="row">Кровля</th><td>{house.roof}</td></tr>
-            <tr><th scope="row">Спальни</th><td>{house.bedrooms}</td></tr>
-            <tr><th scope="row">Санузлы</th><td>{house.bathrooms}</td></tr>
-            <tr><th scope="row">Минимальный участок</th><td>{house.minPlot} соток</td></tr>
-            <tr><th scope="row">Срок, тёплый контур</th><td>около {fmt1(shell.months)} мес.</td></tr>
-            <tr class="is-price"><th scope="row">Тёплый контур</th><td>от {money(housePriceFrom(house))}</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="rf-hp-gal" aria-label="Иллюстрации">
+      {house.images.slice(1).map((k, j) => (
+        <figure class:list={['rf-hp-gal__item', `rf-hp-gal__item--${j}`]}>
+          <a href={big[j + 1].src} data-lightbox="house" data-caption={`Иллюстрация (${caps[j + 1]}). Стоковое фото, не объект бюро.`}>
+            <Image src={img[k]} widths={[480, 720, 1080]} sizes="(max-width: 760px) 100vw, 50vw" alt={caps[j + 1] === 'интерьер' ? 'Интерьер жилого дома' : 'Фасад современного дома'} />
+          </a>
+          <figcaption>Иллюстрация, {caps[j + 1]}</figcaption>
+        </figure>
+      ))}
     </section>
 
-    <section class="rf-section rf-section--stone" aria-labelledby="plans-h">
-      <div class="rf-wrap">
-        <header class="rf-section__head">
-          <p class="rf-chapter">§ 2</p>
-          <h2 id="plans-h" class="rf-h2">Планировки</h2>
-          <p class="rf-section__lede">Планы нарисованы по размерам проекта. Перегородки можно сдвинуть: на эскизе подстраиваем комнаты под вашу семью.</p>
-        </header>
-        <div class="rf-plans" data-tabs>
+    <section class="rf-hp-plans" aria-labelledby="plans-h">
+      <div class="rf-wrap rf-hp-plans__in" data-tabs>
+        <header class="rf-hp-plans__head">
+          <p class="rf-ph__k">Планировки</p>
+          <h2 id="plans-h" class="rf-hp-h2">Как устроен дом</h2>
+          <p class="rf-hp-lede">Планы нарисованы по размерам проекта. Перегородки можно сдвинуть: на эскизе подстраиваем комнаты под вашу семью.</p>
           {house.plans.length > 1 && (
-            <div class="rf-tabs" role="tablist" aria-label="Этажи">
+            <div class="rf-tabs rf-hp-floors" role="tablist" aria-label="Этажи">
               {house.plans.map((p, i) => <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{p.name} <span>{fmt1(floorArea(p))} м²</span></button>)}
             </div>
           )}
+        </header>
+        <div class="rf-hp-plans__panels">
           {house.plans.map((p) => (
             <div class="rf-plans__panel" role={house.plans.length > 1 ? 'tabpanel' : undefined} id={`panel-${p.id}`} aria-labelledby={house.plans.length > 1 ? `tab-${p.id}` : undefined}>
               <FloorPlan floor={p} title={p.name} />
@@ -123,37 +130,73 @@ const others = houses.filter((h) => h.slug !== house.slug);
       </div>
     </section>
 
-    <section class="rf-section" aria-labelledby="inc-h">
-      <div class="rf-wrap rf-inc">
-        <header class="rf-section__head">
-          <p class="rf-chapter">§ 3</p>
-          <h2 id="inc-h" class="rf-h2">Что входит в цену</h2>
-        </header>
-        <div class="rf-inc__cols">
-          <div>
-            <h3 class="rf-h3">В цене «тёплый контур»</h3>
-            <ul class="rf-list rf-list--yes">{included.shell.map((s) => <li>{s}</li>)}</ul>
-          </div>
-          <div>
-            <h3 class="rf-h3">Считается отдельно</h3>
-            <ul class="rf-list rf-list--no">{included.notIncluded.map((s) => <li>{s}</li>)}</ul>
-          </div>
-          <aside class="rf-inc__calc">
-            <DimLine label={`${house.area} м²`} />
-            <p class="rf-inc__price">от {money(shell.min)}<br /><span>до {money(shell.max)}</span></p>
-            <p>Тёплый контур, {techs[house.tech].short}, базовые фундамент, кровля и фасад. Отделку и опции добавьте в калькуляторе.</p>
-            <a class="rf-btn rf-btn--dark" href={calcHref}>Открыть в калькуляторе</a>
-          </aside>
+    <section class="rf-hp-spec" aria-labelledby="spec-h">
+      <div class="rf-wrap rf-hp-spec__in">
+        <div>
+          <p class="rf-ph__k">Спецификация</p>
+          <h2 id="spec-h" class="rf-hp-h2">Характеристики</h2>
+        </div>
+        <dl class="rf-hp-dl">
+          <div><dt>Общая площадь</dt><dd>{house.area} м²</dd></div>
+          <div><dt>Габариты</dt><dd>{house.size}</dd></div>
+          <div><dt>Этажность</dt><dd>{floorsLabel[house.floors]}</dd></div>
+          <div><dt>Технология</dt><dd>{techs[house.tech].label}</dd></div>
+          <div><dt>Кровля</dt><dd>{house.roof}</dd></div>
+          <div><dt>Минимальный участок</dt><dd>{house.minPlot} соток</dd></div>
+          <div><dt>Срок, тёплый контур</dt><dd>около {fmt1(shell.months)} мес.</dd></div>
+          <div class="is-price"><dt>Тёплый контур</dt><dd>от {money(shell.min)} <span>до {money(shell.max)}</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="rf-hp-mat" aria-labelledby="mat-h">
+      <div class="rf-hp-mat__head"><Image class="rf-hp-mat__tex" src={img['tex-concrete']} widths={[600, 1000]} sizes="(min-width: 900px) 40vw, 100vw" alt="" /><h2 id="mat-h">Материалы и технологии</h2></div>
+      <ul class="rf-hp-mat__list">
+        {materials.map((m) => (
+          <li><Image src={img[m.key]} widths={[160, 320]} sizes="120px" alt="" /><div><h3>{m.title}</h3><p>{m.text}</p></div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="rf-hp-inc" aria-labelledby="inc-h">
+      <div class="rf-wrap rf-hp-inc__in">
+        <div>
+          <p class="rf-ph__k">Состав цены</p>
+          <h2 id="inc-h" class="rf-hp-h2">Что входит в цену</h2>
+        </div>
+        <div>
+          <h3 class="rf-hp-h3">В цене «тёплый контур»</h3>
+          <ul class="rf-list rf-list--yes">{included.shell.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="rf-hp-h3">Считается отдельно</h3>
+          <ul class="rf-list rf-list--no">{included.notIncluded.map((s) => <li>{s}</li>)}</ul>
+          <a class="rf-btn rf-btn--sand rf-hp-inc__btn" href={calcHref}>Открыть в калькуляторе</a>
         </div>
       </div>
     </section>
 
-    <section class="rf-section rf-section--stone" aria-labelledby="more-h">
+    <section class="rf-hp-steps" aria-labelledby="steps-h">
+      <div class="rf-wrap rf-hp-steps__in">
+        <h2 id="steps-h">Как мы работаем</h2>
+        <ol>
+          {steps.map((s, i) => <li><span class="rf-hp-steps__n">{n2(i)}</span><b>{s.title}</b><span>{s.time}</span></li>)}
+        </ol>
+        <a class="rf-btn rf-hp-steps__cta" href={`${url('demos/construction/')}?house=${house.slug}#request`}>Начать проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+    </section>
+
+    <section class="rf-hp-more" aria-labelledby="more-h">
       <div class="rf-wrap">
-        <h2 id="more-h" class="rf-h3 rf-more__h">Другие проекты</h2>
-        <ul class="rf-more">
+        <h2 id="more-h" class="rf-hp-h2">Другие проекты</h2>
+        <ul class="rf-hp-more__list">
           {others.map((h) => (
-            <li><a href={url(`demos/construction/houses/${h.slug}/`)}><span class="rf-more__name">{h.name}</span><span>{h.area} м²</span><span>{floorsLabel[h.floors]}</span><span>{techs[h.tech].short}</span><span>от {money(housePriceFrom(h))}</span></a></li>
+            <li><a href={url(`demos/construction/houses/${h.slug}/`)}>
+              <Image src={img[h.images[0]]} widths={[400, 640]} sizes="(max-width: 760px) 80vw, 20vw" alt="" />
+              <span class="rf-hp-more__name">{h.name}</span>
+              <span class="rf-hp-more__meta">{h.area} м², {floorsLabel[h.floors]}, {techs[h.tech].short}</span>
+              <span class="rf-hp-more__price">от {money(housePriceFrom(h))}</span>
+            </a></li>
           ))}
         </ul>
       </div>

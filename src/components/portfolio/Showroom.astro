@@ -46,10 +46,13 @@ const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
       <button type="button" data-show-next aria-label="Следующий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
     </div>
     <p class="pf-show__count" aria-live="polite"><span class="pf-visually-hidden">Проект </span><b data-show-n>01</b> / {total}<span class="pf-visually-hidden">: <span data-show-sr>{projects[0].name}</span></span></p>
-    <a class="pf-show__name" href={url(`demos/${projects[0].slug}/`)} data-show-name>
-      <span data-show-title>{projects[0].name}</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-    </a>
+    <div class="pf-show__meta">
+      <a class="pf-show__name" href={url(`demos/${projects[0].slug}/`)} data-show-name>
+        <span data-show-title>{projects[0].name}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+      <p class="pf-show__desc" data-show-desc>{projects[0].niche}</p>
+    </div>
     <div class="pf-show__views" role="group" aria-label="Крупнее показать">
       <button type="button" data-view-btn="desktop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4" /></svg>Десктоп</button>
       <button type="button" data-view-btn="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2" /></svg>Мобайл</button>
@@ -65,7 +68,7 @@ const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
     <ul class="pf-show__list">
       {projects.map((p, i) => (
         <li>
-          <button type="button" data-show-to={i} aria-pressed={i === 0 ? 'true' : 'false'} data-slug={p.slug} data-name={p.name} aria-label={`${p.name}, ${p.niche.toLowerCase()}: показать в витрине`}>
+          <button type="button" data-show-to={i} aria-pressed={i === 0 ? 'true' : 'false'} data-slug={p.slug} data-name={p.name} data-desc={p.niche} aria-label={`${p.name}, ${p.niche.toLowerCase()}: показать в витрине`}>
             <Image src={thumbs[i]} alt="" widths={[240, 400]} sizes="(max-width: 860px) 40vw, 12vw" loading="lazy" format="webp" quality={72} />
             <span>{thumbLabel[p.slug]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </button>
@@ -84,15 +87,24 @@ const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
     const num = root.querySelector('[data-show-n]')!;
     const sr = root.querySelector('[data-show-sr]')!;
     const title = root.querySelector('[data-show-title]')!;
+    const desc = root.querySelector('[data-show-desc]')!;
     const nameLink = root.querySelector<HTMLAnchorElement>('[data-show-name]')!;
     const open = root.querySelector<HTMLAnchorElement>('[data-show-open]')!;
     const base = open.getAttribute('href')!.replace(/demos\/[^/]+\/$/, '');
     let cur = 0;
-    const go = (i: number) => {
-      cur = (i + n) % n;
+    let prevTimer = 0;
+    root.dataset.dir = 'next';
+    const go = (i: number, dir?: 'next' | 'prev') => {
+      const next = (i + n) % n;
+      if (next === cur) return;
+      root.dataset.dir = dir ?? (next > cur ? 'next' : 'prev');
+      cur = next;
       root.dataset.index = String(cur);
+      clearTimeout(prevTimer);
       slides.forEach((s) => {
         const on = Number(s.dataset.slide) === cur;
+        // уходящий кадр остаётся под шторкой нового, пока та не откроется целиком
+        if (s.dataset.active === 'true' && !on) s.dataset.prev = 'true'; else delete s.dataset.prev;
         s.dataset.active = String(on);
         if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
       });
@@ -100,16 +112,18 @@ const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
       const t = thumbs[cur];
       num.textContent = String(cur + 1).padStart(2, '0');
       title.textContent = sr.textContent = t.dataset.name!;
+      desc.textContent = t.dataset.desc!;
       nameLink.href = open.href = `${base}demos/${t.dataset.slug}/`;
+      prevTimer = window.setTimeout(() => slides.forEach((s) => delete s.dataset.prev), 800);
     };
     thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
-    root.querySelector('[data-show-prev]')!.addEventListener('click', () => go(cur - 1));
-    root.querySelector('[data-show-next]')!.addEventListener('click', () => go(cur + 1));
+    root.querySelector('[data-show-prev]')!.addEventListener('click', () => go(cur - 1, 'prev'));
+    root.querySelector('[data-show-next]')!.addEventListener('click', () => go(cur + 1, 'next'));
     // Клавиатура: стрелки влево/вправо, когда фокус внутри витрины (кроме полей ввода)
     root.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+      go(cur + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 'next' : 'prev');
       if ((e.target as HTMLElement).matches('[data-show-to]')) thumbs[cur].focus();
     });
     // Свайп по паре устройств
@@ -119,7 +133,7 @@ const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
     stage.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
       x0 = null;
     }, { passive: true });
     // Десктоп / Мобайл: повторное нажатие возвращает обе версии

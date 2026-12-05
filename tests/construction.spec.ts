@@ -126,12 +126,14 @@ test.describe('Рельеф — проект и заявка', () => {
     expect(errors).toEqual([]);
   });
 
-  test('все страницы проектов открываются', async ({ page }) => {
+  test('все страницы проектов открываются без ошибок', async ({ page }) => {
+    const errors = trackErrors(page);
     for (const h of houses) {
       const res = await page.goto(`demos/construction/houses/${h.slug}/`);
       expect(res?.status()).toBe(200);
       await expect(page.locator('main h1')).toHaveText(h.name);
     }
+    expect(errors).toEqual([]);
   });
 
   test('заявка: пустая блокируется, полная — демо-результат с расчётом', async ({ page }) => {

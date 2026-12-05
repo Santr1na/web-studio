@@ -1385,6 +1385,16 @@
  },
  {
   "site": "construction",
+  "file": "src/assets/construction/villa-dusk.webp",
+  "source": "https://images.unsplash.com/photo-1757524492552-d47a66a2b63e",
+  "page": "https://unsplash.com/photos/modern-house-with-large-windows-at-dusk-cUoXTLVFQ9M",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1920,
+  "h": 1280,
+  "kb": 526
+ },
+ {
+  "site": "construction",
   "file": "src/assets/construction/villa-twilight.webp",
   "source": "https://images.unsplash.com/photo-1759372945658-1e9f56e751bd",
   "page": "https://unsplash.com/photos/tropical-villa-with-pool-at-twilight-oVnKC7wiQjA",

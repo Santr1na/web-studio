@@ -189,6 +189,7 @@
 | `src/assets/construction/site.webp` | https://images.unsplash.com/photo-1541888946425-d81bb19240f5 | 1920×1280 |
 | `src/assets/construction/chalet-dusk.webp` | https://images.unsplash.com/photo-1568605114967-8130f3a36994 | 1920×1280 |
 | `src/assets/construction/wood-house.webp` | https://images.unsplash.com/photo-1449844908441-8829872d2607 | 1920×1280 |
+| `src/assets/construction/villa-dusk.webp` | https://images.unsplash.com/photo-1757524492552-d47a66a2b63e | 1920×1280 |
 | `src/assets/construction/villa-twilight.webp` | https://images.unsplash.com/photo-1759372945658-1e9f56e751bd | 1920×1920 |
 | `src/assets/construction/dark-house.webp` | https://images.unsplash.com/photo-1721815693498-cc28507c0ba2 | 1920×1920 |
 | `src/assets/construction/living-stove.webp` | https://images.unsplash.com/photo-1762545112336-646c69e4888b | 1920×1280 |

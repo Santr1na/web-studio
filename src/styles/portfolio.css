@@ -644,3 +644,86 @@ html:has(body.site-portfolio) { background: #f6efe7; }
 }
 .site-portfolio .pf-show__stage { transition: grid-template-columns .45s var(--pf-ease); }
 @media (prefers-reduced-motion: reduce) { .site-portfolio .pf-show *, .site-portfolio .pf-show__stage { transition-duration: .01ms !important; } }
+
+/* ════════════ 3.1 — визуальный аудит: тон макета, порядок первого экрана, описание проекта, раздел для студий ════════════ */
+.site-portfolio {
+  --pf-paper: #fbf4ef; --pf-white: #fffaf6; --pf-rule: #ead9cc;
+  background: radial-gradient(55% 45% at 88% 6%, #f4e1d6, transparent 70%), radial-gradient(40% 40% at 0% 60%, #f7e9e0, transparent 70%), var(--pf-paper);
+}
+html:has(body.site-portfolio) { background: #fbf4ef; }
+/* первый экран: текст и контакты — левая колонка, витрина — правая; на телефоне витрина идёт сразу после кнопок */
+.site-portfolio .pf-hero3__text { grid-column: 1; grid-row: 1; }
+.site-portfolio .pf-hero3__aside { grid-column: 1; grid-row: 2; align-self: start; }
+.site-portfolio .pf-hero3__aside .pf-hero__contact { margin-top: 0; }
+@media (max-width: 980px) {
+  .site-portfolio .pf-hero3__text { order: 1; }
+  .site-portfolio .pf-show__stage { order: 2; margin-top: 8px; }
+  .site-portfolio .pf-show__bar { order: 3; }
+  .site-portfolio .pf-show__thumbs { order: 4; }
+  .site-portfolio .pf-hero3__aside { order: 5; grid-column: 1; grid-row: auto; padding-top: 8px; border-top: 1px solid var(--pf-rule); }
+}
+/* подпись проекта: название + отрасль меняются вместе с картинками */
+.site-portfolio .pf-show__meta { display: grid; gap: 4px; min-width: 0; }
+.site-portfolio .pf-show__desc { font-size: 13.5px; line-height: 1.3; color: var(--pf-graphite); }
+@media (max-width: 640px) { .site-portfolio .pf-show__meta { order: -1; flex: 1 1 100%; } }
+/* переход: новый кадр открывается шторкой со стороны листания, на ноутбуке и телефоне одновременно */
+.motion .site-portfolio .pf-show__slide[data-active='true'] { animation: pf-wipe-next .7s cubic-bezier(.65, 0, .25, 1) both; }
+.motion .site-portfolio .pf-show[data-dir='prev'] .pf-show__slide[data-active='true'] { animation-name: pf-wipe-prev; }
+.motion .site-portfolio .pf-show__pscreen .pf-show__slide[data-active='true'] { animation-delay: .08s; }
+@keyframes pf-wipe-next { from { opacity: 1; clip-path: inset(0 0 0 100%); transform: scale(1.03); } to { opacity: 1; clip-path: inset(0); transform: none; } }
+@keyframes pf-wipe-prev { from { opacity: 1; clip-path: inset(0 100% 0 0); transform: scale(1.03); } to { opacity: 1; clip-path: inset(0); transform: none; } }
+.site-portfolio .pf-show__slide { transform: none; transition: none; }
+.site-portfolio .pf-show__slide[data-prev='true'] { opacity: 1; }
+.site-portfolio .pf-show__slide[data-active='true'] { z-index: 1; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .site-portfolio .pf-show__slide[data-active='true'] { animation: none !important; } }
+
+/* лента работ: ссылка на каталог — в шапке ленты, без отдельной пустой полосы */
+.site-portfolio .pf-reel__all { display: inline-block; margin-top: 18px; }
+
+/* блок «Для веб-студий» на главной */
+.site-portfolio .pf-studios { padding: clamp(72px, 9vw, 140px) 0; background: var(--pf-white); border-top: 1px solid var(--pf-rule); }
+.site-portfolio .pf-studios__in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.site-portfolio .pf-studios__head .pf-h2 { margin-top: 14px; font-size: clamp(34px, 3.6vw, 56px); line-height: 1.04; }
+.site-portfolio .pf-studios__head .pf-lede { margin: 20px 0 30px; max-width: 30em; }
+.site-portfolio .pf-studios__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); }
+.site-portfolio .pf-studios__list li { padding: 20px 0 26px; border-top: 1px solid var(--pf-rule); }
+.site-portfolio .pf-studios__list h3 { font: 600 17px/1.25 var(--pf-display); letter-spacing: -0.01em; }
+.site-portfolio .pf-studios__list p { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--pf-graphite); }
+@media (max-width: 900px) { .site-portfolio .pf-studios__in { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .site-portfolio .pf-studios__list { grid-template-columns: 1fr; } }
+
+/* страница «Для веб-студий» */
+.site-portfolio .pf-st-hero__in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.site-portfolio .pf-st-hero .pf-display { margin-top: 16px; font-size: clamp(40px, 5.2vw, 84px); line-height: 1; letter-spacing: -0.045em; }
+.site-portfolio .pf-st-hero__note { margin-top: 14px; font-size: 14px; color: var(--pf-graphite); padding-left: 14px; border-left: 2px solid var(--pf-bronze); }
+.site-portfolio .pf-st-hero .pf-hero__contact { margin-top: 26px; }
+.site-portfolio .pf-st-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: st; border-top: 1px solid var(--pf-ink); }
+.site-portfolio .pf-st-list li { counter-increment: st; padding: 22px clamp(14px, 1.6vw, 24px) 32px; border-bottom: 1px solid var(--pf-rule); transition: background-color .3s; }
+.site-portfolio .pf-st-list li:not(:nth-child(4n + 1)) { border-left: 1px solid var(--pf-rule); }
+.site-portfolio .pf-st-list li:hover { background: var(--pf-white); }
+.site-portfolio .pf-st-list h3 { font: 600 18px/1.25 var(--pf-display); letter-spacing: -0.015em; }
+.site-portfolio .pf-st-list h3::before { content: counter(st, decimal-leading-zero); display: block; margin-bottom: 18px; font: 500 13px/1 var(--pf-text); color: var(--pf-bronze); }
+.site-portfolio .pf-st-list p { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--pf-graphite); }
+.site-portfolio .pf-st-ex { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.site-portfolio .pf-st-ex a { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+.site-portfolio .pf-st-ex img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 20px 40px -24px rgb(60 40 20 / .45); transition: transform .5s var(--pf-ease); }
+.site-portfolio .pf-st-ex a:hover img { transform: translateY(-4px); }
+.site-portfolio .pf-st-ex__name { margin-top: 10px; font: 600 19px/1.2 var(--pf-display); }
+.site-portfolio .pf-st-ex__f { font-size: 14px; color: var(--pf-graphite); }
+@media (max-width: 1000px) { .site-portfolio .pf-st-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-portfolio .pf-st-list li:not(:nth-child(4n + 1)) { border-left: 0; } .site-portfolio .pf-st-list li:nth-child(2n) { border-left: 1px solid var(--pf-rule); } }
+@media (max-width: 860px) { .site-portfolio .pf-st-hero__in { grid-template-columns: 1fr; } .site-portfolio .pf-st-ex { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .site-portfolio .pf-st-list { grid-template-columns: 1fr; } .site-portfolio .pf-st-list li:nth-child(2n) { border-left: 0; } }
+/* первый экран компактнее: миниатюры проектов видны без прокрутки на 1440×900 */
+@media (min-width: 981px) {
+  .site-portfolio .pf-hero3__h1 { font-size: clamp(40px, 3.7vw, 60px); line-height: 1.04; }
+  .site-portfolio .pf-hero3__lede { margin-top: 18px; font-size: 16px; }
+  .site-portfolio .pf-hero3__act { margin-top: 22px; }
+  .site-portfolio .pf-hero3__grid { row-gap: 22px; }
+  .site-portfolio .pf-hero3__aside { margin-top: 0; padding-top: 34px; }
+  .site-portfolio .pf-hero3__feats { margin-top: 0; }
+  .site-portfolio .pf-hero3__feats li { font-size: 13px; }
+  .site-portfolio .pf-hero3__feats svg { width: 24px; height: 24px; }
+  .site-portfolio .pf-show__thumbs { margin-top: 10px; }
+}
+@media (min-width: 1101px) { .pf-included__list--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.site-portfolio .pf-st-hero { min-height: 0; padding-block: clamp(56px, 7vw, 104px) clamp(48px, 5vw, 80px); }

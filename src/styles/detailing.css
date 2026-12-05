@@ -638,6 +638,9 @@ html:has(body.site-detailing) { background: #0b0c0e; scroll-padding-top: 90px; }
   .site-detailing .lg-hero__row li:nth-child(3) { border-left: 0; }
   .site-detailing .lg-hero__row a, .site-detailing .lg-hero__row li:first-child a { padding: 12px 14px; gap: 12px; font-size: 12px; }
   .site-detailing .lg-works__grid { grid-template-columns: 1fr; }
+  /* слой 3.0 задаёт две колонки без медиазапроса — на узком экране заголовок и абзац налезали друг на друга */
+  .site-detailing .lg-sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .site-detailing .lg-sec-head::after { margin-top: 6px; }
 }
 @media (max-width: 560px) {
   .site-detailing { --head-h: 64px; }

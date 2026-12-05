@@ -547,3 +547,15 @@ html:has(body.site-beauty) { background: #f5ede4; }
   .site-beauty .ob-qb__go { justify-self: stretch; }
 }
 @media (max-width: 420px) { .site-beauty .ob-tiles__grid span { font-size: 24px; left: 14px; } .site-beauty .ob-tiles__grid small { left: 14px; } }
+
+/* 3.1: терракотовые плоскости не заходят под заголовок и лид; портрет теплее, без жёлто-зелёного налёта; правый край растушёван */
+@media (min-width: 1101px) {
+  .site-beauty .ob-cv__slash--1 { left: 36%; top: 0; width: 12%; height: 50%; }
+  .site-beauty .ob-cv__slash--2 { left: -7%; bottom: 0; width: 7%; height: 26%; }
+}
+.site-beauty .ob-cv__portrait img { filter: sepia(.14) saturate(1.08) hue-rotate(-6deg) contrast(1.05) brightness(1.01); }
+.site-beauty .ob-cv__portrait::after { background: linear-gradient(90deg, var(--cream) 0%, rgb(245 237 228 / 0) 22%, rgb(245 237 228 / 0) 88%, var(--cream) 100%), linear-gradient(0deg, rgb(245 237 228 / .5), transparent 25%); }
+@media (max-width: 760px) {
+  .site-beauty .ob-cv__portrait::after { background: linear-gradient(0deg, var(--cream) 2%, rgb(245 237 228 / 0) 40%); }
+}
+@media (max-width: 480px) { .site-beauty .ob-tiles__h { font-size: clamp(56px, 21vw, 90px); } }

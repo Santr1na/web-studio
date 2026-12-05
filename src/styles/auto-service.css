@@ -759,3 +759,14 @@ html:has(body.site-auto-service) { background: #15181a; scroll-padding-top: 96px
 }
 .site-auto-service .as-head__cta { white-space: nowrap; }
 @media (max-width: 1023px) { .site-auto-service .as-mbar__b { background: #1c2023; color: #eceee9; border-right-color: #2a2f33; } .site-auto-service .as-mbar__n { background: var(--sig); color: #111; } }
+
+/* 3.1: кадр шире и светлее — видна вся морда машины; оранжевые полосы тоньше и тише */
+@media (min-width: 901px) {
+  .site-auto-service .as-hero__img { inset: 0 0 0 14%; width: 86%; object-position: 62% 50%; filter: brightness(1) contrast(1.06) saturate(.85); }
+  .site-auto-service .as-hero__bg::after { background: linear-gradient(90deg, #111315 14%, rgb(17 19 21 / .78) 30%, rgb(17 19 21 / .1) 54%, rgb(17 19 21 / 0) 70%), linear-gradient(0deg, #111315 0%, transparent 22%); }
+  .site-auto-service .as-hero__lift--1 { width: 8px; height: 46%; opacity: .75; box-shadow: 0 0 24px rgb(255 90 26 / .25); }
+  .site-auto-service .as-hero__lift--2 { width: 4px; height: 30%; opacity: .35; }
+}
+@media (max-width: 900px) {
+  .site-auto-service .as-hero__img { object-position: 58% 45%; filter: brightness(.98) contrast(1.06) saturate(.85); }
+}
