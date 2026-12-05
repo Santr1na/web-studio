@@ -25,6 +25,7 @@ test.describe('маршруты и ссылки', () => {
   });
 
   test('нет битых внутренних ссылок', async ({ page, request, baseURL }) => {
+    test.setTimeout(300_000); // обходит все страницы последовательно — по сети это дольше
     const base = new URL(baseURL!);
     const queue = [new URL('', base).toString()];
     const seen = new Set<string>();
