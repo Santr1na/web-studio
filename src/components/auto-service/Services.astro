@@ -1,0 +1,39 @@
+---
+/** «Основные услуги»: четыре фото-карточки; клик открывает нужный раздел прайса. */
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { categoryRange } from '../../data/auto-service';
+import { money } from '../../utils/format';
+import Ico from './Ico.astro';
+const img = siteImages('auto-service');
+const cards = [
+  { cat: 'diag', title: 'Диагностика', text: 'Сканер, осмотр на подъёмнике, замеры', photo: 'engine', pos: '50% 50%', goto: 'Д-01', gotoLabel: 'Компьютерная диагностика' },
+  { cat: 'mech', title: 'Тормозная система', text: 'Колодки, диски, суппорты, жидкость', photo: 'caliper', pos: '50% 55%', goto: 'СР-01', gotoLabel: 'Замена колодок' },
+  { cat: 'susp', title: 'Подвеска', text: 'Амортизаторы, рычаги, развал-схождение', photo: 'coilover', pos: '60% 50%', goto: 'П-01', gotoLabel: 'Замена амортизатора' },
+  { cat: 'oil', title: 'ТО и замена масел', text: 'Регламент по пробегу, фильтры, жидкости', photo: 'oil', pos: '50% 40%', goto: null, gotoLabel: '' },
+] as const;
+---
+<section class="as-svc" id="services" aria-labelledby="as-svc-h">
+  <div class="as-svc__head">
+    <h2 id="as-svc-h">Основные услуги</h2>
+    <a class="as-svc__all" href={url('demos/auto-service/#works')}>Все услуги <Ico name="arrow" /></a>
+  </div>
+  <ul class="as-svc__grid" data-stagger>
+    {cards.map((c) => {
+      const [from] = categoryRange(c.cat);
+      return (
+        <li class="as-svc__card" data-reveal="up">
+          <Image src={img[c.photo]} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" style={`object-position:${c.pos}`} class="as-svc__img" />
+          <div class="as-svc__body">
+            <h3><a href={url('demos/auto-service/#price')} data-open-cat={c.cat}>{c.title}</a></h3>
+            <p>{c.text}</p>
+            <p class="as-svc__from">от {money(from)}</p>
+            {c.goto && <a class="as-svc__work" href={url(`demos/auto-service/#w-${c.goto}`)} data-goto={c.goto}>{c.gotoLabel}, {c.goto}</a>}
+          </div>
+          <span class="as-svc__arr" aria-hidden="true"><Ico name="up" /></span>
+        </li>
+      );
+    })}
+  </ul>
+</section>

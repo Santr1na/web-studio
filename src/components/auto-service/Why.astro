@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import Ico from './Ico.astro';
+const img = siteImages('auto-service');
+const points = [
+  { icon: 'doc', t: 'Смета до начала работ', s: 'Код, норма времени и цена каждой строки видны заранее.' },
+  { icon: 'shield', t: 'Ничего без согласия', s: 'Нашли новое — звоним, присылаем фото и ждём ответа.' },
+  { icon: 'eye', t: 'Показываем замену', s: 'Старые детали отдаём вам или показываем на приёмке.' },
+  { icon: 'gauge', t: 'Проверка после ремонта', s: 'Повторная диагностика и тест-драйв с мастером.' },
+] as const;
+---
+<section class="as-why" id="why" aria-labelledby="as-why-h">
+  <div class="as-why__ph">
+    <Image src={img['camshaft']} alt="Распредвал и коромысла открытого двигателя крупным планом" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 45vw" />
+    <p class="as-why__cap">Фото — иллюстрация</p>
+  </div>
+  <div class="as-why__txt">
+    <h2 id="as-why-h">Почему выбирают <span>Кардан</span></h2>
+    <ul class="as-why__list" data-stagger>
+      {points.map((p) => <li data-reveal="up"><Ico name={p.icon} /><span><b>{p.t}</b>{p.s}</span></li>)}
+    </ul>
+  </div>
+</section>

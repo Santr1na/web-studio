@@ -1533,5 +1533,16 @@
   "w": 1920,
   "h": 2532,
   "kb": 410
+ },
+ {
+  "site": "auto-service",
+  "file": "src/assets/auto-service/bmw-hero.webp",
+  "source": "https://images.unsplash.com/photo-1748683295780-8977abe58490",
+  "page": "https://unsplash.com/photos/a-black-bmw-is-parked-inside-a-garage-JoYZOm3V-zs",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1920,
+  "h": 1440,
+  "kb": 50,
+  "edit": "отражено по горизонтали, номерной знак размыт"
  }
 ]

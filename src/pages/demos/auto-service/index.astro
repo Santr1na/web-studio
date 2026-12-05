@@ -1,4 +1,10 @@
 ---
+import '@fontsource/fira-sans-extra-condensed/cyrillic-600-italic.css';
+import '@fontsource/fira-sans-extra-condensed/latin-600-italic.css';
+import '@fontsource/fira-sans-extra-condensed/cyrillic-800-italic.css';
+import '@fontsource/fira-sans-extra-condensed/latin-800-italic.css';
+import '@fontsource/fira-sans-extra-condensed/cyrillic-600.css';
+import '@fontsource/fira-sans-extra-condensed/latin-600.css';
 import '@fontsource/geologica/cyrillic-400.css';
 import '@fontsource/geologica/latin-400.css';
 import '@fontsource/geologica/cyrillic-600.css';
@@ -13,6 +19,9 @@ import '../../../styles/auto-service.css';
 import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/auto-service/Header.astro';
 import Hero from '../../../components/auto-service/Hero.astro';
+import Services from '../../../components/auto-service/Services.astro';
+import Why from '../../../components/auto-service/Why.astro';
+import BookingBar from '../../../components/auto-service/BookingBar.astro';
 import Catalog from '../../../components/auto-service/Catalog.astro';
 import PriceList from '../../../components/auto-service/PriceList.astro';
 import Process from '../../../components/auto-service/Process.astro';
@@ -35,6 +44,9 @@ import SearchPalette from '../../../components/auto-service/SearchPalette.astro'
   <Header />
   <main id="main">
     <Hero />
+    <Services />
+    <Why />
+    <BookingBar />
     <Catalog />
     <PriceList />
     <Process />

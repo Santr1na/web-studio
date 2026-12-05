@@ -2,83 +2,32 @@
 import { Image } from 'astro:assets';
 import { siteImages } from '../../utils/images';
 import { url } from '../../utils/url';
-import { heroCallouts, RATE, works } from '../../data/auto-service';
+import { RATE, works, categories } from '../../data/auto-service';
 import { money } from '../../utils/format';
+import Ico from './Ico.astro';
 const img = siteImages('auto-service');
 const base = 'demos/auto-service/';
-// куда вынесен номер позиции (в % кадра)
-const labelAt: Record<number, [number, number]> = { 1: [7, 90], 2: [64, 9], 3: [21, 8], 4: [40, 90], 5: [94, 27], 6: [64, 91] };
 ---
 <section class="as-hero" aria-labelledby="as-h1">
-  <div class="as-hero__sheet">
-    <div class="as-hero__text">
-      <h1 id="as-h1">Ремонт, расписанный по&nbsp;пунктам</h1>
-      <p class="as-hero__lead">
-        У каждой работы в «Кардане» есть код, норма времени и цена. Отметьте нужное в прайсе — смета посчитается сама.
-        Без вашего согласия мастер не начинает ни одной строки.
-      </p>
-      <div class="as-hero__actions">
-        <a class="as-btn as-btn--sig as-btn--lg" href={url(`${base}#price`)}>Составить смету</a>
-        <a class="as-btn as-btn--line as-btn--lg" href={url(`${base}#request`)}>Записаться на диагностику</a>
-      </div>
-      <dl class="as-hero__facts">
-        <div><dt>Нормо-час</dt><dd>{money(RATE)}</dd></div>
-        <div><dt>Работ в прайсе</dt><dd>{works.length}</dd></div>
-        <div><dt>Открыто</dt><dd>Пн–Сб</dd></div>
-      </dl>
-    </div>
-
-    <figure class="as-hero__fig">
-      <div class="as-hero__frame">
-        <Image
-          src={img['engine']}
-          alt="Привод навесного оборудования двигателя: ремень, ролики, шкив компрессора кондиционера"
-          widths={[640, 960, 1280, 1600]}
-          sizes="(min-width: 1024px) 58vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="as-hero__img"
-        />
-        <svg class="as-hero__leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {heroCallouts.map((c) => {
-            const [lx, ly] = labelAt[c.n];
-            return <line x1={c.x} y1={c.y} x2={lx} y2={ly} vector-effect="non-scaling-stroke" />;
-          })}
-        </svg>
-        {heroCallouts.map((c) => (
-          <span class="as-hero__dot" style={`left:${c.x}%;top:${c.y}%`} aria-hidden="true"></span>
-        ))}
-        {heroCallouts.map((c) => {
-          const [lx, ly] = labelAt[c.n];
-          return (
-            <a class="as-hero__pos" style={`left:${lx}%;top:${ly}%`} href={url(`${base}#w-${c.code}`)} data-goto={c.code}
-              aria-label={`Позиция ${c.n}: ${c.label}, работа ${c.code}`}>{c.n}</a>
-          );
-        })}
-      </div>
-      <figcaption class="as-hero__spec">
-        <p class="as-hero__spec-h">Спецификация к кадру <span>иллюстрация, схема условная</span></p>
-        <ol>
-          {heroCallouts.map((c) => (
-            <li>
-              <a href={url(`${base}#w-${c.code}`)} data-goto={c.code}>
-                <span class="as-hero__spec-n">{c.n}</span>
-                <span class="as-hero__spec-l">{c.label}</span>
-                <code>{c.code}</code>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </figcaption>
-    </figure>
-
-    <div class="as-stamp" aria-hidden="true">
-      <div class="as-stamp__name"><b>Кардан</b><span>технический центр</span></div>
-      <div><span>Документ</span><b>Ремонт по наряду</b></div>
-      <div><span>Лист</span><b>1</b></div>
-      <div><span>Листов</span><b>8</b></div>
-      <div><span>Масштаб</span><b>1:1</b></div>
-      <div class="as-stamp__demo"><span>Статус</span><b>Демо</b></div>
-    </div>
+  <div class="as-hero__bg" aria-hidden="true">
+    <Image src={img['bmw-hero']} alt="" widths={[768, 1280, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="as-hero__img" />
+    <span class="as-hero__sign">// Кардан</span>
+    <span class="as-hero__lift as-hero__lift--1"></span>
+    <span class="as-hero__lift as-hero__lift--2"></span>
   </div>
+  <div class="as-hero__text">
+    <h1 id="as-h1"><span>Диагностика, ремонт</span> <span>и обслуживание</span> <span class="as-hero__acc">автомобилей</span></h1>
+    <p class="as-hero__lead">У каждой работы в «Кардане» есть код, норма времени и цена. Смета считается до визита, а мастер не начинает ни одной строки без вашего согласия.</p>
+    <div class="as-hero__actions">
+      <a class="as-btn as-btn--skew as-btn--sig" href={url(`${base}#booking`)}><span>Записаться на сервис</span> <Ico name="arrow" /></a>
+      <a class="as-btn as-btn--skew as-btn--line" href={url(`${base}#price`)}><span>Рассчитать стоимость</span> <Ico name="calc" /></a>
+    </div>
+    <ul class="as-hero__facts">
+      <li><Ico name="clock" /><span><b>{money(RATE)}</b> нормо-час</span></li>
+      <li><Ico name="list" /><span><b>{works.length} работ</b> в прайсе</span></li>
+      <li><Ico name="shield" /><span><b>Согласование</b> каждой строки</span></li>
+      <li><Ico name="calendar" /><span><b>Пн–Сб</b> 08:00–20:00</span></li>
+    </ul>
+  </div>
+  <p class="as-hero__cap">Фото — иллюстрация</p>
 </section>

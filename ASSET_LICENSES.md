@@ -83,6 +83,7 @@
 | `src/assets/auto-service/coilover.webp` | https://images.unsplash.com/photo-1785338215401-51c15e4037b8 | 1920×1280 |
 | `src/assets/auto-service/camshaft.webp` | https://images.unsplash.com/photo-1786028924575-9948c6a58b22 | 1920×1278 |
 | `src/assets/auto-service/workshop-dark.webp` | https://images.unsplash.com/photo-1756575527484-2839c593ed84 | 1920×1280 |
+| `src/assets/auto-service/bmw-hero.webp` | https://images.unsplash.com/photo-1748683295780-8977abe58490 | 1920×1440 |
 
 ### restaurant
 

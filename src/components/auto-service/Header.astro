@@ -4,9 +4,9 @@ import { url } from '../../utils/url';
 import { company } from '../../data/auto-service';
 const base = 'demos/auto-service/';
 const links = [
-  ['Виды работ', 'works'],
-  ['Прайс и смета', 'price'],
-  ['Порядок', 'process'],
+  ['Услуги', 'works'],
+  ['Цены', 'price'],
+  ['О сервисе', 'why'],
   ['Мастерская', 'workshop'],
   ['Вопросы', 'faq'],
   ['Контакты', 'contacts'],
@@ -28,7 +28,7 @@ const links = [
       <kbd>/</kbd>
     </button>
     <a class="as-head__phone" href={company.phoneHref}><span>{company.phone}</span><small>демо-номер</small></a>
-    <a class="as-btn as-btn--sig as-head__cta" href={url(`${base}#request`)}>Заявка</a>
+    <a class="as-btn as-head__cta" href={url(`${base}#booking`)}>Онлайн-запись <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <button type="button" class="as-head__burger" data-nav-toggle aria-controls="as-menu" aria-expanded="false">
       <span class="as-head__burger-l" aria-hidden="true"></span>
       <span class="as-head__burger-t">Меню</span>

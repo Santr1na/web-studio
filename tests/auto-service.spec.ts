@@ -39,7 +39,7 @@ test('страница загружается без ошибок, без гор
   const errors = trackErrors(page);
   await go(page);
   expect(await countH1(page)).toBe(1);
-  await expect(page.locator('#as-h1')).toContainText('Ремонт');
+  await expect(page.locator('#as-h1')).toContainText(/ремонт/i);
   await expectNoHorizontalScroll(page);
   await expectImagesLoaded(page);
   expect(errors).toEqual([]);
@@ -55,7 +55,7 @@ test('ссылка на портфолио в демо-панели', async ({ p
 test('навигация: мобильное меню или ссылки в шапке', async ({ page }) => {
   await go(page);
   if ((page.viewportSize()?.width ?? 1440) >= 1280) {
-    await expect(page.locator('.as-head__nav a', { hasText: 'Прайс и смета' })).toBeVisible();
+    await expect(page.locator('.as-head__nav a', { hasText: 'Цены' })).toBeVisible();
     return;
   }
   const toggle = page.locator('[data-nav-toggle]');
@@ -134,8 +134,8 @@ test('поиск-палитра добавляет работу в смету', 
 
 test('позиция на чертеже ведёт к строке прайса', async ({ page }) => {
   await go(page);
-  await page.locator('.as-hero__spec a[data-goto="СР-05"]').click();
-  await expect(page.locator('#w-СР-05')).toBeInViewport();
+  await page.locator('.as-svc__work[data-goto="СР-01"]').click();
+  await expect(page.locator('#w-СР-01')).toBeInViewport();
 });
 
 test('заявка: пустая форма не отправляется', async ({ page }) => {
