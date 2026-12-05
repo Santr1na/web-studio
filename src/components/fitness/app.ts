@@ -23,6 +23,11 @@ initDateStrips();
 $$<HTMLInputElement>('input[name="date"]').forEach((i) => (i.dataset.label = formatDateLong(i.value)));
 initDemoForms();
 
+// Карточки форматов на первом экране включают фильтр направлений
+$$<HTMLAnchorElement>('[data-fmt]').forEach((a) => a.addEventListener('click', () => {
+  $<HTMLButtonElement>(`#workouts [data-filter-btn][data-group="group"][data-value="${a.dataset.fmt}"]`)?.click();
+}));
+
 /* ---------- расписание: дни на мобильном ---------- */
 const week = $('.tp-week')!;
 const dayBtns = $$<HTMLButtonElement>('[data-day-btn]');

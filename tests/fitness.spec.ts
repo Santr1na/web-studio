@@ -16,7 +16,7 @@ test('страница загружается без ошибок, без гор
   const errors = trackErrors(page);
   await go(page);
   expect(await countH1(page)).toBe(1);
-  await expect(page.locator('#tp-h1')).toContainText('Держи');
+  await expect(page.locator('#tp-h1')).toContainText('темпе');
   await expectNoHorizontalScroll(page);
   await expectImagesLoaded(page);
   expect(errors).toEqual([]);
@@ -41,10 +41,18 @@ test('навигация: мобильное меню или ссылки в ш�
   await expect(page.locator('#plans')).toBeInViewport();
 });
 
-test('бегущая строка остановлена при reduced motion', async ({ page }) => {
+test('анимация первого экрана отключена при reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await go(page);
-  const anim = await page.locator('.tp-ticker__track').evaluate((el) => getComputedStyle(el).animationName);
+  const anim = await page.locator('.tp-h3__ph img').evaluate((el) => getComputedStyle(el).animationName);
   expect(anim).toBe('none');
+  await expect(page.locator('#tp-h1')).toBeVisible();
+});
+
+test('карточка формата на первом экране включает фильтр направлений', async ({ page }) => {
+  await go(page);
+  await page.locator('[data-fmt="cardio"]').click();
+  await expect(page.locator('#workouts [data-filter-btn][data-group="group"][data-value="cardio"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('направления: фильтр по нагрузке и интенсивности', async ({ page }) => {

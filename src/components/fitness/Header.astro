@@ -19,6 +19,7 @@ const links = [
     <nav class="tp-head__nav" aria-label="Разделы">
       <ul>{links.map(([t, id]) => <li><a href={url(`${base}#${id}`)}>{t}</a></li>)}</ul>
     </nav>
+    <a class="tp-head__phone" href={club.phoneHref}>{club.phone}</a>
     <a class="tp-btn tp-btn--lime tp-head__cta" href={url(`${base}#trial`)}>Пробное занятие</a>
     <button type="button" class="tp-head__burger" data-nav-toggle aria-controls="tp-menu" aria-expanded="false">
       <span class="tp-head__burger-l" aria-hidden="true"><i></i><i></i></span>

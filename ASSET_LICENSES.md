@@ -224,6 +224,7 @@
 | `src/assets/fitness/athlete-back.webp` | https://images.unsplash.com/photo-1434682881908-b43d0467b798 | 1920×1275 |
 | `src/assets/fitness/yoga-sunset.webp` | https://images.unsplash.com/photo-1544367567-0f2fcb009e0b | 1920×1210 |
 | `src/assets/fitness/treadmills-dark.webp` | https://images.unsplash.com/photo-1740895307943-7878df384db1 | 1920×1280 |
+| `src/assets/fitness/athlete-tank.webp` | https://unsplash.com/photos/9y4MaTz2Js0 (Aaron Brogden, https://images.unsplash.com/photo-1611672585731-fa10603fb9e0) | 1600×2401 |
 
 ## Шрифты
 

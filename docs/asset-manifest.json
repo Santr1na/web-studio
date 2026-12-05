@@ -1588,5 +1588,15 @@
   "h": 1350,
   "kb": 589,
   "edit": "фон удалён"
+ },
+ {
+  "site": "fitness",
+  "file": "src/assets/fitness/athlete-tank.webp",
+  "source": "https://unsplash.com/photos/9y4MaTz2Js0 (Aaron Brogden, https://images.unsplash.com/photo-1611672585731-fa10603fb9e0)",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1600,
+  "h": 2401,
+  "kb": 142,
+  "edit": "красно-оранжевые стойки и детали интерьера (вне силуэта спортсмена) перекрашены в лаймовый"
  }
 ]

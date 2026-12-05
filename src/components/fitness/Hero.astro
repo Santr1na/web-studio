@@ -2,51 +2,80 @@
 import { Image } from 'astro:assets';
 import { siteImages } from '../../utils/images';
 import { url } from '../../utils/url';
-import { workouts, schedule } from '../../data/fitness';
+import { workouts, schedule, plans } from '../../data/fitness';
 const img = siteImages('fitness');
 const base = 'demos/fitness/';
-const byBpm = [...workouts].sort((a, b) => a.bpm - b.bpm);
-const ticker = workouts.map((w) => w.name);
+const minPrice = Math.min(...plans.map((p) => p.monthly)).toLocaleString('ru-RU');
+const formats = [
+  { title: 'Силовой\nзал', img: 'gym-dark', group: 'strength', alt: 'Тёмный тренажёрный зал с рядами силовых тренажёров' },
+  { title: 'Групповые\nтренировки', img: 'group-class', group: 'all', alt: 'Групповое занятие на ковриках в светлом зале' },
+  { title: 'Бокс\nи кардио', img: 'bag-dark', group: 'cardio', alt: 'Боксёрская груша у кирпичной стены' },
+  { title: 'Йога\nи растяжка', img: 'yoga', group: 'mind', alt: 'Групповое занятие йогой' },
+];
+const feats = [
+  { t: 'Свободные веса\nи силовые рамы', d: 'M3 12h3M18 12h3M6 8v8M18 8v8M8.5 6v12M15.5 6v12M8.5 12h7' },
+  { t: `${workouts.length} направлений\nгрупповых`, d: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5s6 2 6 5M14.5 15.2c.5-.1 1-.2 1.5-.2 3.3 0 6 2 6 5' },
+  { t: 'Раздевалки\nс душевыми', d: 'M5 21V8a4 4 0 0 1 8 0M10 8h6M9 13v1M13 13v1M17 13v1M11 17v1M15 17v1' },
+  { t: `${schedule.length} занятий\nв неделю`, d: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6' },
+  { t: 'Запись в два\nкасания', d: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6' },
+];
 ---
-<section class="tp-hero" aria-labelledby="tp-h1">
-  <div class="tp-hero__photo">
-    <Image src={img['squat-rack']} alt="Спортсменка держит штангу над головой у силовой рамы" widths={[480, 800, 1200, 1600]}
-      sizes="(min-width: 1024px) 48vw, 100vw" loading="eager" fetchpriority="high" />
-  </div>
-  <div class="tp-hero__in">
-    <h1 id="tp-h1" class="tp-hero__h">
-      <span class="tp-hero__l1">Держи</span>
-      <span class="tp-hero__l2">темп</span>
-    </h1>
-    <div class="tp-hero__bottom">
-      <div class="tp-hero__copy">
-        <p class="tp-hero__lead">Фитнес-клуб с групповыми тренировками от йоги до HIIT. {schedule.length} занятий в неделю, запись в два касания, первое занятие — пробное.</p>
-        <div class="tp-hero__cta">
-          <a class="tp-btn tp-btn--lime tp-btn--lg" href={url(`${base}#trial`)}>Пробное занятие</a>
-          <a class="tp-btn tp-btn--ghost tp-btn--lg" href={url(`${base}#schedule`)}>Расписание недели</a>
-        </div>
-      </div>
-      <figure class="tp-eq" aria-labelledby="tp-eq-cap">
-        <ul class="tp-eq__bars">
-          {byBpm.map((w, i) => (
-            <li style={`--h:${((w.bpm - 40) / 130).toFixed(3)};--d:${i}`}>
-              <span class="tp-eq__bar" aria-hidden="true"></span>
-              <span class="tp-eq__n">{w.bpm}</span>
-              <span class="tp-eq__l">{w.name}</span>
-            </li>
-          ))}
-        </ul>
-        <figcaption id="tp-eq-cap">Темп плейлиста по направлениям, удары в минуту. Чем выше — тем интенсивнее.</figcaption>
-      </figure>
+<section class="tp-h3" aria-labelledby="tp-h1">
+  <div class="tp-h3__slash" aria-hidden="true"><i></i><i></i><i></i></div>
+  <figure class="tp-h3__ph">
+    <Image src={img['athlete-tank']} alt="Спортсмен в чёрной майке и наушниках в тренажёрном зале" widths={[480, 800, 1100, 1600]}
+      sizes="(min-width: 861px) 44vw, 100vw" loading="eager" fetchpriority="high" />
+  </figure>
+  <div class="tp-h3__text">
+    <p class="tp-h3__k">Фитнес-клуб «Темп» <span aria-hidden="true">///</span></p>
+    <h1 id="tp-h1" class="tp-h3__title"><span>Движение</span> <span>в&nbsp;твоём</span> <em>темпе</em></h1>
+    <p class="tp-h3__lead">Групповые тренировки от йоги до HIIT, силовой зал и тренеры. Первое занятие — пробное.</p>
+    <div class="tp-h3__act">
+      <a class="tp-btn tp-btn--lime tp-btn--lg" href={url(`${base}#plans`)}>Выбрать абонемент <span aria-hidden="true">→</span></a>
+      <a class="tp-btn tp-btn--ghost tp-btn--lg" href={url(`${base}#schedule`)}>Расписание недели</a>
     </div>
   </div>
+  <dl class="tp-h3__facts">
+    <div><dt>{schedule.length}</dt><dd>занятий<br />в неделю</dd></div>
+    <div><dt>{workouts.length}</dt><dd>групповых<br />направлений</dd></div>
+    <div><dt>07–23</dt><dd>ежедневно,<br />без выходных</dd></div>
+  </dl>
 </section>
-<div class="tp-ticker" aria-label="Направления клуба">
-  <div class="tp-ticker__track">
-    {[0, 1].map((k) => (
-      <ul class="tp-ticker__list" aria-hidden={k === 1 ? 'true' : undefined}>
-        {ticker.map((t) => <li>{t}<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 0h6L6 22H0z M18 0h4l-7 22h-4z" fill="currentColor" /></svg></li>)}
-      </ul>
-    ))}
+<ul class="tp-feats" aria-label="Что есть в клубе">
+  {feats.map((f) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.d} /></svg><span>{f.t}</span></li>)}
+</ul>
+<section class="tp-fmt" aria-labelledby="tp-fmt-h">
+  <div class="tp-fmt__head">
+    <p class="tp-h3__k">Направления <span aria-hidden="true">///</span></p>
+    <h2 id="tp-fmt-h" class="tp-fmt__h">Выбери свой формат</h2>
+    <a class="tp-fmt__all" href={url(`${base}#workouts`)}>Все направления <span aria-hidden="true">→</span></a>
   </div>
-</div>
+  <ul class="tp-fmt__list">
+    {formats.map((f) => (
+      <li>
+        <a href={url(`${base}#workouts`)} data-fmt={f.group}>
+          <Image src={img[f.img]} alt={f.alt} widths={[400, 700]} sizes="(max-width: 860px) 80vw, 25vw" loading="lazy" />
+          <span class="tp-fmt__t">{f.title.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</span>
+          <span class="tp-fmt__arr" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<section class="tp-more" aria-labelledby="tp-more-h">
+  <div class="tp-more__txt">
+    <p class="tp-h3__k">О клубе <span aria-hidden="true">///</span></p>
+    <h2 id="tp-more-h">Больше, чем фитнес</h2>
+    <p>Зал, групповые студии и тренеры в одном месте. Тренируйся, восстанавливайся и держи свой темп — расписание подстроится под тебя.</p>
+    <a class="tp-btn tp-btn--ghost" href={url(`${base}#quiz`)}>Подобрать программу <span aria-hidden="true">→</span></a>
+  </div>
+  <figure class="tp-more__ph">
+    <Image src={img['treadmills-dark']} alt="Кардиозона с беговыми дорожками в тёмном зале" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 45vw" loading="lazy" />
+  </figure>
+  <a class="tp-more__plan" href={url(`${base}#plans`)}>
+    <span class="tp-h3__k">Абонементы <span aria-hidden="true">///</span></span>
+    <strong>Выгодные условия</strong>
+    <span class="tp-more__price">от {minPrice} ₽ / мес.</span>
+    <span class="tp-more__arr" aria-hidden="true">→</span>
+  </a>
+</section>

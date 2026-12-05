@@ -10,8 +10,13 @@ import '@fontsource/exo-2/latin-600.css';
 import '@fontsource/exo-2/cyrillic-700.css';
 import '@fontsource/exo-2/latin-700.css';
 import '@fontsource/exo-2/cyrillic-700-italic.css';
+import '@fontsource/exo-2/cyrillic-900-italic.css';
+import '@fontsource/exo-2/latin-900-italic.css';
 import '@fontsource/exo-2/latin-700-italic.css';
 import '../../../styles/fitness.css';
+import { Image } from 'astro:assets';
+import { siteImages } from '../../../utils/images';
+import { url } from '../../../utils/url';
 import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/fitness/Header.astro';
 import Hero from '../../../components/fitness/Hero.astro';
@@ -24,6 +29,7 @@ import Gallery from '../../../components/fitness/Gallery.astro';
 import Trial from '../../../components/fitness/Trial.astro';
 import Faq from '../../../components/fitness/Faq.astro';
 import Footer from '../../../components/fitness/Footer.astro';
+const img = siteImages('fitness');
 ---
 <DemoLayout
   slug="fitness"
@@ -42,6 +48,15 @@ import Footer from '../../../components/fitness/Footer.astro';
     <Trainers />
     <Plans />
     <Gallery />
+    <section class="tp-try" aria-labelledby="tp-try-h">
+      <div class="tp-try__ph" aria-hidden="true"><Image src={img['athlete-back']} alt="" widths={[600, 1000]} sizes="(max-width: 860px) 100vw, 40vw" loading="lazy" /></div>
+      <div class="tp-try__txt">
+        <p class="tp-h3__k">Пробная тренировка <span aria-hidden="true">///</span></p>
+        <h2 id="tp-try-h">Попробуй «Темп»</h2>
+        <p>Первое занятие бесплатно — знакомство с клубом и тренером.</p>
+      </div>
+      <a class="tp-btn tp-btn--lime tp-btn--lg" href={url('demos/fitness/#trial')}>Записаться на пробное <span aria-hidden="true">→</span></a>
+    </section>
     <Trial />
     <Faq />
   </main>
