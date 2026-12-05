@@ -47,7 +47,7 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
         </div>
       </div>
       <div class="ts-hero__photo">
-        <Picture fallbackFormat="webp" src={img['wheel-wrench']} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 100vw, 45vw" formats={['avif', 'webp']} alt="Мастер затягивает болты колеса пневмогайковёртом" loading="eager" fetchpriority="high" />
+        <Picture fallbackFormat="webp" src={img['gloves-tire']} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" formats={['avif', 'webp']} alt="Руки мастера в рабочих перчатках на шине, чёрно-белое фото" loading="eager" fetchpriority="high" />
         <Tread tone="yellow" class="ts-hero__tread" />
         <p class="ts-hero__cap">Фото — иллюстрация</p>
       </div>
@@ -105,6 +105,24 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
         <p class="ts-empty" data-filter-empty hidden>Такой услуги нет в списке. Позвоните — подскажем, сделаем ли её на посту.</p>
         <a class="ts-btn ts-btn--yellow" href={url(calc)}>Собрать свой набор услуг <Icon name="arrow" /></a>
       </div>
+    </section>
+
+    <section class="ts-shop" aria-labelledby="ts-shop-h">
+      <div class="ts-shop__head">
+        <h2 id="ts-shop-h" class="ts-h2">Мастерская</h2>
+        <p>Посты с подъёмниками, балансировка и склад сезонного хранения в каждом филиале. Пока машина на подъёмнике, вы ждёте в тёплой зоне или уезжаете по делам.</p>
+      </div>
+      <ul class="ts-shop__grid">
+        <li class="ts-shop__b">
+          <Picture fallbackFormat="webp" src={img['mechanic-tire']} widths={[600, 1000, 1400]} sizes="(max-width: 700px) 100vw, 60vw" formats={['avif', 'webp']} alt="Мастер в перчатках снимает колесо с автомобиля на подъёмнике" loading="lazy" />
+          <p><b>Снятие, монтаж, балансировка</b>Колёса затягиваем по моменту производителя; грузики на балансировку уже входят в цену из калькулятора.</p>
+        </li>
+        <li class="ts-shop__c">
+          <Picture fallbackFormat="webp" src={img['tire-pile']} widths={[500, 900, 1300]} sizes="(max-width: 700px) 100vw, 30vw" formats={['avif', 'webp']} alt="Стопки шин у стены склада" loading="lazy" />
+          <p><b>Хранение</b>Комплект маркируем и храним до следующего сезона.</p>
+        </li>
+      </ul>
+      <p class="ts-shop__note">Иллюстрации — стоковые фотографии, не снимки мастерских «Протектора».</p>
     </section>
 
     <section class="ts-sec ts-sec--branches" id="branches" aria-labelledby="ts-br-h">

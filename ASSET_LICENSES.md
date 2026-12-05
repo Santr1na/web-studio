@@ -49,6 +49,9 @@
 | `src/assets/tire-service/bmw-parking.webp` | https://images.unsplash.com/photo-1541443131876-44b03de101c5 | 1920×1280 |
 | `src/assets/tire-service/cars-row.webp` | https://images.unsplash.com/photo-1565043666747-69f6646db940 | 1920×1440 |
 | `src/assets/tire-service/bmw-road.webp` | https://images.unsplash.com/photo-1555215695-3004980ad54e | 1920×1280 |
+| `src/assets/tire-service/mechanic-tire.webp` | https://images.unsplash.com/photo-1645445522156-9ac06bc7a767 | 1920×1280 |
+| `src/assets/tire-service/gloves-tire.webp` | https://images.unsplash.com/photo-1664263763412-e22fb3c8af93 | 1280×1920 |
+| `src/assets/tire-service/tire-pile.webp` | https://images.unsplash.com/photo-1645420526410-66448b1ee37c | 1920×1280 |
 
 ### auto-service
 

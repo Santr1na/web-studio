@@ -1,6 +1,10 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Prices from '../../components/portfolio/Prices.astro';
+import Inquiry from '../../components/portfolio/Inquiry.astro';
+import ContactLinks from '../../components/portfolio/ContactLinks.astro';
 import { services, process } from '../../data/portfolio';
+import { included, afterLaunch } from '../../data/pricing';
 import { projects } from '../../data/projects';
 import { url } from '../../utils/url';
 const examples: Record<string, string[]> = {
@@ -10,17 +14,38 @@ const examples: Record<string, string[]> = {
   'Адаптивная вёрстка': ['fitness', 'restaurant'],
 };
 ---
-<PortfolioLayout title="Услуги" description="Разработка сайтов, редизайн, калькуляторы, онлайн-запись, каталоги, Telegram-боты и поддержка." current="services">
-  <section class="pf-hero" aria-labelledby="t">
+<PortfolioLayout title="Услуги и цены" description="Разработка сайтов от 15 000 ₽: лендинги, корпоративные сайты, каталоги, калькуляторы, онлайн-запись, Telegram-боты, поддержка от 2 000 ₽ в месяц." current="services">
+  <section class="pf-hero" aria-labelledby="prices-title">
+    <div class="pf-wrap">
+      <Prices level="h1" title="Услуги и цены" lede="Сайты для малого и среднего бизнеса. Ниже — ориентиры по стоимости; точную сумму и срок называю после разговора о задаче и фиксирую до начала работ." />
+      <div class="pf-hero__contact" style="margin-top: 40px">
+        <ContactLinks variant="buttons" message={{ subject: 'Стоимость сайта', body: 'Здравствуйте! Хочу узнать стоимость сайта для своего бизнеса.' }} />
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-section pf-section--ink" aria-labelledby="included-title">
     <div class="pf-wrap">
       <div class="pf-section__head">
-        <h1 id="t" class="pf-display">Услуги</h1>
-        <p class="pf-lede">Сайты для малого и среднего бизнеса. Стоимость и сроки зависят от задачи — их называю после разговора, а не по прайсу «от».</p>
+        <h2 id="included-title" class="pf-h2">Что входит в разработку</h2>
+        <p class="pf-lede">В любой сайт, от лендинга до каталога. Дополнительные функции — калькуляторы, запись, интеграции — оцениваются отдельно.</p>
+      </div>
+      <ul class="pf-included__list">
+        {included.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="services-title">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="services-title" class="pf-h2">Чем могу помочь</h2>
+        <p class="pf-lede">Обещаю только то, что действительно можно сделать. Где нужен сервер или сторонний сервис — говорю об этом заранее.</p>
       </div>
       <div class="pf-services">
         {services.map((s) => (
           <div class="pf-service">
-            <h2>{s.title}</h2>
+            <h3>{s.title}</h3>
             <p>{s.text}{s.note && <small>{s.note}</small>}
               {examples[s.title] && <small>Пример: {examples[s.title].map((slug, i) => { const p = projects.find((x) => x.slug === slug)!; return <>{i > 0 && ', '}<a class="pf-link" href={url(`demos/${slug}/`)}>{p.name}</a></>; })}</small>}
             </p>
@@ -29,20 +54,32 @@ const examples: Record<string, string[]> = {
       </div>
     </div>
   </section>
-  <section class="pf-section pf-section--ink" aria-labelledby="limits">
-    <div class="pf-wrap pf-about">
-      <h2 id="limits" class="pf-h2">Что важно знать заранее</h2>
-      <div class="pf-about__text">
-        <p>Статический сайт быстрый, надёжный и дешёвый в содержании. Но сам по себе он не принимает заявки и платежи: для этого нужен почтовый сервис, CRM, сервис онлайн-записи или собственный сервер.</p>
-        <p>Демо в портфолио показывают интерфейс целиком — от выбора услуги до подтверждения. В рабочем проекте последний шаг подключается к тому инструменту, которым вы уже пользуетесь.</p>
+
+  <section class="pf-section" aria-labelledby="after-title">
+    <div class="pf-wrap">
+      <div class="pf-section__head">
+        <h2 id="after-title" class="pf-h2">После запуска</h2>
+        <p class="pf-lede">Сайт не заканчивается на публикации. Его можно поддерживать, развивать по частям и связывать с другими инструментами бизнеса.</p>
+      </div>
+      <ul class="pf-included__list pf-included__list--3">
+        {afterLaunch.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
+      </ul>
+      <div class="pf-about" style="margin-top: clamp(48px, 6vw, 88px)">
+        <h3 class="pf-h3">Что важно знать заранее</h3>
+        <div class="pf-about__text">
+          <p>Статический сайт быстрый, надёжный и дешёвый в содержании. Но сам по себе он не принимает заявки и платежи: для этого нужен почтовый сервис, CRM, сервис онлайн-записи или собственный сервер.</p>
+          <p>Демо в портфолио показывают интерфейс целиком — от выбора услуги до подтверждения. В рабочем проекте последний шаг подключается к тому инструменту, которым вы уже пользуетесь.</p>
+        </div>
       </div>
     </div>
   </section>
+
   <section class="pf-section" aria-labelledby="process-title">
     <div class="pf-wrap">
-      <div class="pf-section__head"><h2 id="process-title" class="pf-h2">Этапы</h2><p class="pf-lede">От задачи до запуска.</p></div>
+      <div class="pf-section__head"><h2 id="process-title" class="pf-h2">Как проходит сотрудничество</h2><p class="pf-lede">Семь шагов от первого сообщения до запуска. На каждом этапе вы видите результат и можете его поправить.</p></div>
       <ol class="pf-steps">{process.map((s) => <li class="pf-step"><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     </div>
   </section>
-  <section class="pf-cta" aria-labelledby="cta"><div class="pf-wrap pf-cta__in"><h2 id="cta" class="pf-display">Расскажите о задаче</h2><a class="pf-btn" href={url('contact/')}>Составить бриф</a></div></section>
+
+  <Inquiry title="Узнать стоимость" lede="Опишите бизнес и задачу в двух словах — отвечу, что можно сделать, за какой срок и сколько это будет стоить." />
 </PortfolioLayout>

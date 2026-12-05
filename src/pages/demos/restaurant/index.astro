@@ -27,7 +27,9 @@ import TagMark from '../../../components/restaurant/TagMark.astro';
 import { siteImages } from '../../../utils/images';
 import { url } from '../../../utils/url';
 import { info, categories, dishes, tags, type TagKey } from '../../../data/restaurant';
+import { money } from '../../../utils/format';
 const img = siteImages('restaurant');
+const plates = ['ribs', 'stew', 'steak-frites', 'panna'].map((id) => dishes.find((d) => d.id === id)!).filter((d) => d && d.image);
 const featured = categories
   .map((c) => ({ ...c, items: dishes.filter((d) => d.cat === c.id && d.featured) }))
   .filter((c) => c.items.length);
@@ -56,12 +58,35 @@ const featured = categories
         <div class="zl-hero__lede">
           <p class="zl-folio"><span>стр. 01</span> Зимний выпуск</p>
           <p class="zl-hero__intro">Всё, что попадает на тарелку, сначала побывало на огне: в печи, на решётке или прямо в углях.</p>
+          <p class="zl-hero__sub">Ресторан на Кузнечной: обеды, ужины, гастрономические вечера и банкеты. Стол бронируется онлайн — без звонка.</p>
           <div class="zl-hero__actions">
             <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')}>Забронировать стол</a>
             <a class="zl-link" href={url('demos/restaurant/menu/')}>Открыть меню</a>
           </div>
         </div>
         <h1 id="zl-h1" class="zl-hero__word"><span class="zl-hero__word-in" aria-hidden="true">Зола<i>.</i></span><span class="zl-sr">Зола — ресторан кухни открытого огня</span></h1>
+      </div>
+    </section>
+
+    <!-- стр. 02 — Подача -->
+    <section class="zl-plates zl-dark" aria-labelledby="plates-h">
+      <div class="zl-wrap">
+        <div class="zl-plates__head">
+          <p class="zl-folio"><span>стр. 02</span> Подача</p>
+          <h2 id="plates-h" class="zl-h2">С&nbsp;огня — на&nbsp;стол</h2>
+        </div>
+        <ul class="zl-plates__list">
+          {plates.map((d, i) => (
+            <li class:list={['zl-plate', i === 0 && 'zl-plate--lead']}>
+              <button type="button" data-dish={d.id} aria-haspopup="dialog">
+                <span class="zl-plate__img"><Image src={img[d.image!]} widths={i === 0 ? [480, 800, 1200] : [360, 600, 900]} sizes={i === 0 ? '(max-width: 760px) 100vw, 42vw' : '(max-width: 760px) 50vw, 19vw'} alt={d.name} loading="lazy" /></span>
+                <span class="zl-plate__name">{d.name}</span>
+                <span class="zl-plate__meta">{d.desc}. <b>{money(d.price)}</b></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="zl-plates__note">Нажмите на блюдо, чтобы увидеть состав и аллергены. Фото — иллюстрации, цены демонстрационные.</p>
       </div>
     </section>
 

@@ -1,0 +1,43 @@
+---
+/** Ориентировочные цены из src/data/pricing.ts: прейскурант по группам, у строки — пример среди демо. */
+import { prices, priceGroups, priceNote, type Price } from '../../data/pricing';
+import { projects } from '../../data/projects';
+import { url } from '../../utils/url';
+interface Props { id?: string; title?: string; level?: 'h1' | 'h2'; lede?: string }
+const { id = 'prices', title = 'Сколько стоит', level = 'h2', lede = 'Ориентиры, чтобы понять порядок цифр до разговора. Точную сумму и срок называю после обсуждения задачи — и фиксирую до начала работ.' } = Astro.props;
+const groups = Object.keys(priceGroups) as Price['group'][];
+const fmt = (n: number) => n.toLocaleString('ru-RU').replace(/\s/g, '\u00a0');
+const H = level;
+const G = level === 'h1' ? 'h2' : 'h3';
+const I = level === 'h1' ? 'h3' : 'h4';
+---
+<div class="pf-prices" id={id}>
+  <div class="pf-section__head">
+    <H class={level === 'h1' ? 'pf-display' : 'pf-h2'} id={`${id}-title`}>{title}</H>
+    <p class="pf-lede">{lede}</p>
+  </div>
+  {groups.map((g) => (
+    <div class="pf-prices__group">
+      <G class="pf-prices__gname">{priceGroups[g]}</G>
+      <ul class="pf-prices__list">
+        {prices.filter((p) => p.group === g).map((p) => {
+          const ex = p.example ? projects.find((x) => x.slug === p.example) : undefined;
+          return (
+            <li class="pf-price" data-price={p.id}>
+              <div class="pf-price__what">
+                <I class="pf-price__title">{p.title}</I>
+                <p>{p.text}{ex && <> <span class="pf-price__ex">Пример — <a href={url(`demos/${ex.slug}/`)}>{ex.name}</a></span></>}</p>
+              </div>
+              <p class="pf-price__sum">
+                {p.from === null
+                  ? <span class="pf-price__ind">Индивидуальная оценка</span>
+                  : <><small>от</small> {fmt(p.from)}<span class="pf-price__cur">&#8239;₽</span>{p.per && <small class="pf-price__per">{p.per}</small>}</>}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+  <p class="pf-prices__note">{priceNote}</p>
+</div>

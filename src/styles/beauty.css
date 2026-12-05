@@ -86,7 +86,7 @@ html:has(body.site-beauty) { scroll-behavior: smooth; scroll-padding-top: 84px; 
 /* ── Вертикальные подписи ── */
 .site-beauty .ob-vcap {
   position: absolute; top: 0; right: -26px; writing-mode: vertical-rl;
-  font: 500 10.5px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute); white-space: nowrap;
+  font: 500 11.5px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute); white-space: nowrap;
 }
 
 /* ── Обложка ── */
@@ -96,7 +96,7 @@ html:has(body.site-beauty) { scroll-behavior: smooth; scroll-padding-top: 84px; 
 }
 .site-beauty .ob-cover__kicker { grid-column: 1 / 6; grid-row: 1; display: flex; flex-direction: column; gap: 4px; font: 500 12px/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
 .site-beauty .ob-cover__since { font: italic 400 16px/1.4 var(--serif); letter-spacing: 0; text-transform: none; color: var(--mute); }
-.site-beauty .ob-cover__h1 { grid-column: 1 / 11; grid-row: 2; position: relative; z-index: 2; margin-top: clamp(16px, 3vw, 44px); font-size: clamp(3.6rem, 10.2vw, 10.4rem); line-height: 0.86; letter-spacing: -0.035em; pointer-events: none; color: var(--ink); mix-blend-mode: multiply; }
+.site-beauty .ob-cover__h1 { grid-column: 1 / 11; grid-row: 2; position: relative; z-index: 2; margin-top: clamp(16px, 3vw, 44px); font-size: clamp(3.6rem, 10.2vw, 10.4rem); line-height: 0.86; letter-spacing: -0.035em; pointer-events: none; color: var(--ink); -webkit-text-stroke: 0.07em var(--bone); paint-order: stroke fill; }
 .site-beauty .ob-cover__h1 span { display: block; }
 .site-beauty .ob-cover__l2 { padding-left: 1.1em; font-style: italic; }
 .site-beauty .ob-cover__main { grid-column: 6 / 10; grid-row: 1 / 5; position: relative; align-self: start; }
@@ -163,7 +163,7 @@ html:has(body.site-beauty) { scroll-behavior: smooth; scroll-padding-top: 84px; 
 .site-beauty .ob-masters.is-filtered .ob-master { transform: none; }
 .site-beauty .ob-master__mono { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: 22px; overflow: hidden; }
 .site-beauty .ob-master__mono span { font: italic 400 clamp(5rem, 9vw, 8.5rem)/1 var(--serif); letter-spacing: -0.04em; }
-.site-beauty .ob-master__mono small { position: absolute; left: 14px; bottom: 14px; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
+.site-beauty .ob-master__mono small { position: absolute; left: 14px; bottom: 14px; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; }
 .site-beauty .ob-master--oxblood .ob-master__mono { background: var(--ox); color: var(--bone); }
 .site-beauty .ob-master--ochre .ob-master__mono { background: var(--ochre); color: var(--ink); }
 .site-beauty .ob-master--sand .ob-master__mono { background: var(--sand); color: var(--ox); }
@@ -367,7 +367,7 @@ html:has(body.site-beauty) { scroll-behavior: smooth; scroll-padding-top: 84px; 
   .site-beauty .ob-cover__detail { grid-column: 1 / 4; grid-row: 4; margin: -70px 0 0; position: relative; z-index: 2; border: 8px solid var(--bone); border-left: 0; }
   .site-beauty .ob-cover__detail figcaption { display: none; }
   .site-beauty .ob-cover__text { grid-column: 1 / -1; grid-row: 5; margin-top: 28px; }
-  .site-beauty .ob-cover__main .ob-vcap { right: -15px; font-size: 9.5px; letter-spacing: 0.14em; }
+  .site-beauty .ob-cover__main .ob-vcap { right: -15px; font-size: 11px; letter-spacing: 0.12em; }
   .site-beauty .ob-toc { grid-column: 1 / -1; grid-row: 6; grid-template-columns: 1fr; gap: 12px; }
   .site-beauty .ob-toc ol { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
   .site-beauty .ob-toc li { flex: none; }
@@ -417,7 +417,7 @@ html:has(body.site-beauty) { scroll-behavior: smooth; scroll-padding-top: 84px; 
   .site-beauty .ob-master .ob-btn { grid-column: 1 / -1; margin-top: 14px; width: 100%; }
   .site-beauty .ob-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .site-beauty .ob-steps button { flex-direction: column; gap: 6px; padding: 14px 0 12px; }
-  .site-beauty .ob-steps__t { font-size: 9.5px; letter-spacing: 0.08em; }
+  .site-beauty .ob-steps__t { font-size: 11px; letter-spacing: 0.04em; }
   .site-beauty .ob-svc-list { max-height: none; overflow: visible; padding-right: 0; }
   .site-beauty .ob-opt { grid-template-columns: 1fr; }
   .site-beauty .ob-opt__m { white-space: normal; }

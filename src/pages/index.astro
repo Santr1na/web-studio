@@ -2,8 +2,11 @@
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ProjectShot from '../components/portfolio/ProjectShot.astro';
 import { projects, categories } from '../data/projects';
-import { services, process } from '../data/portfolio';
-import { studio } from '../data/site';
+import { process } from '../data/portfolio';
+import { included } from '../data/pricing';
+import { studio, generalMessage } from '../data/site';
+import ContactLinks from '../components/portfolio/ContactLinks.astro';
+import Prices from '../components/portfolio/Prices.astro';
 import { url } from '../utils/url';
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
@@ -14,10 +17,14 @@ const rest = projects.filter((p) => !p.featured);
       <div>
         <h1 id="hero-title" class="pf-display">Сайты, через которые записываются</h1>
         <p class="pf-lede">
-          Я {studio.author}, независимый веб-разработчик. Проектирую и делаю сайты для автосервисов, ресторанов,
-          салонов, клиник и строительных компаний: с онлайн-записью, калькуляторами стоимости и мобильной версией,
-          которой удобно пользоваться одной рукой.
+          Я {studio.author}, независимый веб-разработчик. Делаю сайты для автосервисов, ресторанов, салонов, клиник
+          и строительных компаний: с онлайн-записью, калькуляторами стоимости и мобильной версией, которой удобно
+          пользоваться одной рукой. Лендинг — от&nbsp;15&nbsp;000&nbsp;₽.
         </p>
+        <div class="pf-hero__contact">
+          <ContactLinks variant="buttons" message={generalMessage} class="pf-contact--hero" />
+          <a class="pf-link" href="#prices">Цены и что входит</a>
+        </div>
         <p class="pf-meta pf-index-label" id="index-label">Восемь демонстрационных сайтов. <span class="pf-hint-hover">Наведите на название, чтобы увидеть сайт; нажмите, чтобы узнать, как он устроен.</span><span class="pf-hint-touch">Нажмите на проект, чтобы узнать, как он устроен.</span></p>
         <ul class="pf-index" aria-labelledby="index-label" data-index>
           {projects.map((p, i) => (
@@ -97,16 +104,18 @@ const rest = projects.filter((p) => !p.featured);
     </div>
   </section>
 
-  <section class="pf-section pf-section--ink" aria-labelledby="services-title">
+  <section class="pf-section pf-section--ink" aria-labelledby="prices-title">
     <div class="pf-wrap">
-      <div class="pf-section__head">
-        <h2 id="services-title" class="pf-h2">Чем могу помочь</h2>
-        <p class="pf-lede">Обещаю только то, что действительно можно сделать. Где нужен сервер или сторонний сервис — говорю об этом заранее.</p>
-      </div>
-      <div class="pf-services">
-        {services.map((s) => (
-          <div class="pf-service"><h3>{s.title}</h3><p>{s.text}{s.note && <small>{s.note}</small>}</p></div>
-        ))}
+      <Prices />
+      <div class="pf-included">
+        <h3 class="pf-h3">Что входит в разработку сайта</h3>
+        <ul class="pf-included__list">
+          {included.map((i) => <li><h4>{i.title}</h4><p>{i.text}</p></li>)}
+        </ul>
+        <div class="pf-actions">
+          <a class="pf-btn pf-btn--light" href={url('contact/')}>Узнать стоимость вашего проекта</a>
+          <a class="pf-link" href={url('services/')}>Все услуги и поддержка</a>
+        </div>
       </div>
     </div>
   </section>
@@ -137,7 +146,11 @@ const rest = projects.filter((p) => !p.featured);
   <section class="pf-cta" aria-labelledby="cta-title">
     <div class="pf-wrap pf-cta__in">
       <h2 id="cta-title" class="pf-display">Нужен такой сайт для вашего бизнеса?</h2>
-      <a class="pf-btn" href={url('contact/')}>Обсудить проект</a>
+      <div class="pf-cta__side">
+        <p>Напишите, чем занимается ваш бизнес и что должно происходить на сайте. Отвечу, как это можно сделать, за какой срок и сколько это будет стоить.</p>
+        <ContactLinks variant="buttons" message={generalMessage} class="pf-contact--onblue" />
+        <a class="pf-link" href={url('contact/')}>Или соберите бриф за минуту</a>
+      </div>
     </div>
   </section>
 </PortfolioLayout>

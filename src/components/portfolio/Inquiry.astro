@@ -1,0 +1,45 @@
+---
+/**
+ * Блок «Обсудить похожий сайт»: готовый текст сообщения (можно поправить), копирование и три канала связи.
+ * Ничего не отправляет сам — только открывает Telegram, ВКонтакте или почтовую программу.
+ */
+import ContactLinks from './ContactLinks.astro';
+import Icon from '../shared/Icon.astro';
+import { projectMessage, generalMessage } from '../../data/site';
+interface Props { project?: { name: string; of: string; slug: string }; title?: string; lede?: string; id?: string }
+const { project, title = project ? 'Хочу похожий сайт' : 'Обсудить проект', lede, id = 'inquiry' } = Astro.props;
+const msg = project ? projectMessage(project) : generalMessage;
+const textId = `${id}-text`;
+---
+<section class="pf-inquiry" id={id} aria-labelledby={`${id}-title`} data-inquiry data-subject={msg.subject}>
+  <div class="pf-wrap pf-inquiry__in">
+    <div class="pf-inquiry__head">
+      <h2 class="pf-h2" id={`${id}-title`}>{title}</h2>
+      <p class="pf-lede">{lede ?? (project
+        ? `Сделаю сайт с такими же возможностями под ваш бизнес — со своим названием, фирменным стилем, ценами и фотографиями. Напишите удобным способом: текст ниже уже готов.`
+        : 'Расскажите в двух словах о бизнесе и задаче — отвечу, что можно сделать, за какой срок и сколько это будет стоить.')}</p>
+    </div>
+    <div class="pf-inquiry__box">
+      <label class="pf-inquiry__label" for={textId}>Текст сообщения — можно поправить</label>
+      <textarea id={textId} rows="4" data-inquiry-text>{msg.body}</textarea>
+      <div class="pf-inquiry__copy">
+        <button class="pf-copy" type="button" data-copy={textId}><Icon name="copy" size={16} />Скопировать текст</button>
+        <p class="pf-inquiry__status" data-copy-status role="status"></p>
+      </div>
+      <ContactLinks variant="buttons" message={msg} />
+      <p class="pf-inquiry__note">Ничего не отправляется автоматически. В письмо текст подставится сам; в Telegram — если приложение это поддерживает, иначе вставьте скопированный текст. ВКонтакте откроется страница для сообщения.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import { initCopyButtons } from '../../scripts/copy';
+  import { contactHref } from '../../scripts/contact-href';
+  initCopyButtons();
+  // Правка текста сразу попадает в ссылки Telegram и почты
+  document.querySelectorAll<HTMLElement>('[data-inquiry]').forEach((root) => {
+    const ta = root.querySelector<HTMLTextAreaElement>('[data-inquiry-text]')!;
+    const subject = root.dataset.subject || '';
+    const sync = () => root.querySelectorAll<HTMLAnchorElement>('a[data-channel]').forEach((a) => (a.href = contactHref(a.href, a.dataset.channel!, ta.value, subject)));
+    ta.addEventListener('input', sync);
+  });
+</script>

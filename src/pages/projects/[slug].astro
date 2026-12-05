@@ -4,6 +4,7 @@ import ProjectShot from '../../components/portfolio/ProjectShot.astro';
 import { projects, categories, nextProject, type Project } from '../../data/projects';
 import { screen } from '../../utils/images';
 import { url } from '../../utils/url';
+import Inquiry from '../../components/portfolio/Inquiry.astro';
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
@@ -21,7 +22,7 @@ const hasFull = Boolean(screen(p.slug, 'full'));
     </div>
     <div class="pf-actions">
       <a class="pf-btn" href={url(`demos/${p.slug}/`)}>Открыть сайт</a>
-      <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы</a>
+      <a class="pf-btn pf-btn--ghost" href="#inquiry">Хочу похожий сайт</a>
     </div>
   </header>
   <div class="pf-wrap"><a class="pf-case-hero" href={url(`demos/${p.slug}/`)} style="display:block" aria-label={`Открыть сайт ${p.name}`}><ProjectShot slug={p.slug} eager sizes="100vw" widths={[800, 1200, 1600, 2400]} /></a></div>
@@ -72,6 +73,8 @@ const hasFull = Boolean(screen(p.slug, 'full'));
       </div>
     </div>
   </section>
+
+  <Inquiry project={p} />
 
   <div class="pf-wrap">
     <a class="pf-next" href={url(`projects/${next.slug}/`)}>

@@ -82,7 +82,8 @@ for (const t of targets) {
         { path: `src/assets/screens/${t.slug}-mobile-full.jpg`, full: true, q: 74 },
       ], true);
     }
-    await shoot(browser, url, { width: 1200, height: 630 }, false, [{ path: `public/og/${t.slug}.jpg`, q: 82 }], true);
+    // обложка портфолио рисуется отдельно: node scripts/og-cover.mjs
+    if (isDemo) await shoot(browser, url, { width: 1200, height: 630 }, false, [{ path: `public/og/${t.slug}.jpg`, q: 82 }], true);
   }
   report.push({ page: t.slug, overflowDesktop: d.overflow, overflowMobile: m.overflow, errors: [...d.errors, ...m.errors] });
   console.log(`✓ ${t.slug}  overflow ${d.overflow}/${m.overflow}  errors ${d.errors.length + m.errors.length}`);

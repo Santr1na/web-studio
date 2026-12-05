@@ -43,6 +43,7 @@ const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !
       </div>
       <div class="dn-hero__tool">
         <Arch />
+        <p class="dn-hero__disc">Схема помогает выбрать врача и примерно оценить первый приём. Она не заменяет осмотр и медицинскую диагностику.</p>
       </div>
     </section>
 
@@ -127,12 +128,44 @@ const primaryDir = (d: (typeof doctors)[number]) => d.directions.find((x) => x !
               <h3 class="dn-doc__name">{d.name}</h3>
               <p class="dn-doc__role">{d.role}</p>
               <p class="dn-doc__approach">{d.approach}</p>
+              <p class="dn-doc__days"><span>Принимает</span> {d.days.map((n) => ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][n]).join(', ')}</p>
               <p class="dn-doc__sub">С чем приходят</p>
               <ul class="dn-doc__focus">{d.focus.map((f) => <li>{f}</li>)}</ul>
               <button type="button" class="dn-btn dn-btn--pine" data-book-doc={d.id} data-book-dir={primaryDir(d)}>Записаться к врачу</button>
             </div>
           </div>
         ))}
+      </div>
+    </section>
+
+    <section class="dn-sec dn-clinic" id="clinic" aria-labelledby="dn-clinic-h">
+      <div class="dn-sec__head">
+        <h2 id="dn-clinic-h" class="dn-h2">Клиника</h2>
+        <p class="dn-lead">Четыре кабинета с дневным светом в тихом переулке. Здесь нет очереди в коридоре: следующий пациент приходит, когда кабинет готов.</p>
+      </div>
+      <div class="dn-clinic__grid">
+        <figure class="dn-clinic__a">
+          <Picture fallbackFormat="webp" src={img['cabinet-garden']} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 58vw" formats={['avif', 'webp']} alt="Светлый кабинет с панорамным окном, кресло и монитор у стены" loading="lazy" />
+          <figcaption class="dn-cap">Кабинет терапевта. Иллюстрация</figcaption>
+        </figure>
+        <figure class="dn-clinic__b">
+          <Picture fallbackFormat="webp" src={img['loupe']} widths={[400, 700, 1000]} sizes="(max-width: 900px) 50vw, 26vw" formats={['avif', 'webp']} alt="Врач в бинокулярных лупах и маске работает с пациентом" loading="lazy" />
+          <figcaption class="dn-cap">Лечение под увеличением. Иллюстрация</figcaption>
+        </figure>
+        <figure class="dn-clinic__c">
+          <Picture fallbackFormat="webp" src={img['chair-orange']} widths={[400, 700, 1000]} sizes="(max-width: 900px) 50vw, 26vw" formats={['avif', 'webp']} alt="Стоматологическое кресло в кабинете с белой мебелью" loading="lazy" />
+          <figcaption class="dn-cap">Кабинет хирурга. Иллюстрация</figcaption>
+        </figure>
+        <div class="dn-clinic__rules">
+          <h3>Правила, которые мы соблюдаем</h3>
+          <ol>
+            <li><b>Цена — до лечения.</b> План с суммой вы получаете письменно и забираете домой.</li>
+            <li><b>Без сюрпризов в счёте.</b> Если в процессе понадобится что-то ещё, врач остановится и спросит.</li>
+            <li><b>Стерильность на виду.</b> Пакет с инструментами вскрывают при вас.</li>
+            <li><b>Снимки — ваши.</b> Отдаём копии, чтобы вы могли показать их другому врачу.</li>
+          </ol>
+          <p class="dn-clinic__fine">Клиника вымышленная: правила показывают, как сайт может объяснить подход реальной клиники.</p>
+        </div>
       </div>
     </section>
 

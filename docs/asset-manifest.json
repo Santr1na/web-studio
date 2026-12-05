@@ -1042,5 +1042,35 @@
   "w": 1920,
   "h": 1280,
   "kb": 123
+ },
+ {
+  "site": "tire-service",
+  "file": "src/assets/tire-service/mechanic-tire.webp",
+  "source": "https://images.unsplash.com/photo-1645445522156-9ac06bc7a767",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1920,
+  "h": 1280,
+  "kb": 312,
+  "author": "Jimmy Nilsson Masth"
+ },
+ {
+  "site": "tire-service",
+  "file": "src/assets/tire-service/gloves-tire.webp",
+  "source": "https://images.unsplash.com/photo-1664263763412-e22fb3c8af93",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1280,
+  "h": 1920,
+  "kb": 220,
+  "author": "Jimmy Nilsson Masth"
+ },
+ {
+  "site": "tire-service",
+  "file": "src/assets/tire-service/tire-pile.webp",
+  "source": "https://images.unsplash.com/photo-1645420526410-66448b1ee37c",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1920,
+  "h": 1280,
+  "kb": 326,
+  "author": "Markus Winkler"
  }
 ]

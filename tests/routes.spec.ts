@@ -9,7 +9,7 @@ test.describe('маршруты и ссылки', () => {
       const res = await page.goto(`demos/${p.slug}/`);
       expect(res?.status(), p.slug).toBe(200);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-      await expect(page.locator('.ws-demobar__tag-long')).toHaveText('Демонстрационный проект');
+      await expect(page.locator('.ws-demobar__tag .ws-demobar__long')).toHaveText('Демонстрационный проект');
       expect(await page.evaluate(() => document.querySelectorAll('h1').length)).toBe(1);
       // возврат в портфолио
       const back = page.getByTestId('back-to-portfolio');

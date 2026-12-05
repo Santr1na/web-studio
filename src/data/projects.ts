@@ -19,6 +19,8 @@ export interface Project {
   /** Вымышленное название компании */
   name: string;
   niche: string;
+  /** Как назвать проект в сообщении разработчику: «…демонстрационный сайт <of>» */
+  of: string;
   category: CategoryKey;
   /** Одна фраза для карточки */
   summary: string;
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     slug: 'detailing',
     name: 'Lumen Garage',
     niche: 'Детейлинг и защита кузова',
+    of: 'студии детейлинга Lumen Garage',
     category: 'auto',
     featured: true,
     summary: 'Премиальная студия детейлинга: свет на лаке, расчёт стоимости по классу автомобиля и запись в пару касаний.',
@@ -65,6 +68,7 @@ export const projects: Project[] = [
     slug: 'tire-service',
     name: 'Протектор',
     niche: 'Сеть шиномонтажей',
+    of: 'сети шиномонтажей «Протектор»',
     category: 'auto',
     featured: true,
     summary: 'Сеть шиномонтажей с картой филиалов, калькулятором по диаметру колёс и записью на свободное время.',
@@ -91,6 +95,7 @@ export const projects: Project[] = [
     slug: 'auto-service',
     name: 'Кардан',
     niche: 'Технический центр',
+    of: 'автосервиса «Кардан»',
     category: 'auto',
     featured: true,
     summary: 'Автосервис с поиском по услугам, интерактивным прайсом, сметой и заявкой на ремонт, удобный с телефона.',
@@ -117,6 +122,7 @@ export const projects: Project[] = [
     slug: 'restaurant',
     name: 'Зола',
     niche: 'Ресторан открытого огня',
+    of: 'ресторана «Зола»',
     category: 'food',
     featured: true,
     summary: 'Ресторан открытого огня: журнальная вёрстка, меню с поиском, события, банкеты и бронирование стола.',
@@ -143,6 +149,7 @@ export const projects: Project[] = [
     slug: 'beauty',
     name: 'Охра',
     niche: 'Салон красоты',
+    of: 'салона красоты «Охра»',
     category: 'beauty',
     featured: true,
     summary: 'Салон красоты в эстетике модного журнала: мастера, прайс и пошаговая запись к выбранному специалисту.',
@@ -168,6 +175,7 @@ export const projects: Project[] = [
     slug: 'dental',
     name: 'Тридцать два',
     niche: 'Стоматологическая клиника',
+    of: 'стоматологической клиники «Тридцать два»',
     category: 'beauty',
     summary: 'Спокойная стоматология без голубых градиентов: интерактивная схема зубов, прайс с фильтрами и запись к врачу.',
     concept:
@@ -192,6 +200,7 @@ export const projects: Project[] = [
     slug: 'construction',
     name: 'Рельеф',
     niche: 'Архитектура и строительство домов',
+    of: 'архитектурно-строительного бюро «Рельеф»',
     category: 'construction',
     summary: 'Архитектурное бюро частных домов: каталог проектов с фильтрами, планировки и калькулятор бюджета.',
     concept:
@@ -217,6 +226,7 @@ export const projects: Project[] = [
     slug: 'fitness',
     name: 'Темп',
     niche: 'Фитнес-клуб',
+    of: 'фитнес-клуба «Темп»',
     category: 'sport',
     summary: 'Фитнес-клуб с интерактивным расписанием, записью с подсчётом свободных мест, подбором программы и сравнением абонементов.',
     concept:

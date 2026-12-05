@@ -12,6 +12,8 @@ import '@fontsource/onest/latin-600.css';
 import '../styles/portfolio.css';
 import BaseHead from '../components/shared/BaseHead.astro';
 import { studio } from '../data/site';
+import ContactLinks from '../components/portfolio/ContactLinks.astro';
+import Icon from '../components/shared/Icon.astro';
 import { projects, categories } from '../data/projects';
 import { url } from '../utils/url';
 
@@ -54,6 +56,10 @@ const year = new Date().getFullYear();
             {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
           </ul>
         </nav>
+        <div class="pf-header__contact">
+          <ContactLinks variant="icons" />
+          <a class="pf-btn pf-btn--sm" href={url('contact/')}>Обсудить проект</a>
+        </div>
         <button class="pf-burger" type="button" data-nav-toggle aria-controls="pf-menu" aria-expanded="false">
           <span class="pf-burger__lines" aria-hidden="true"></span><span class="pf-visually-hidden">Меню</span>
         </button>
@@ -65,7 +71,10 @@ const year = new Date().getFullYear();
             {nav.map((n) => <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>)}
           </ul>
         </nav>
-        <p class="pf-menu__note">Восемь демонстрационных сайтов для разных отраслей — все работают и открываются по ссылке.</p>
+        <div class="pf-menu__contact">
+          <p class="pf-menu__note">Написать напрямую:</p>
+          <ContactLinks variant="buttons" />
+        </div>
       </div>
     </header>
 
@@ -94,12 +103,11 @@ const year = new Date().getFullYear();
         </nav>
         <div>
           <p class="pf-footer__h">Связь</p>
-          <ul>
-            {studio.contacts.email && <li><a href={`mailto:${studio.contacts.email}`}>{studio.contacts.email}</a></li>}
-            {studio.contacts.telegram && <li><a href={`https://t.me/${studio.contacts.telegram}`} rel="noopener">Telegram</a></li>}
-            {studio.contacts.phone && <li><a href={`tel:${studio.contacts.phone.replace(/[^\d+]/g, '')}`}>{studio.contacts.phone}</a></li>}
-            {studio.contacts.github && <li><a href={studio.contacts.github} rel="noopener">GitHub</a></li>}
-            <li><a href={url('contact/')}>Обсудить проект</a></li>
+          <ContactLinks variant="list" />
+          <ul class="pf-footer__extra">
+            {studio.contacts.github && <li><a class="pf-contact__a" href={studio.contacts.github} target="_blank" rel="noopener"><Icon name="github" size={19} /><span>GitHub</span></a></li>}
+            <li><a href={url('contact/')}>Собрать бриф</a></li>
+            <li><a href={url('#prices')}>Цены</a></li>
           </ul>
         </div>
       </div>

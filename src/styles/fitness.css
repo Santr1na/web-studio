@@ -116,7 +116,7 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
 }
 .site-fitness .tp-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; }
 .site-fitness .tp-hero__in { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--pad) clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.site-fitness .tp-hero__h { font: 400 clamp(64px, 14.5vw, 232px)/0.84 var(--f-d); text-transform: uppercase; letter-spacing: -0.02em; }
+.site-fitness .tp-hero__h { font: 400 clamp(60px, 12.6vw, 200px)/0.86 var(--f-d); text-transform: uppercase; letter-spacing: -0.02em; }
 .site-fitness .tp-hero__l1, .site-fitness .tp-hero__l2 { display: block; }
 .site-fitness .tp-hero__l2 { color: var(--black); -webkit-text-stroke: clamp(1.5px, .25vw, 3px) var(--lime); padding-left: 0.42em; }
 .site-fitness .tp-hero__bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
@@ -167,7 +167,7 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
 .site-fitness .tp-sh { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; align-items: flex-end; margin-bottom: clamp(28px, 4vw, 48px); }
 .site-fitness .tp-sh .tp-h2 { flex: 0 1 auto; }
 .site-fitness .tp-sh p { flex: 0 1 30em; }
-.site-fitness .tp-h2 { font: 400 clamp(34px, 5.4vw, 84px)/0.92 var(--f-d);  text-transform: uppercase; letter-spacing: -0.01em; }
+.site-fitness .tp-h2 { font: 400 clamp(32px, 4.5vw, 68px)/0.94 var(--f-d);  text-transform: uppercase; letter-spacing: -0.01em; }
 .site-fitness .tp-sh p { max-width: 34em; font-size: 17px; font-weight: 500; }
 .site-fitness .tp-sec--light .tp-sh p { color: var(--ink-2); }
 .site-fitness .tp-sec--dark .tp-sh p { color: #C9C9C4; }
@@ -246,7 +246,7 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
 .site-fitness .tp-cls__who { font-size: 13px; line-height: 1.3; }
 .site-fitness .tp-cls__who span { color: var(--grey); }
 .site-fitness .tp-cls__spots { font: italic 600 13px var(--f-t); }
-.site-fitness .tp-cls__book { min-height: 40px; margin-top: 4px; border: 2px solid var(--lime); background: transparent; color: var(--lime); font: 700 13.5px var(--f-t); cursor: pointer; }
+.site-fitness .tp-cls__book { min-height: 40px; margin-top: 4px; border: 1.5px solid #ffffff59; background: transparent; color: var(--white, #fff); font: 700 13.5px var(--f-t); cursor: pointer; }
 .site-fitness .tp-cls__book:hover:not(:disabled) { background: var(--lime); color: var(--black); }
 .site-fitness .tp-cls__book:disabled { border-color: var(--ink-2); color: var(--grey); cursor: not-allowed; }
 .site-fitness .tp-cls.is-full { opacity: .6; }
@@ -319,7 +319,7 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
 /* ---------- подбор ---------- */
 .site-fitness .tp-quiz__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
 .site-fitness .tp-quiz__side { display: grid; gap: 20px; }
-.site-fitness .tp-quiz__side .tp-h2 { font-size: clamp(34px, 4vw, 60px); }
+.site-fitness .tp-quiz__side .tp-h2 { font-size: clamp(32px, 3.6vw, 54px); }
 .site-fitness .tp-quiz__side > p { font-weight: 500; max-width: 26em; }
 .site-fitness .tp-quiz__steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
 .site-fitness .tp-quiz__steps li { flex: 1; padding: 8px 10px; border-top: 6px solid rgba(12,12,12,.2); font-weight: 700; font-size: 14px; }
@@ -509,3 +509,7 @@ html:has(body.site-fitness) { scroll-behavior: smooth; scroll-padding-top: 76px;
   .site-fitness .tp-mcta { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: var(--black); border-top: 1px solid var(--graphite); }
   .site-fitness .tp-mcta__s { display: grid; place-items: center; min-height: 46px; padding: 0 16px; border: 2px solid var(--white); font-weight: 700; text-decoration: none; }
 }
+
+/* Лайм — для одного главного кадра галереи и для выбранных состояний; остальные фото — спокойный ч/б */
+.site-fitness .tp-gal__it:not(.tp-gal__it--1) .tp-duo { background: var(--black); }
+.site-fitness .tp-gal__it:not(.tp-gal__it--1) .tp-duo img { mix-blend-mode: normal; filter: grayscale(1) contrast(1.1) brightness(0.88); }

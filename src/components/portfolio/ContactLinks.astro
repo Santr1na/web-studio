@@ -1,0 +1,30 @@
+---
+/** Ссылки для связи из src/data/site.ts. Варианты: buttons — кнопки действий, icons — только значки (шапка), list — значок + адрес. */
+import Icon from '../shared/Icon.astro';
+import { contactLinks } from '../../data/site';
+interface Props {
+  variant?: 'buttons' | 'icons' | 'list';
+  message?: { subject: string; body: string };
+  class?: string;
+}
+const { variant = 'buttons', message, class: cls } = Astro.props;
+const links = contactLinks(message);
+---
+<ul class:list={['pf-contact', `pf-contact--${variant}`, cls]}>
+  {links.map((l, i) => (
+    <li>
+      <a
+        class:list={['pf-contact__a', variant === 'buttons' && i === 0 && 'is-primary']}
+        href={l.href}
+        data-channel={l.channel}
+        target={l.channel === 'email' ? undefined : '_blank'}
+        rel={l.channel === 'email' ? undefined : 'noopener'}
+        aria-label={variant === 'icons' ? `${l.action}: ${l.value}` : undefined}
+      >
+        <Icon name={l.channel} size={variant === 'icons' ? 20 : 19} />
+        {variant === 'buttons' && <span>{l.action}</span>}
+        {variant === 'list' && <span>{l.value}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

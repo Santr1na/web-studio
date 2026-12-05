@@ -1,18 +1,34 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
-import { studio, hasDirectContact } from '../../data/site';
-const c = studio.contacts;
+import Icon from '../../components/shared/Icon.astro';
+import { contactLinks } from '../../data/site';
+const links = contactLinks();
 const niches = ['Автосервис или шиномонтаж', 'Детейлинг', 'Ресторан или кафе', 'Салон красоты', 'Клиника', 'Строительство', 'Фитнес', 'Другое'];
 const needs = ['Новый сайт', 'Редизайн', 'Онлайн-запись', 'Калькулятор стоимости', 'Каталог', 'Telegram-бот', 'Поддержка'];
 const timing = ['Как можно скорее', 'В течение месяца', 'Пока присматриваюсь'];
 ---
-<PortfolioLayout title="Контакты" description="Обсудить разработку сайта: соберите короткий бриф и отправьте удобным способом." current="contact">
+<PortfolioLayout title="Контакты" description="Обсудить разработку сайта: Telegram @Santr1na, ВКонтакте или почта. Можно собрать короткий бриф за минуту." current="contact">
   <section class="pf-hero" aria-labelledby="t">
     <div class="pf-wrap">
       <div class="pf-section__head" style="margin-bottom: 48px">
         <h1 id="t" class="pf-display">Обсудим ваш сайт</h1>
-        <p class="pf-lede">Отметьте, что нужно, — справа сразу соберётся текст сообщения. Скопируйте его и отправьте удобным способом. Форма ничего не отправляет сама и ничего не сохраняет.</p>
+        <p class="pf-lede">Пишите, как удобно. Расскажите, чем занимается бизнес и что должно происходить на сайте, — или соберите бриф ниже.</p>
       </div>
+      <ul class="pf-channels">
+        {links.map((l) => (
+          <li>
+            <a class="pf-channel" href={l.href} data-channel={l.channel} target={l.channel === 'email' ? undefined : '_blank'} rel={l.channel === 'email' ? undefined : 'noopener'}>
+              <Icon name={l.channel} size={30} />
+              <span class="pf-channel__name">{l.name}</span>
+              <span class="pf-channel__value">{l.value}</span>
+              <span class="pf-channel__go">{l.action}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="pf-h2" style="margin: clamp(72px, 9vw, 128px) 0 16px">Бриф за минуту</h2>
+      <p class="pf-lede" style="margin-bottom: 40px">Отметьте, что нужно, — справа соберётся текст сообщения. Отправьте его в Telegram или на почту одной кнопкой. Форма ничего не отправляет сама и ничего не сохраняет.</p>
       <div class="pf-brief">
         <form data-brief onsubmit="return false">
           <fieldset><legend>Сфера бизнеса</legend>
@@ -36,22 +52,17 @@ const timing = ['Как можно скорее', 'В течение месяц�
         <aside class="pf-brief__out" aria-labelledby="brief-out">
           <h2 id="brief-out">Ваше сообщение</h2>
           <pre data-brief-text aria-live="polite"></pre>
-          <button class="pf-btn" type="button" data-brief-copy>Скопировать текст</button>
+          <div class="pf-brief__send">
+            {links.map((l) => l.channel !== 'vk' && (
+              <a class="pf-btn pf-btn--light" href={l.href} data-brief-send={l.channel} target={l.channel === 'email' ? undefined : '_blank'} rel={l.channel === 'email' ? undefined : 'noopener'}><Icon name={l.channel} size={18} />{l.channel === 'email' ? 'Отправить на почту' : 'Отправить в Telegram'}</a>
+            ))}
+            <button class="pf-copy pf-copy--light" type="button" data-brief-copy><Icon name="copy" size={16} />Скопировать текст</button>
+          </div>
           <p class="pf-brief__status" data-brief-status role="status"></p>
-          <p>Данные остаются в вашем браузере.</p>
+          <p>Текст можно отправить и ВКонтакте: скопируйте его и вставьте в сообщение. Данные остаются в вашем браузере.</p>
         </aside>
       </div>
 
-      <h2 class="pf-h2" style="margin-top: clamp(64px, 8vw, 120px)">Куда написать</h2>
-      <div class="pf-contacts">
-        {c.email && <a href={`mailto:${c.email}`}>Почта<span>{c.email}</span></a>}
-        {c.telegram && <a href={`https://t.me/${c.telegram}`} rel="noopener">Telegram<span>@{c.telegram}</span></a>}
-        {c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>Телефон<span>{c.phone}</span></a>}
-        {c.github && <a href={c.github} rel="noopener">GitHub<span>{c.github.replace('https://', '')}</span></a>}
-      </div>
-      {!hasDirectContact() && (
-        <p class="pf-muted" style="margin-top: 20px; max-width: 40em">Почта и Telegram для заказов скоро появятся на этой странице. Пока посмотреть код проектов можно в профиле GitHub.</p>
-      )}
     </div>
   </section>
 </PortfolioLayout>
@@ -74,6 +85,11 @@ const timing = ['Как можно скорее', 'В течение месяц�
     if (about) lines.push('', about);
     out.textContent = lines.join('\n');
     status.textContent = '';
+    const body = encodeURIComponent(out.textContent);
+    document.querySelectorAll<HTMLAnchorElement>('[data-brief-send]').forEach((a) => {
+      const base = a.href.split('?')[0];
+      a.href = a.dataset.briefSend === 'email' ? `${base}?subject=${encodeURIComponent('Бриф на сайт')}&body=${body}` : `${base}?text=${body}`;
+    });
   };
   form.addEventListener('input', render);
   form.addEventListener('change', render);

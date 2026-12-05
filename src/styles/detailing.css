@@ -7,7 +7,7 @@
   --steel-2: #1c1f23;
   --chrome: #c9ccd1;
   --white: #eceef0;
-  --mute: #8b9097;
+  --mute: #9ba1a8;
   --amber: #f2a33a;
   --line: rgb(201 204 209 / 0.14);
   --line-2: rgb(201 204 209 / 0.26);
@@ -61,7 +61,7 @@ html:has(body.site-detailing) { scroll-behavior: smooth; scroll-padding-top: 80p
 .site-detailing .lg-logo__mark { flex: none; width: 30px; height: 30px; }
 .site-detailing .lg-logo__word { display: flex; flex-direction: column; font-family: var(--display); line-height: 1; text-transform: uppercase; }
 .site-detailing .lg-logo__a { font-weight: 600; font-size: 17px; letter-spacing: 0.14em; }
-.site-detailing .lg-logo__b { font-weight: 500; font-size: 10px; letter-spacing: 0.5em; color: var(--mute); margin-top: 4px; }
+.site-detailing .lg-logo__b { font-weight: 500; font-size: 11px; letter-spacing: 0.5em; color: var(--mute); margin-top: 4px; }
 
 /* ── Шапка ── */
 .site-detailing .lg-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -69,7 +69,7 @@ html:has(body.site-detailing) { scroll-behavior: smooth; scroll-padding-top: 80p
 .site-detailing .lg-header__home { text-decoration: none; margin-right: auto; }
 .site-detailing .lg-nav ol { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
 .site-detailing .lg-nav a { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 0; font: 500 14px/1 var(--text); color: var(--chrome); text-decoration: none; position: relative; }
-.site-detailing .lg-nav__i { font: 500 11px/1 var(--display); color: var(--mute); letter-spacing: 0.06em; }
+.site-detailing .lg-nav__i { font: 500 12px/1 var(--display); color: var(--mute); letter-spacing: 0.06em; }
 .site-detailing .lg-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 .site-detailing .lg-nav a:hover { color: var(--white); }
 .site-detailing .lg-nav a:hover::after { transform: scaleX(1); }
@@ -102,7 +102,7 @@ html:has(body.site-detailing) { scroll-behavior: smooth; scroll-padding-top: 80p
 /* ── Подписи кадров ── */
 .site-detailing .lg-cap {
   display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
-  font: 500 11px/1.4 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute);
+  font: 500 12px/1.4 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute);
 }
 .site-detailing .lg-cap__amber { color: var(--amber); }
 .site-detailing .lg-cap__end { margin-left: auto; }
@@ -334,7 +334,7 @@ html:has(body.site-detailing) { scroll-behavior: smooth; scroll-padding-top: 80p
 .site-detailing .lg-slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .site-detailing .lg-slots__hint { grid-column: 1 / -1; padding: 14px 16px; border: 1px dashed var(--line-2); color: var(--mute); font-size: 15px; }
 .site-detailing .lg-slot { position: relative; display: grid; place-items: center; min-height: 52px; border: 1px solid var(--line-2); border-radius: 2px; cursor: pointer; font: 500 16px/1 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
-.site-detailing .lg-slot small { font: 400 11px/1 var(--text); color: var(--mute); }
+.site-detailing .lg-slot small { font: 400 12px/1 var(--text); color: var(--mute); }
 .site-detailing .lg-slot.is-busy { color: var(--mute); text-decoration: line-through; cursor: not-allowed; border-style: dashed; opacity: .6; padding: 6px 0; }
 .site-detailing .lg-slot:not(.is-busy):hover { border-color: var(--chrome); }
 .site-detailing .lg-slot:has(input:checked) { border-color: var(--amber); color: var(--amber); background: rgb(242 163 58 / 0.1); }
@@ -493,3 +493,7 @@ html:has(body.site-detailing) { scroll-behavior: smooth; scroll-padding-top: 80p
   .site-detailing *, .site-detailing *::before, .site-detailing *::after { animation: none !important; transition: none !important; }
   .site-detailing .lg-sheen::after { display: none; }
 }
+
+/* Назначение студии — сразу над заголовком */
+.site-detailing .lg-hero__kicker { margin: 0 0 14px; max-width: 60ch; font: 500 clamp(14px, 1.25vw, 17px)/1.35 var(--text); color: var(--amber); text-shadow: 0 1px 12px rgb(0 0 0 / 0.6); }
+@media (max-width: 560px) { .site-detailing .lg-hero__kicker { font-size: 13.5px; margin-bottom: 8px; } }

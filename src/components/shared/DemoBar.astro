@@ -2,82 +2,141 @@
 /**
  * Тонкая служебная панель поверх каждого демо-сайта.
  * Нейтральная, системным шрифтом, не фиксированная — уходит при прокрутке и не спорит с дизайном сайта.
+ * «Хочу похожий сайт» — готовое сообщение разработчику и три канала связи; ничего не отправляется автоматически.
  */
 import { projects } from '../../data/projects';
-import { studio } from '../../data/site';
+import { studio, contactLinks, projectMessage } from '../../data/site';
 import { url } from '../../utils/url';
+import Icon from './Icon.astro';
 interface Props { slug: string }
 const { slug } = Astro.props;
 const current = projects.find((p) => p.slug === slug)!;
+const msg = projectMessage(current);
+const links = contactLinks(msg);
 ---
 <div class="ws-demobar" role="region" aria-label="Панель демонстрационного проекта">
   <div class="ws-demobar__in">
     <a class="ws-demobar__back" href={url('/')} data-testid="back-to-portfolio">
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>{studio.name}</span>
+      <span class="ws-demobar__long">{studio.name}</span><span class="ws-demobar__short">{studio.shortName}</span>
     </a>
     <p class="ws-demobar__meta">
-      <span class="ws-demobar__tag"><span class="ws-demobar__tag-long">Демонстрационный проект</span><span class="ws-demobar__tag-short">Демо</span></span>
-      <span class="ws-demobar__name">{current.name} · {current.niche}. Компания вымышлена.</span>
+      <span class="ws-demobar__tag"><span class="ws-demobar__long">Демонстрационный проект</span><span class="ws-demobar__short">Демо</span></span>
+      <span class="ws-demobar__name">{current.name}, {current.niche.toLowerCase()}. Компания вымышлена.</span>
     </p>
-    <details class="ws-demobar__more">
-      <summary>Другие работы</summary>
-      <ul>
+    <details class="ws-demobar__pop ws-demobar__want" data-testid="want-similar">
+      <summary><span class="ws-demobar__long">Хочу похожий сайт</span><span class="ws-demobar__short">Хочу такой</span></summary>
+      <div class="ws-demobar__panel ws-demobar__panel--want">
+        <p class="ws-demobar__ph">Сайт как «{current.name}» для вашего бизнеса</p>
+        <p class="ws-demobar__sub">{studio.author} сделает похожий сайт под ваше название, услуги и цены. Текст сообщения уже готов — его можно поправить.</p>
+        <textarea id="ws-msg" rows="5" aria-label="Текст сообщения разработчику" data-ws-msg data-subject={msg.subject}>{msg.body}</textarea>
+        <ul class="ws-demobar__links">
+          {links.map((l) => (
+            <li><a href={l.href} data-channel={l.channel} target={l.channel === 'email' ? undefined : '_blank'} rel={l.channel === 'email' ? undefined : 'noopener'}>
+              <Icon name={l.channel} size={18} /><span><b>{l.action}</b><small>{l.value}</small></span>
+            </a></li>
+          ))}
+        </ul>
+        <div class="ws-demobar__row">
+          <button type="button" class="ws-demobar__copy" data-ws-copy><Icon name="copy" size={15} />Скопировать текст</button>
+          <a href={url('#prices')}>Цены</a>
+        </div>
+        <p class="ws-demobar__status" role="status" data-ws-status></p>
+        <p class="ws-demobar__fine">Сообщение не отправляется само. В почте текст подставится автоматически, в Telegram — если приложение поддерживает; иначе вставьте скопированный.</p>
+      </div>
+    </details>
+    <details class="ws-demobar__pop ws-demobar__more">
+      <summary><span class="ws-demobar__long">Другие работы</span><span class="ws-demobar__short">Работы</span></summary>
+      <ul class="ws-demobar__panel">
         {projects.map((p) => (
           <li><a href={url(`demos/${p.slug}/`)} aria-current={p.slug === slug ? 'page' : undefined}>
             <b>{p.name}</b><span>{p.niche}</span>
           </a></li>
         ))}
-        <li class="ws-demobar__case"><a href={url(`projects/${slug}/`)}>Описание кейса →</a></li>
+        <li class="ws-demobar__case"><a href={url(`projects/${slug}/`)}>Описание кейса</a></li>
       </ul>
     </details>
   </div>
 </div>
 <style>
   .ws-demobar {
-    --wsb-bg: #0f0f10; --wsb-fg: #e9e9e6; --wsb-mute: #9a9a96;
+    --wsb-bg: #121213; --wsb-fg: #ececE8; --wsb-mute: #a3a39e; --wsb-line: #ffffff26;
     position: relative; z-index: 1000;
     background: var(--wsb-bg); color: var(--wsb-fg);
     font: 500 12.5px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     letter-spacing: 0.01em; border-bottom: 1px solid #ffffff14;
   }
-  .ws-demobar__in { display: flex; align-items: center; gap: 16px; min-height: 38px; padding: 0 clamp(12px, 3vw, 28px); }
+  .ws-demobar__in { position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 clamp(12px, 3vw, 28px); }
   .ws-demobar a { color: inherit; text-decoration: none; }
   .ws-demobar__back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; font-weight: 650; white-space: nowrap; }
   .ws-demobar__back:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .ws-demobar__meta { margin: 0; display: flex; gap: 10px; align-items: center; min-width: 0; flex: 1; color: var(--wsb-mute); }
-  .ws-demobar__tag { color: #0f0f10; background: #e9e9e6; padding: 3px 7px; border-radius: 3px; font-weight: 650; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ws-demobar__tag { color: var(--wsb-bg); background: var(--wsb-fg); padding: 3px 7px; border-radius: 3px; font-weight: 650; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
   .ws-demobar__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ws-demobar__more { position: relative; }
-  .ws-demobar__more summary { cursor: pointer; list-style: none; padding: 8px 10px; border: 1px solid #ffffff26; border-radius: 4px; white-space: nowrap; }
-  .ws-demobar__more summary::-webkit-details-marker { display: none; }
+  .ws-demobar__short { display: none; }
+  .ws-demobar__pop summary { cursor: pointer; list-style: none; padding: 7px 10px; border: 1px solid var(--wsb-line); border-radius: 4px; white-space: nowrap; }
+  .ws-demobar__pop summary::-webkit-details-marker { display: none; }
+  .ws-demobar__pop summary:hover { background: #ffffff12; }
   .ws-demobar__more summary::after { content: ' ▾'; color: var(--wsb-mute); }
   .ws-demobar__more[open] summary::after { content: ' ▴'; }
-  .ws-demobar__more ul { position: absolute; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px; width: min(300px, 92vw); background: var(--wsb-bg); border: 1px solid #ffffff26; border-radius: 6px; box-shadow: 0 18px 40px #0007; }
+  .ws-demobar__want summary { background: var(--wsb-fg); color: var(--wsb-bg); border-color: var(--wsb-fg); font-weight: 650; }
+  .ws-demobar__want summary:hover { background: #fff; }
+  .ws-demobar__panel { position: absolute; right: clamp(8px, 2vw, 20px); top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px; width: min(320px, calc(100vw - 16px)); background: var(--wsb-bg); border: 1px solid var(--wsb-line); border-radius: 6px; box-shadow: 0 18px 40px #0008; }
   .ws-demobar__more li a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 4px; }
   .ws-demobar__more li a:hover, .ws-demobar__more li a:focus-visible { background: #ffffff12; }
-  .ws-demobar__more li a[aria-current] { box-shadow: inset 2px 0 0 #e9e9e6; }
+  .ws-demobar__more li a[aria-current] { box-shadow: inset 2px 0 0 var(--wsb-fg); }
   .ws-demobar__more li a span { color: var(--wsb-mute); text-align: right; font-weight: 400; }
   .ws-demobar__case { border-top: 1px solid #ffffff1a; margin-top: 4px; padding-top: 4px; }
-  .ws-demobar :focus-visible { outline: 2px solid #e9e9e6; outline-offset: 2px; }
-  @media (max-width: 720px) {
-    .ws-demobar__name { display: none; }
-    .ws-demobar__back span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+  .ws-demobar__panel--want { width: min(380px, calc(100vw - 16px)); padding: 16px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.45; }
+  .ws-demobar__ph { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.3; }
+  .ws-demobar__sub, .ws-demobar__fine { margin: 0; color: var(--wsb-mute); font-weight: 400; }
+  .ws-demobar__fine { font-size: 12px; }
+  .ws-demobar__panel textarea { width: 100%; box-sizing: border-box; resize: vertical; font: 400 13.5px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--wsb-fg); background: #ffffff0d; border: 1px solid var(--wsb-line); border-radius: 4px; padding: 9px 10px; }
+  .ws-demobar__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .ws-demobar__links a { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--wsb-line); border-radius: 4px; }
+  .ws-demobar__links li:first-child a { background: var(--wsb-fg); color: var(--wsb-bg); border-color: var(--wsb-fg); }
+  .ws-demobar__links a:hover { background: #ffffff14; }
+  .ws-demobar__links li:first-child a:hover { background: #fff; }
+  .ws-demobar__links span { display: grid; gap: 2px; }
+  .ws-demobar__links small { font-size: 12px; font-weight: 400; opacity: 0.75; }
+  .ws-demobar__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ws-demobar__row a { text-decoration: underline; text-underline-offset: 3px; color: var(--wsb-mute); }
+  .ws-demobar__copy { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 6px 0; color: var(--wsb-fg); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .ws-demobar__status { margin: 0; min-height: 0; color: var(--wsb-fg); }
+  .ws-demobar__status:empty { display: none; }
+  .ws-demobar :focus-visible { outline: 2px solid var(--wsb-fg); outline-offset: 2px; }
+  @media (max-width: 860px) { .ws-demobar__name { display: none; } }
+  @media (max-width: 560px) {
+    .ws-demobar__in { gap: 8px; padding: 0 10px; }
+    .ws-demobar__long { display: none; }
+    .ws-demobar__short { display: inline; }
+    .ws-demobar__pop summary { padding: 7px 8px; }
+    .ws-demobar__meta { flex: 1 1 auto; }
   }
-  .ws-demobar__tag-short { display: none; }
-  @media (max-width: 480px) {
-    .ws-demobar__in { gap: 10px; }
-    .ws-demobar__tag-long { display: none; }
-    .ws-demobar__tag-short { display: inline; }
-    .ws-demobar__more summary { padding: 8px; }
-  }
-  @media (max-width: 360px) { .ws-demobar__back span { max-width: 6.5em; } }
+  @media (max-width: 340px) { .ws-demobar__tag { display: none; } }
 </style>
 <script>
-  // Закрываем меню «Другие работы» по клику вне и по Escape
-  const d = document.querySelector<HTMLDetailsElement>('.ws-demobar__more');
-  if (d) {
-    document.addEventListener('click', (e) => { if (d.open && !d.contains(e.target as Node)) d.open = false; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+  import { contactHref } from '../../scripts/contact-href';
+  const bar = document.querySelector<HTMLElement>('.ws-demobar');
+  if (bar) {
+    const pops = [...bar.querySelectorAll<HTMLDetailsElement>('.ws-demobar__pop')];
+    // открыт только один список; закрываем по клику вне и по Escape
+    pops.forEach((d) => d.addEventListener('toggle', () => { if (d.open) pops.forEach((o) => o !== d && (o.open = false)); }));
+    document.addEventListener('click', (e) => pops.forEach((d) => { if (d.open && !d.contains(e.target as Node)) d.open = false; }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      pops.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary')?.focus(); } });
+    });
+    const ta = bar.querySelector<HTMLTextAreaElement>('[data-ws-msg]');
+    const status = bar.querySelector<HTMLElement>('[data-ws-status]');
+    if (ta) {
+      ta.addEventListener('input', () => {
+        bar.querySelectorAll<HTMLAnchorElement>('.ws-demobar__links a').forEach((a) => (a.href = contactHref(a.href, a.dataset.channel!, ta.value, ta.dataset.subject || '')));
+      });
+      bar.querySelector('[data-ws-copy]')?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(ta.value); if (status) status.textContent = 'Текст скопирован.'; }
+        catch { ta.select(); if (status) status.textContent = 'Текст выделен — скопируйте его сочетанием Ctrl+C.'; }
+      });
+    }
   }
 </script>

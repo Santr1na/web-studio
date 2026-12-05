@@ -49,7 +49,9 @@ test('кейс: следующий проект и возврат', async ({ pag
   await page.goto('projects/fitness/');
   await page.locator('.pf-next').click();
   await expect(page).toHaveURL(/projects\/detailing\/$/);
-  await page.getByRole('link', { name: 'Все работы' }).first().click();
+  await page.getByRole('link', { name: 'Хочу похожий сайт' }).click();
+  await expect(page.locator('#inquiry textarea')).toBeInViewport();
+  await page.locator('.pf-crumbs a[href$="/projects/"]').click();
   await expect(page).toHaveURL(/projects\/$/);
 });
 
