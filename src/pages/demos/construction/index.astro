@@ -1,4 +1,10 @@
 ---
+import '@fontsource/cormorant-garamond/cyrillic-300.css';
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/montserrat/cyrillic-400.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/cyrillic-500.css';
+import '@fontsource/montserrat/latin-500.css';
 import '@fontsource/tenor-sans/cyrillic-400.css';
 import '@fontsource/tenor-sans/latin-400.css';
 import '@fontsource/literata/cyrillic-400.css';
@@ -19,7 +25,7 @@ import Calculator from '../../../components/construction/Calculator.astro';
 import RequestForm from '../../../components/construction/RequestForm.astro';
 import { siteImages } from '../../../utils/images';
 import { url } from '../../../utils/url';
-import { bureau, houses } from '../../../data/construction';
+import { bureau, houses, techs } from '../../../data/construction';
 const img = siteImages('construction');
 const minA = Math.min(...houses.map((h) => h.area));
 const maxA = Math.max(...houses.map((h) => h.area));
@@ -28,39 +34,87 @@ const maxA = Math.max(...houses.map((h) => h.area));
   slug="construction"
   title="Рельеф — архитектурное бюро частных домов"
   description="Демо-сайт архитектурного бюро: каталог проектов домов с планировками, калькулятор бюджета и этапы строительства."
-  themeColor="#F4F1EA"
+  themeColor="#1c1a17"
   bodyClass="site-construction"
 >
   <Header />
   <main id="main">
-    <section class="rf-hero" aria-labelledby="rf-h1">
-      <div class="rf-wrap rf-hero__top">
-        <p class="rf-hero__kicker">Архитектурное бюро <span>проект и стройка частных домов</span></p>
-        <h1 id="rf-h1" class="rf-hero__title">Частный дом<br />по одной смете</h1>
-        <div class="rf-hero__aside">
-          <p>Проектируем дом под ваш участок и строим его сами. Смета фиксируется до начала работ и разбита по этапам — вы платите за то, что уже построено.</p>
-          <div class="rf-hero__actions">
-            <a class="rf-btn rf-btn--moss" href={url('demos/construction/#calc')}>Рассчитать бюджет</a>
-            <a class="rf-btn rf-btn--line" href={url('demos/construction/#projects')}>Смотреть проекты</a>
-          </div>
+    <section class="rf-top" aria-labelledby="rf-h1">
+      <div class="rf-top__bg" aria-hidden="true">
+        <Image src={img['villa-twilight']} widths={[768, 1280, 1920]} sizes="100vw" alt="" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="rf-top__text">
+        <p class="rf-top__k">Проектирование и строительство частных домов</p>
+        <h1 id="rf-h1" class="rf-top__title">Дома с&nbsp;характером</h1>
+        <p class="rf-top__lead">Проектируем дом под ваш участок и строим его сами. Смета фиксируется до начала работ и разбита по этапам.</p>
+        <div class="rf-top__act">
+          <a class="rf-btn rf-btn--sand" href={url('demos/construction/#request')}>Обсудить проект <span aria-hidden="true">↗</span></a>
+          <a class="rf-btn rf-btn--glass" href={url('demos/construction/#projects')}>Смотреть проекты</a>
         </div>
       </div>
-      <div class="rf-hero__plate">
-        <DimLine label="фасад, М 1:100" class="rf-hero__dim" />
-        <figure class="rf-hero__fig">
-          <Image src={img['timber-black']} widths={[640, 960, 1440, 1920]} sizes="100vw" alt="Двухэтажный дом с фасадом из светлого дерева и тёмного металла, перед ним мощёный двор" loading="eager" fetchpriority="high" />
-          <figcaption class="rf-wrap"><span>Иллюстрация. Дом с деревянным фасадом и тёмным цоколем — так мы сочетаем материалы.</span><span>Стоковое фото, не объект бюро.</span></figcaption>
-        </figure>
+      <dl class="rf-top__facts">
+        <div><dt>{houses.length}</dt><dd>проектов<br />в каталоге</dd></div>
+        <div><dt>{minA}–{maxA}</dt><dd>м², площадь<br />готовых проектов</dd></div>
+        <div><dt>4</dt><dd>технологии:<br />от каркаса до кирпича</dd></div>
+      </dl>
+      <p class="rf-top__cap">Иллюстрация, стоковое фото — не объект компании</p>
+    </section>
+
+    <section class="rf-approach" aria-labelledby="rf-appr-h">
+      <div>
+        <p class="rf-top__k">Что мы делаем</p>
+        <h2 id="rf-appr-h">Комплексный подход к&nbsp;строительству</h2>
       </div>
-      <div class="rf-wrap">
-        <dl class="rf-hero__facts">
-          <div><dt>Проекты в каталоге</dt><dd>{houses.length}, от {minA} до {maxA} м²</dd></div>
-          <div><dt>Технологии</dt><dd>каркас, газобетон, клеёный брус, кирпич</dd></div>
-          <div><dt>Смета</dt><dd>по этапам, до начала работ</dd></div>
-          <div><dt>Работаем</dt><dd>в пределах 150 км от города</dd></div>
-        </dl>
-        <p class="rf-footnote">* «Рельеф» — вымышленное бюро для демонстрации сайта. Все фотографии на сайте — стоковые иллюстрации: это не дома, спроектированные или построенные бюро.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" /></svg>Проектирование<br />и архитектура</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" /></svg>Строительство<br />под ключ</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5M4 18h16M6 18v2M18 18v2M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" /></svg>Отделка<br />и благоустройство</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>Технический<br />надзор</li>
+      </ul>
+    </section>
+
+    <section class="rf-arch" aria-labelledby="rf-arch-h">
+      <figure class="rf-arch__ph">
+        <Image src={img['living-stove']} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" alt="Гостиная с камином и панорамными окнами в лес — иллюстрация" loading="lazy" />
+      </figure>
+      <div class="rf-arch__txt" data-reveal="up">
+        <p class="rf-top__k">Индивидуальное проектирование</p>
+        <h2 id="rf-arch-h">Архитектура под ваш образ жизни</h2>
+        <p>Начинаем с участка и семьи: где встаёт солнце, сколько спален, где будет кабинет. Любой проект из каталога адаптируем — разворачиваем, меняем площадь и фасад.</p>
+        <a class="rf-arch__more" href={url('demos/construction/#stages')}>Как идёт работа <span aria-hidden="true">→</span></a>
       </div>
+      <svg class="rf-arch__sketch" viewBox="0 0 420 300" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M20 250h380M40 250V150h220v100M40 150l20-30h240l-40 30M60 120V60h300v60M60 60l30-20h300l-30 20M360 60v190M390 40v170l-30 40" />
+          <path d="M70 150v100M110 150v100M150 150v100M190 150v100M230 150v100M80 60v60M140 60v60M200 60v60M260 60v60M320 60v60" opacity=".55" />
+          <path d="M260 250V150h100M300 150v100" opacity=".7" />
+          <path d="M10 270h400M30 285h360" opacity=".35" stroke-dasharray="3 5" />
+        </g>
+      </svg>
+    </section>
+
+    <section class="rf-built" aria-labelledby="rf-built-h">
+      <div class="rf-built__head">
+        <p class="rf-top__k">Проекты</p>
+        <h2 id="rf-built-h">Дома из&nbsp;каталога</h2>
+        <p class="rf-footnote">«Рельеф» — вымышленная компания для демонстрации сайта. Все фотографии — стоковые иллюстрации: это не дома, спроектированные или построенные компанией.</p>
+        <div class="rf-built__nav">
+          <button type="button" data-built-prev aria-label="Прокрутить назад"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button type="button" data-built-next aria-label="Прокрутить вперёд"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </div>
+      <ul class="rf-built__list" data-built tabindex="0" aria-label="Проекты домов, прокрутка">
+        {houses.map((h) => (
+          <li>
+            <a href={url(`demos/construction/houses/${h.slug}/`)}>
+              <Image src={img[h.images[0]]} widths={[480, 800]} sizes="(max-width: 700px) 80vw, 30vw" alt="" loading="lazy" />
+              <span class="rf-built__name">{h.name}</span>
+              <span class="rf-built__meta">{techs[h.tech].label} · {h.area} м²</span>
+              <span class="rf-built__arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="rf-section" id="projects" aria-labelledby="projects-h">
@@ -102,6 +156,26 @@ const maxA = Math.max(...houses.map((h) => h.area));
       </div>
     </section>
 
+    <section class="rf-dream" aria-labelledby="rf-dream-h">
+      <div class="rf-dream__bg" aria-hidden="true"><Image src={img['hills-sunset']} widths={[768, 1280, 1920]} sizes="100vw" alt="" loading="lazy" /></div>
+      <div class="rf-dream__in">
+        <div>
+          <p class="rf-top__k">Начнём с вашей идеи</p>
+          <h2 id="rf-dream-h">Построим дом вашей мечты</h2>
+        </div>
+        <form class="rf-dream__form" data-dream onsubmit="return false">
+          <label><span class="rf-sr">Тип проекта</span>
+            <select name="dream-project">
+              <option value="custom">Индивидуальный проект</option>
+              {houses.map((h) => <option value={h.slug}>Проект «{h.name}», {h.area} м²</option>)}
+            </select>
+          </label>
+          <label><span class="rf-sr">Площадь, м²</span><input name="dream-area" type="number" inputmode="numeric" min="60" max="600" placeholder="Площадь, м²" /></label>
+          <button class="rf-btn rf-btn--sand" type="submit">Получить консультацию <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+
     <section class="rf-section rf-section--dark" id="request" aria-labelledby="request-h">
       <div class="rf-wrap rf-request">
         <header class="rf-request__head">
@@ -124,3 +198,26 @@ const maxA = Math.max(...houses.map((h) => h.area));
     <a class="rf-mbar__main" href={url('demos/construction/#request')}>Обсудить дом</a>
   </div>
 </DemoLayout>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-built]');
+  const step = () => (list ? list.clientWidth * 0.8 : 0);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.querySelector('[data-built-prev]')?.addEventListener('click', () => list?.scrollBy({ left: -step(), behavior: reduce }));
+  document.querySelector('[data-built-next]')?.addEventListener('click', () => list?.scrollBy({ left: step(), behavior: reduce }));
+  const dream = document.querySelector<HTMLFormElement>('[data-dream]');
+  dream?.addEventListener('submit', () => {
+    const f = new FormData(dream);
+    const slug = String(f.get('dream-project'));
+    const area = String(f.get('dream-area') || '').trim();
+    const sel = document.querySelector<HTMLSelectElement>('#rq-project');
+    if (sel) {
+      const opt = [...sel.options].find((o) => o.dataset.slug === slug);
+      if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
+    const note = document.querySelector<HTMLTextAreaElement>('#rq-comment');
+    if (note && area && !note.value.includes('Площадь')) note.value = `Площадь около ${area} м². ${note.value}`.trim();
+    document.getElementById('request')?.scrollIntoView({ behavior: reduce });
+    document.querySelector<HTMLInputElement>('#rq-name')?.focus({ preventScroll: true });
+  });
+</script>

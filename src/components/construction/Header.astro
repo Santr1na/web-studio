@@ -17,7 +17,7 @@ const links = [
       <ul>{links.map((l) => <li><a href={l.href}><span>{l.no}</span>{l.label}</a></li>)}</ul>
     </nav>
     <a class="rf-header__phone" href={bureau.phoneHref}>{bureau.phone}</a>
-    <a class="rf-btn rf-btn--dark rf-header__cta" href={url(`${home}#request`)}>Обсудить дом</a>
+    <a class="rf-btn rf-btn--sand rf-header__cta" href={url(`${home}#request`)}>Обсудить проект <span aria-hidden="true">↗</span></a>
     <button class="rf-header__burger" type="button" data-nav-toggle aria-controls="rf-menu" aria-expanded="false">
       <span class="rf-burger" aria-hidden="true"><i></i><i></i></span><span class="rf-sr">Меню</span>
     </button>
