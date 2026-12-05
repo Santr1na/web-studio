@@ -662,3 +662,4 @@ html.as-lock { overflow: hidden; }
 .site-auto-service .as-head .as-logo__text small, .site-auto-service .as-head__phone small { color: #8D928C; }
 .site-auto-service .as-head__search { background: transparent; border-color: rgb(244 244 240 / .2); color: #B9BDB8; }
 .site-auto-service .as-head__burger { border-color: rgb(244 244 240 / .5); color: #ECEDE8; }
+.site-auto-service .as-head .as-logo { color: #F4F4F0; }
