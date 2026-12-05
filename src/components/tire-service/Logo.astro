@@ -1,13 +1,11 @@
 ---
-/** Логотип «Протектор»: знак — две V-ламели направленного протектора на жёлтом щите + узкий шрифтовой знак. */
+/** Логотип «Протектор»: три жёлтых наклонных ламели + узкий шрифтовой знак и подпись. */
 interface Props { inverse?: boolean; compact?: boolean }
 const { inverse = false, compact = false } = Astro.props;
 ---
 <span class:list={['ts-logo', { 'ts-logo--inverse': inverse }]}>
-  <svg class="ts-logo__mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
-    <rect width="32" height="32" fill="#FFD21F" />
-    <g fill="#1B1B1A"><path d="M5 25 16 17l11 8v-5L16 12 5 20z" /><path d="M5 15 16 7l11 8v-5L16 2 5 10z" /></g>
-    <rect y="28" width="32" height="4" fill="#1B1B1A" />
+  <svg class="ts-logo__mark" viewBox="0 0 40 30" width="40" height="30" aria-hidden="true">
+    <g fill="#FFD21F"><path d="M0 30 12 0h7L7 30z" /><path d="M11 30 23 0h7L18 30z" /><path d="M22 30 34 0h6L29 30z" opacity=".55" /></g>
   </svg>
-  {!compact && <span class="ts-logo__word">Протектор</span>}
+  {!compact && <span class="ts-logo__txt"><span class="ts-logo__word">Протектор</span><span class="ts-logo__sub">Сеть шиномонтажных центров</span></span>}
 </span>
