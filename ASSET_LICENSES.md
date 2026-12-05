@@ -36,6 +36,11 @@
 | `src/assets/detailing/rangerover.webp` | https://images.unsplash.com/photo-1563720223185-11003d516935 | 1920×1280 |
 | `src/assets/detailing/supra.webp` | https://images.unsplash.com/photo-1607603750909-408e193868c7 | 1920×1280 |
 | `src/assets/detailing/red-headlight.webp` | https://images.unsplash.com/photo-1606577924006-27d39b132ae2 | 1920×2876 |
+| `src/assets/detailing/porsche-911-dark.webp` | https://images.unsplash.com/photo-1697722890473-178256143903 | 1920×1037 |
+| `src/assets/detailing/water-beads-blue.webp` | https://images.unsplash.com/photo-1745588183437-7d4c3f0f0fe2 | 1920×1536 |
+| `src/assets/detailing/blue-headlights.webp` | https://images.unsplash.com/photo-1776873017989-9d31578a27c3 | 1920×1280 |
+| `src/assets/detailing/porsche-964-studio.webp` | https://images.unsplash.com/photo-1601465621041-643db9cc051d | 1920×1282 |
+| `src/assets/detailing/neon-coupe.webp` | https://images.unsplash.com/photo-1629019625736-89ff131a723c | 1920×2532 |
 
 ### tire-service
 
@@ -52,6 +57,10 @@
 | `src/assets/tire-service/mechanic-tire.webp` | https://images.unsplash.com/photo-1645445522156-9ac06bc7a767 | 1920×1280 |
 | `src/assets/tire-service/gloves-tire.webp` | https://images.unsplash.com/photo-1664263763412-e22fb3c8af93 | 1280×1920 |
 | `src/assets/tire-service/tire-pile.webp` | https://images.unsplash.com/photo-1645420526410-66448b1ee37c | 1920×1280 |
+| `src/assets/tire-service/tire-mount.webp` | https://images.unsplash.com/photo-1792792944402-5e94ce198dce | 1920×1280 |
+| `src/assets/tire-service/tread-macro.webp` | https://images.unsplash.com/photo-1730514782439-cd0e4b763483 | 1920×1294 |
+| `src/assets/tire-service/bay-dark.webp` | https://images.unsplash.com/photo-1681956961107-b0ba4261dbd4 | 1920×1280 |
+| `src/assets/tire-service/balancing.webp` | https://images.unsplash.com/photo-1792792956964-560bf9bb5867 | 1920×1280 |
 
 ### auto-service
 
@@ -69,6 +78,11 @@
 | `src/assets/auto-service/body-repair.webp` | https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93 | 1920×1280 |
 | `src/assets/auto-service/wrench-hands.webp` | https://images.unsplash.com/photo-1619642751034-765dfdf7c58e | 1920×1440 |
 | `src/assets/auto-service/restoration.webp` | https://images.unsplash.com/photo-1591278169757-deac26e49555 | 1920×1283 |
+| `src/assets/auto-service/bmw-front.webp` | https://images.unsplash.com/photo-1748683295780-8977abe58490 | 1920×1440 |
+| `src/assets/auto-service/caliper.webp` | https://images.unsplash.com/photo-1770834795613-9c3bd177a30c | 1920×2560 |
+| `src/assets/auto-service/coilover.webp` | https://images.unsplash.com/photo-1785338215401-51c15e4037b8 | 1920×1280 |
+| `src/assets/auto-service/camshaft.webp` | https://images.unsplash.com/photo-1786028924575-9948c6a58b22 | 1920×1278 |
+| `src/assets/auto-service/workshop-dark.webp` | https://images.unsplash.com/photo-1756575527484-2839c593ed84 | 1920×1280 |
 
 ### restaurant
 
@@ -93,6 +107,14 @@
 | `src/assets/restaurant/table-spread.webp` | https://images.unsplash.com/photo-1504674900247-0877df9cc836 | 1920×1280 |
 | `src/assets/restaurant/salad.webp` | https://images.unsplash.com/photo-1540189549336-e6e99c3679fe | 1920×2880 |
 | `src/assets/restaurant/plate-veg.webp` | https://images.unsplash.com/photo-1476224203421-9ac39bcb3327 | 1920×1281 |
+| `src/assets/restaurant/duck-plate.webp` | https://images.unsplash.com/photo-1739660740431-68dbe10e999e | 1920×1280 |
+| `src/assets/restaurant/figs.webp` | https://images.unsplash.com/photo-1695839255952-ef7a804e4934 | 1920×1280 |
+| `src/assets/restaurant/olive-branch.webp` | https://images.unsplash.com/photo-1682802247486-76fb26d6b0e1 | 1920×2880 |
+| `src/assets/restaurant/warm-hall.webp` | https://images.unsplash.com/photo-1552960226-639240203497 | 1920×1280 |
+| `src/assets/restaurant/fireplace.webp` | https://images.unsplash.com/photo-1543393470-b2c833b98dce | 1920×1440 |
+| `src/assets/restaurant/caprese.webp` | https://images.unsplash.com/photo-1769458313937-b5ad8f84942e | 1400×2100 |
+| `src/assets/restaurant/cheesecake.webp` | https://images.unsplash.com/photo-1635327173758-85badf17f995 | 1920×1347 |
+| `src/assets/restaurant/wine-pour.webp` | https://images.unsplash.com/photo-1630369160823-64a072d91023 | 1920×2877 |
 
 ### beauty
 
@@ -112,6 +134,12 @@
 | `src/assets/beauty/flatlay.webp` | https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9 | 1920×1256 |
 | `src/assets/beauty/cosmetics.webp` | https://images.unsplash.com/photo-1596462502278-27bfdc403348 | 1920×1920 |
 | `src/assets/beauty/tools.webp` | https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388 | 1920×1102 |
+| `src/assets/beauty/portrait-red.webp` | https://images.unsplash.com/photo-1794259677552-8e1449b92173 | 1920×2880 |
+| `src/assets/beauty/face-bw.webp` | https://images.unsplash.com/photo-1541715301255-12a4839b424a | 1400×2111 |
+| `src/assets/beauty/hair-copper.webp` | https://images.unsplash.com/photo-1614020863825-28a0bb7e3c3c | 1920×3412 |
+| `src/assets/beauty/eye-freckles.webp` | https://images.unsplash.com/photo-1692891089922-d08b5d1c2bcb | 1920×1280 |
+| `src/assets/beauty/foundation.webp` | https://images.unsplash.com/photo-1757990939660-dae8ef01aabf | 1920×2018 |
+| `src/assets/beauty/nails-red.webp` | https://images.unsplash.com/photo-1586973762963-9c610b87803d | 1920×2400 |
 
 ### dental
 
@@ -131,6 +159,11 @@
 | `src/assets/dental/consultation.webp` | https://images.unsplash.com/photo-1606811841689-23dfddce3e95 | 1920×1440 |
 | `src/assets/dental/brushes.webp` | https://images.unsplash.com/photo-1607613009820-a29f7bb81c04 | 1920×1920 |
 | `src/assets/dental/clinic-hall.webp` | https://images.unsplash.com/photo-1629909615184-74f495363b67 | 1920×1283 |
+| `src/assets/dental/patient-chair.webp` | https://images.unsplash.com/photo-1650803075918-efbee311735d | 1920×2400 |
+| `src/assets/dental/reception.webp` | https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc | 1920×1246 |
+| `src/assets/dental/smile.webp` | https://images.unsplash.com/photo-1654373535457-383a0a4d00f9 | 1920×2880 |
+| `src/assets/dental/panorama-xray.webp` | https://images.unsplash.com/photo-1777445374290-eedda5be8e5b | 1920×1440 |
+| `src/assets/dental/xray-monitor.webp` | https://images.unsplash.com/photo-1755526739866-c73f65b82f8e | 1920×1280 |
 
 ### construction
 
@@ -151,6 +184,13 @@
 | `src/assets/construction/site.webp` | https://images.unsplash.com/photo-1541888946425-d81bb19240f5 | 1920×1280 |
 | `src/assets/construction/chalet-dusk.webp` | https://images.unsplash.com/photo-1568605114967-8130f3a36994 | 1920×1280 |
 | `src/assets/construction/wood-house.webp` | https://images.unsplash.com/photo-1449844908441-8829872d2607 | 1920×1280 |
+| `src/assets/construction/villa-twilight.webp` | https://images.unsplash.com/photo-1759372945658-1e9f56e751bd | 1920×1920 |
+| `src/assets/construction/dark-house.webp` | https://images.unsplash.com/photo-1721815693498-cc28507c0ba2 | 1920×1920 |
+| `src/assets/construction/living-stove.webp` | https://images.unsplash.com/photo-1762545112336-646c69e4888b | 1920×1280 |
+| `src/assets/construction/hills-sunset.webp` | https://images.unsplash.com/photo-1644313608027-d9e838a61249 | 1920×1155 |
+| `src/assets/construction/tex-concrete.webp` | https://images.unsplash.com/photo-1536566482680-fca31930a0bd | 1000×1499 |
+| `src/assets/construction/tex-wood.webp` | https://images.unsplash.com/photo-1675528030748-d463ab87e8d5 | 1920×1277 |
+| `src/assets/construction/tex-roof.webp` | https://images.unsplash.com/photo-1770910452211-2e8fd91bc347 | 1920×1277 |
 
 ### fitness
 
@@ -173,6 +213,12 @@
 | `src/assets/fitness/group-class.webp` | https://images.unsplash.com/photo-1518611012118-696072aa579a | 1920×1280 |
 | `src/assets/fitness/abs.webp` | https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b | 1920×1280 |
 | `src/assets/fitness/yoga.webp` | https://images.unsplash.com/photo-1588286840104-8957b019727f | 1920×1280 |
+| `src/assets/fitness/gym-dark.webp` | https://images.unsplash.com/photo-1778828494354-9b717d36dc99 | 1920×1280 |
+| `src/assets/fitness/bag-dark.webp` | https://images.unsplash.com/photo-1632174400121-02726ed4dc7c | 1920×2880 |
+| `src/assets/fitness/pool.webp` | https://images.unsplash.com/photo-1782958995190-75701221aab4 | 1920×1440 |
+| `src/assets/fitness/athlete-back.webp` | https://images.unsplash.com/photo-1434682881908-b43d0467b798 | 1920×1275 |
+| `src/assets/fitness/yoga-sunset.webp` | https://images.unsplash.com/photo-1544367567-0f2fcb009e0b | 1920×1210 |
+| `src/assets/fitness/treadmills-dark.webp` | https://images.unsplash.com/photo-1740895307943-7878df384db1 | 1920×1280 |
 
 ## Шрифты
 
@@ -185,6 +231,7 @@
 | `@fontsource/cormorant-garamond` | OFL-1.1 | 5.3.0 |
 | `@fontsource/dela-gothic-one` | OFL-1.1 | 5.3.0 |
 | `@fontsource/exo-2` | OFL-1.1 | 5.3.0 |
+| `@fontsource/fira-sans-extra-condensed` | OFL-1.1 | 5.3.0 |
 | `@fontsource/geologica` | OFL-1.1 | 5.3.0 |
 | `@fontsource/golos-text` | OFL-1.1 | 5.3.0 |
 | `@fontsource/ibm-plex-mono` | OFL-1.1 | 5.3.0 |
@@ -192,6 +239,7 @@
 | `@fontsource/jost` | OFL-1.1 | 5.3.0 |
 | `@fontsource/literata` | OFL-1.1 | 5.3.0 |
 | `@fontsource/manrope` | OFL-1.1 | 5.3.0 |
+| `@fontsource/montserrat` | OFL-1.1 | 5.3.0 |
 | `@fontsource/onest` | OFL-1.1 | 5.3.1 |
 | `@fontsource/oswald` | OFL-1.1 | 5.3.0 |
 | `@fontsource/playfair-display` | OFL-1.1 | 5.3.0 |

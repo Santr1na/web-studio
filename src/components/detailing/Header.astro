@@ -5,8 +5,8 @@ import { studioInfo } from '../../data/detailing';
 const items = [
   { id: 'services', label: 'Услуги' },
   { id: 'works', label: 'Работы' },
+  { id: 'tech', label: 'Технология' },
   { id: 'calc', label: 'Расчёт' },
-  { id: 'booking', label: 'Запись' },
   { id: 'contacts', label: 'Контакты' },
 ];
 ---
@@ -17,12 +17,10 @@ const items = [
     </a>
     <nav class="lg-nav" aria-label="Разделы">
       <ol>
-        {items.map((it, i) => (
-          <li><a href={url(`#${it.id}`)}><span class="lg-nav__i">{String(i + 1).padStart(2, '0')}</span>{it.label}</a></li>
-        ))}
+        {items.map((it) => <li><a href={url(`#${it.id}`)}>{it.label}</a></li>)}
       </ol>
     </nav>
-    <a class="lg-btn lg-btn--amber lg-header__cta" href={url('#calc')}>Рассчитать</a>
+    <a class="lg-btn lg-btn--cut lg-header__cta" href={url('#booking')}>Записаться <svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <button class="lg-burger" type="button" data-nav-toggle aria-controls="lg-menu" aria-expanded="false">
       <span class="lg-burger__t lg-burger__t--open">Меню</span>
       <span class="lg-burger__t lg-burger__t--close">Закрыть</span>
@@ -38,7 +36,7 @@ const items = [
       </ol>
     </nav>
     <div class="lg-menu__foot">
-      <a class="lg-btn lg-btn--amber" href={url('#calc')}>Рассчитать стоимость</a>
+      <a class="lg-btn lg-btn--champ" href={url('#calc')}>Рассчитать стоимость</a>
       <p><a href={studioInfo.phoneHref}>{studioInfo.phone}</a> <span>демо-номер</span></p>
       <p>{studioInfo.address}<br />{studioInfo.hours}</p>
     </div>

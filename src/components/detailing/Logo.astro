@@ -1,14 +1,13 @@
 ---
-/** Знак Lumen Garage: панель кузова (L-контур) и отражённая в ней линия натриевого света. */
+/** Знак Lumen Garage: два наклонных штриха — блики света на лаке. */
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
 <span class:list={['lg-logo', { 'lg-logo--compact': compact }]}>
-  <svg class="lg-logo__mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" focusable="false">
-    <path d="M7 5.5v25h23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
-    <path d="M30.5 5.5H13" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2" />
-    <path d="M30.5 5.5V24" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2" />
-    <path class="lg-logo__beam" d="M11 26.5 29 8.5" fill="none" stroke="#F2A33A" stroke-width="2.2" stroke-linecap="square" />
+  <svg class="lg-logo__mark" viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" focusable="false">
+    <path d="M3 30 17 2h5L8 30z" fill="currentColor" opacity=".9" />
+    <path d="M15 30 29 2h4L19 30z" fill="currentColor" opacity=".55" />
+    <path d="M25 30 37 6" stroke="currentColor" stroke-width="1.2" opacity=".35" />
   </svg>
   {!compact && (
     <span class="lg-logo__word"><span class="lg-logo__a">Lumen</span><span class="lg-logo__b">Garage</span></span>

@@ -13,7 +13,7 @@ async function open(page: Page) {
 test.describe('Lumen Garage — детейлинг', () => {
   test('загружается без ошибок, один h1, без горизонтальной прокрутки, все фото на месте', async ({ page }) => {
     const errors = await open(page);
-    await expect(page.locator('#lg-h1')).toHaveText(/Свет ложится/);
+    await expect(page.locator('#lg-h1')).toHaveText(/Детейлинг\s*премиум-класса/i);
     expect(await countH1(page)).toBe(1);
     await expectNoHorizontalScroll(page);
     await expectImagesLoaded(page);

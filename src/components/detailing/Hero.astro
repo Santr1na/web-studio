@@ -2,52 +2,52 @@
 import { Image } from 'astro:assets';
 import { siteImages } from '../../utils/images';
 import { url } from '../../utils/url';
-import { studioInfo, services } from '../../data/detailing';
+import Icon from './Icon.astro';
 const img = siteImages('detailing');
+const row = [
+  { icon: 'shield', a: 'Защитные', b: 'покрытия', tab: 'ceramic' },
+  { icon: 'spark', a: 'Полировка', b: 'кузова', tab: 'polish' },
+  { icon: 'drop', a: 'Детейлинг', b: 'салона', tab: 'interior' },
+  { icon: 'layers', a: 'Оклейка', b: 'плёнкой', tab: 'ppf' },
+] as const;
+const chapters = ['Услуги', 'Технология', 'Работы', 'Расчёт'];
+const ids = ['services', 'tech', 'works', 'calc'];
 ---
 <section class="lg-hero" aria-labelledby="lg-h1">
   <div class="lg-hero__media" aria-hidden="true">
     <div class="lg-hero__img">
-      <Image
-        src={img['hero-challenger']}
-        alt=""
-        widths={[640, 960, 1280, 1600, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <Image src={img['porsche-964-studio']} alt="" widths={[768, 1280, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
-    <span class="lg-hero__sweep"></span>
+    <span class="lg-hero__beam lg-hero__beam--1"></span>
+    <span class="lg-hero__beam lg-hero__beam--2"></span>
   </div>
 
   <div class="lg-hero__content">
-    <p class="lg-hero__kicker">Студия детейлинга на Литейном</p>
-    <h1 id="lg-h1" class="lg-hero__title" data-lines>
-      <span><span>Свет</span></span> <span><span>ложится</span></span> <span><span>ровно</span></span>
+    <span class="lg-hero__corner" aria-hidden="true"></span>
+    <h1 id="lg-h1" class="lg-hero__title">
+      <span class="lg-hero__t1">Детейлинг</span>
+      <span class="lg-hero__t2">премиум-класса</span>
     </h1>
-    <div class="lg-hero__under">
-      <p class="lg-hero__lead">
-        Защитная плёнка, полировка и керамика для машин, которые хочется сохранить. Смета по классу автомобиля — за минуту.
-      </p>
-      <div class="lg-hero__act">
-        <a class="lg-btn lg-btn--amber" href={url('#calc')}>Рассчитать стоимость</a>
-        <a class="lg-link" href={url('#booking')}>Записаться на осмотр</a>
-      </div>
+    <p class="lg-hero__lead">Профессиональный уход, защита и восстановление вашего автомобиля в закрытом боксе на Литейном.</p>
+    <div class="lg-hero__act">
+      <a class="lg-btn lg-btn--champ" href={url('#services')}>Выбрать услугу <Icon name="arrow" size={20} /></a>
+      <a class="lg-hero__works" href={url('#works')}>
+        <span class="lg-hero__ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6.5 15 12l-6 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        Смотреть работы
+      </a>
     </div>
   </div>
 
-  <nav class="lg-hero__svc" aria-label="Услуги коротко">
-    <p class="lg-hero__svc-h">Услуги студии</p>
-    <ul>
-      {services.map((s) => <li><a href={url('#services')} data-open-svc={s.id}>{s.title}</a></li>)}
-    </ul>
+  <nav class="lg-hero__chap" aria-label="Разделы страницы">
+    <ol>
+      {chapters.map((c, i) => <li><a href={url(`#${ids[i]}`)} aria-label={c} data-chap={ids[i]}><span>{String(i + 1).padStart(2, '0')}</span></a></li>)}
+    </ol>
   </nav>
 
-  <dl class="lg-hero__spec">
-    <div><dt>Бокс</dt><dd>Три закрытых поста, свет 5600 K</dd></div>
-    <div><dt>Приёмка</dt><dd>Осмотр кузова вместе с вами</dd></div>
-    <div><dt>Режим</dt><dd>{studioInfo.hours}</dd></div>
-    <div><dt>Телефон</dt><dd><a href={studioInfo.phoneHref}>{studioInfo.phone}</a> <small>демо-номер</small></dd></div>
-  </dl>
-  <p class="lg-hero__credit">Иллюстрация, стоковое фото</p>
+  <ul class="lg-hero__row" aria-label="Основные услуги">
+    {row.map((r) => (
+      <li><a href={url('#services')} data-open-svc={r.tab}><Icon name={r.icon} size={30} /><span>{r.a}<br />{r.b}</span></a></li>
+    ))}
+  </ul>
+  <p class="lg-hero__credit">Фото — иллюстрация</p>
 </section>

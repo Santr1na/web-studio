@@ -1,0 +1,82 @@
+---
+/**
+ * «Технология»: синий технологичный раздел (по SECONDARY) — кадр с подсветкой выбранной зоны,
+ * сотовый «слой покрытия» проявляется вокруг точки. Выбор зоны — обычные кнопки; кадр лишь иллюстрирует.
+ */
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+import { zones } from '../../data/detailing';
+import Icon from './Icon.astro';
+const img = siteImages('detailing');
+const z0 = zones[0];
+const props = [
+  { icon: 'shield', t: 'Защита от сколов', s: 'полиуретановая плёнка' },
+  { icon: 'drop', t: 'Гидрофобный эффект', s: 'керамическое покрытие' },
+  { icon: 'sun', t: 'Защита от УФ', s: 'лак не выгорает' },
+  { icon: 'loop', t: 'Контроль', s: 'осмотр через 48 часов' },
+] as const;
+---
+<section class="lg-tech" id="tech" aria-labelledby="lg-tech-h">
+  <div class="lg-tech__head" data-reveal="up">
+    <p class="lg-tech__kicker">Технология</p>
+    <h2 id="lg-tech-h">Что и чем защищать</h2>
+    <p>Выберите зону кузова — подсветим её на схеме и расскажем, от чего она страдает и какое покрытие обычно ставим. Схема ознакомительная, точный план — после осмотра.</p>
+  </div>
+
+  <div class="lg-tech__grid" data-zones style={`--zx:${z0.x}%;--zy:${z0.y}%`}>
+    <div class="lg-tech__stage">
+      <Image src={img['neon-coupe']} alt="Тёмное купе в синей подсветке — иллюстрация к схеме зон" widths={[640, 1000, 1400]} sizes="(min-width: 1100px) 62vw, 100vw" class="lg-tech__img" />
+      <svg class="lg-tech__hex" aria-hidden="true">
+        <defs>
+          <pattern id="lg-hex" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1.1)">
+            <path d="M14 0 28 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33V48.5" fill="none" stroke="#5aa8ff" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#lg-hex)" />
+      </svg>
+      <span class="lg-tech__glow" aria-hidden="true"></span>
+      {zones.map((z, i) => (
+        <button type="button" class="lg-tech__dot" style={`left:${z.x}%;top:${z.y}%`} data-zone={z.id} aria-pressed={i === 0 ? 'true' : 'false'} tabindex="-1" aria-hidden="true"><span></span></button>
+      ))}
+      <p class="lg-tech__cap">Фото — иллюстрация</p>
+    </div>
+
+    <div class="lg-tech__side">
+      <div class="lg-tech__list" role="group" aria-label="Зоны кузова">
+        {zones.map((z, i) => (
+          <button type="button" class="lg-tech__zone" data-zone={z.id} aria-pressed={i === 0 ? 'true' : 'false'}>{z.label}</button>
+        ))}
+      </div>
+      <div class="lg-tech__card" aria-live="polite">
+        {zones.map((z, i) => (
+          <div class="lg-tech__info" data-zone-info={z.id} hidden={i !== 0}>
+            <h3>{z.label}</h3>
+            <p class="lg-tech__risk">{z.risk}</p>
+            <p>{z.advice}</p>
+            <a class="lg-tech__go" href={url('#services')} data-open-svc={z.svc}>{z.svcLabel}: состав и цена <Icon name="arrow" size={18} /></a>
+          </div>
+        ))}
+      </div>
+      <ul class="lg-tech__props">
+        {props.map((p) => <li><Icon name={p.icon} size={26} /><span><b>{p.t}</b>{p.s}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-zones]');
+  if (root) {
+    const pick = (id: string) => {
+      root.querySelectorAll<HTMLElement>('[data-zone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zone === id)));
+      root.querySelectorAll<HTMLElement>('[data-zone-info]').forEach((p) => (p.hidden = p.dataset.zoneInfo !== id));
+      const dot = root.querySelector<HTMLElement>(`.lg-tech__dot[data-zone="${id}"]`);
+      if (dot) { root.style.setProperty('--zx', dot.style.left); root.style.setProperty('--zy', dot.style.top); }
+    };
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-zone]');
+      if (b) pick(b.dataset.zone!);
+    });
+  }
+</script>

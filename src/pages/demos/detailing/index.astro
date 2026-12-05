@@ -1,6 +1,10 @@
 ---
-import '@fontsource/manrope/cyrillic-200.css';
-import '@fontsource/manrope/latin-200.css';
+import '@fontsource/montserrat/cyrillic-300.css';
+import '@fontsource/montserrat/latin-300.css';
+import '@fontsource/montserrat/cyrillic-300-italic.css';
+import '@fontsource/montserrat/latin-300-italic.css';
+import '@fontsource/montserrat/cyrillic-600.css';
+import '@fontsource/montserrat/latin-600.css';
 import '@fontsource/manrope/cyrillic-300.css';
 import '@fontsource/manrope/latin-300.css';
 import '@fontsource/manrope/cyrillic-400.css';
@@ -16,7 +20,7 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/detailing/Header.astro';
 import Hero from '../../../components/detailing/Hero.astro';
 import Services from '../../../components/detailing/Services.astro';
-import Interlude from '../../../components/detailing/Interlude.astro';
+import Tech from '../../../components/detailing/Tech.astro';
 import BeforeAfter from '../../../components/detailing/BeforeAfter.astro';
 import Works from '../../../components/detailing/Works.astro';
 import Process from '../../../components/detailing/Process.astro';
@@ -39,7 +43,7 @@ import { url } from '../../../utils/url';
   <main id="main">
     <Hero />
     <Services />
-    <Interlude />
+    <Tech />
     <BeforeAfter />
     <Works />
     <Process />
@@ -51,7 +55,7 @@ import { url } from '../../../utils/url';
   <Footer />
   <nav class="lg-dock" aria-label="Быстрые действия">
     <a class="lg-btn lg-btn--line" href={url('#calc')}>Рассчитать</a>
-    <a class="lg-btn lg-btn--amber" href={url('#booking')}>Записаться</a>
+    <a class="lg-btn lg-btn--champ" href={url('#booking')}>Записаться</a>
   </nav>
 </DemoLayout>
 
