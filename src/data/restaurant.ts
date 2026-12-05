@@ -51,11 +51,14 @@ export interface Dish {
   image?: string;
   /** показывать в подборке на главной */
   featured?: boolean;
+  /** блюдо сезонного меню: вкладка «Сезонное» и слайдер первого экрана */
+  seasonal?: boolean;
 }
 
 export const dishes: Dish[] = [
   // Закуски
   { id: 'tartare', cat: 'starters', name: 'Тартар из говядины на углях', desc: 'Вырезка, опалённая за секунды, желток, копчёная горчица', composition: 'говяжья вырезка, желток, копчёная горчица, каперсы, шалот, хлеб из печи', weight: '160 г', price: 890, tags: ['fire'], allergens: ['яйцо', 'горчица', 'глютен'], featured: true },
+  { id: 'caprese', cat: 'starters', name: 'Томаты и моцарелла', desc: 'Поздние томаты, базилик, бальзамик', composition: 'томаты, моцарелла, базилик, оливковое масло, бальзамический соус', weight: '230 г', price: 690, tags: ['veg'], allergens: ['молоко'], image: 'caprese', seasonal: true },
   { id: 'burrata', cat: 'starters', name: 'Буррата и печёные томаты', desc: 'Томаты из золы, масло с зелёным луком', composition: 'буррата, томаты черри, масло зелёного лука, базилик, хлеб', weight: '220 г', price: 760, tags: ['veg', 'fire'], allergens: ['молоко', 'глютен'] },
   { id: 'liver', cat: 'starters', name: 'Паштет из куриной печени', desc: 'Брусничный джем, тост из печи', composition: 'куриная печень, сливочное масло, коньяк, брусника, хлеб', weight: '150 г', price: 540, tags: [], allergens: ['молоко', 'глютен', 'алкоголь'] },
   { id: 'peppers', cat: 'starters', name: 'Перцы падрон', desc: 'Обжарены на чугуне, крупная соль, лимон', composition: 'перцы падрон, морская соль, лимон, оливковое масло', weight: '120 г', price: 480, tags: ['veg', 'fire', 'spicy'], allergens: [] },
@@ -74,6 +77,7 @@ export const dishes: Dish[] = [
   { id: 'octopus', cat: 'fish', name: 'Осьминог на углях', desc: 'Печёный картофель, айоли с дымом', composition: 'осьминог, картофель, айоли, копчёная паприка', weight: '230 г', price: 1650, tags: ['fire'], allergens: ['моллюски', 'яйцо'] },
 
   // Мясо
+  { id: 'duck', cat: 'meat', name: 'Утиная грудка с инжиром', desc: 'Инжир с решётки, перловка, соус на портвейне', composition: 'утиная грудка, инжир, перловка, портвейн, тимьян', weight: '320 г', price: 1650, tags: ['fire'], allergens: ['алкоголь', 'глютен'], image: 'duck-plate', seasonal: true },
   { id: 'steak', cat: 'meat', name: 'Рибай с углей', desc: 'Сухое вызревание 21 день, соль из золы', composition: 'рибай, соль, чёрный перец, тимьян; соус на выбор', weight: '350 г', price: 2900, tags: ['fire'], allergens: [], image: 'steak-cut', featured: true },
   { id: 'steak-frites', cat: 'meat', name: 'Стейк из бавета и картофель', desc: 'Картофель фри на говяжьем жире, соус беарнез', composition: 'бавет, картофель, говяжий жир, беарнез', weight: '420 г', price: 1490, tags: ['fire'], allergens: ['яйцо', 'молоко'], image: 'steak-frites' },
   { id: 'ribs', cat: 'meat', name: 'Свиные рёбра в дыму', desc: 'Шесть часов над ольхой, глазурь из вишни', composition: 'свиные рёбра, вишнёвая глазурь, маринованные огурцы, картофель', weight: '550 г', price: 1390, tags: ['fire'], allergens: ['горчица'], image: 'ribs', featured: true },
@@ -88,6 +92,7 @@ export const dishes: Dish[] = [
   { id: 'pepper-sauce', cat: 'bread', name: 'Перечный соус', desc: 'Сливки, коньяк, зелёный перец', composition: 'сливки, коньяк, зелёный перец, бульон', weight: '50 г', price: 180, tags: [], allergens: ['молоко', 'алкоголь'] },
 
   // Десерты
+  { id: 'cheesecake', cat: 'desserts', name: 'Печёный чизкейк', desc: 'Карамелизованная корка, сливочная середина', composition: 'сливочный сыр, сливки, яйцо, сахар, ваниль', weight: '140 г', price: 490, tags: ['veg'], allergens: ['молоко', 'яйцо'], image: 'cheesecake', seasonal: true },
   { id: 'caramel', cat: 'desserts', name: 'Мороженое с копчёной карамелью', desc: 'Карамель поливаем у стола', composition: 'сливочное мороженое, карамель на дыму, шоколадный бисквит, вафля', weight: '160 г', price: 520, tags: ['veg'], allergens: ['молоко', 'яйцо', 'глютен'], image: 'dessert-pour', featured: true },
   { id: 'panna', cat: 'desserts', name: 'Панна-котта и клубника', desc: 'Клубника, обожжённая на решётке', composition: 'сливки, ваниль, клубника, мята', weight: '150 г', price: 480, tags: ['veg'], allergens: ['молоко'], image: 'panna-cotta' },
   { id: 'apple', cat: 'desserts', name: 'Яблоко из печи', desc: 'Овсяный крамбл, сметанное мороженое', composition: 'яблоко, овсяные хлопья, масло, сметанное мороженое', weight: '200 г', price: 460, tags: ['veg', 'fire'], allergens: ['молоко', 'глютен'] },

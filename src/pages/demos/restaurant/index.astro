@@ -16,106 +16,105 @@ import { Image } from 'astro:assets';
 import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/restaurant/Header.astro';
 import Footer from '../../../components/restaurant/Footer.astro';
-import DishRow from '../../../components/restaurant/DishRow.astro';
 import DishDialog from '../../../components/restaurant/DishDialog.astro';
 import Events from '../../../components/restaurant/Events.astro';
 import Gallery from '../../../components/restaurant/Gallery.astro';
 import Banquet from '../../../components/restaurant/Banquet.astro';
 import Reservation from '../../../components/restaurant/Reservation.astro';
 import MapScheme from '../../../components/restaurant/MapScheme.astro';
-import TagMark from '../../../components/restaurant/TagMark.astro';
 import { siteImages } from '../../../utils/images';
 import { url } from '../../../utils/url';
-import { info, categories, dishes, tags, type TagKey } from '../../../data/restaurant';
+import { info, dishes } from '../../../data/restaurant';
 import { money } from '../../../utils/format';
 const img = siteImages('restaurant');
-const plates = ['ribs', 'stew', 'steak-frites', 'panna'].map((id) => dishes.find((d) => d.id === id)!).filter((d) => d && d.image);
-const featured = categories
-  .map((c) => ({ ...c, items: dishes.filter((d) => d.cat === c.id && d.featured) }))
-  .filter((c) => c.items.length);
+const discs: Record<string, string> = { duck: 'disc-duck', caprese: 'disc-caprese', cheesecake: 'disc-cheesecake' };
+const slides = ['duck', 'caprese', 'cheesecake'].map((id) => ({ ...dishes.find((d) => d.id === id)!, disc: discs[id] }));
+const withImg = (f: (d: (typeof dishes)[number]) => boolean) => dishes.filter((d) => d.image && f(d)).slice(0, 3);
+const groups = [
+  { id: 'season', label: 'Сезонное', items: withImg((d) => !!d.seasonal) },
+  { id: 'starters', label: 'Закуски', items: withImg((d) => d.cat === 'starters' || d.cat === 'vegetables') },
+  { id: 'mains', label: 'Основные блюда', items: ['steak', 'ribs', 'stew'].map((id) => dishes.find((d) => d.id === id)!) },
+  { id: 'desserts', label: 'Десерты', items: withImg((d) => d.cat === 'desserts') },
+  { id: 'drinks', label: 'Напитки', items: withImg((d) => d.cat === 'drinks') },
+];
 ---
 <DemoLayout
   slug="restaurant"
   title="Зола — ресторан кухни открытого огня"
-  description="Демо-сайт ресторана открытого огня: меню с поиском, афиша гастрономических вечеров, банкеты и бронирование стола."
-  themeColor="#1D1814"
+  description="Демо-сайт ресторана сезонной кухни: меню с поиском, афиша гастрономических вечеров, банкеты и бронирование стола."
+  themeColor="#F3EADF"
   bodyClass="site-restaurant"
 >
   <Header page="home" />
   <main id="main">
-    <!-- стр. 01 — мастхед -->
-    <section class="zl-hero2" aria-labelledby="zl-h1">
-      <div class="zl-hero2__img" aria-hidden="true">
-        <Image src={img['hero-fire']} widths={[640, 960, 1280, 1920]} sizes="100vw" alt="" loading="eager" fetchpriority="high" />
-      </div>
-      <div class="zl-hero2__top zl-wrap">
-        <p>Кухня открытого огня</p>
-        <p>{info.address}</p>
-        <p>{info.hoursShort}</p>
-      </div>
-      <div class="zl-hero2__body zl-wrap">
-        <h1 id="zl-h1" class="zl-hero2__word"><span class="zl-hero2__w" aria-hidden="true">Зола</span><span class="zl-sr">Зола — ресторан кухни открытого огня</span></h1>
-        <div class="zl-hero2__lede">
-          <p class="zl-hero__intro">Всё, что попадает на тарелку, сначала побывало на огне: в печи, на решётке или прямо в углях.</p>
-          <p class="zl-hero__sub">Ресторан на Кузнечной: обеды, ужины, гастрономические вечера и банкеты. Стол бронируется онлайн — без звонка.</p>
-          <div class="zl-hero__actions">
-            <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')}>Забронировать стол</a>
-            <a class="zl-link" href={url('demos/restaurant/menu/')}>Открыть меню</a>
-          </div>
+    <section class="zl-h3" aria-labelledby="zl-h1">
+      <div class="zl-h3__text">
+        <h1 id="zl-h1" class="zl-h3__title">Сезонная кухня <em>с&nbsp;характером</em></h1>
+        <p class="zl-h3__lead">Готовим из того, что созрело сейчас, — на дровяной печи и решётке над углями. Обеды, ужины, гастрономические вечера и банкеты на Кузнечной.</p>
+        <div class="zl-h3__act">
+          <a class="zl-btn zl-btn--ember" href={url('demos/restaurant/#reserve')}>Забронировать стол <span aria-hidden="true">↗</span></a>
+          <a class="zl-h3__play" href={url('demos/restaurant/#about')}><span class="zl-h3__ring" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3l7 5-7 5z" fill="currentColor"/></svg></span>О ресторане</a>
         </div>
       </div>
-      <p class="zl-hero2__cap">Повар у огня. Иллюстрация</p>
+      <div class="zl-h3__stage" data-plates>
+        <span class="zl-h3__shape" aria-hidden="true"></span>
+        <Image class="zl-h3__branch" src={img['olive-cut']} widths={[300, 600]} sizes="20vw" alt="" aria-hidden="true" loading="eager" />
+        {slides.map((d, i) => (
+          <figure class="zl-h3__plate" data-plate={i} hidden={i !== 0}>
+            <Image src={img[d.disc]} widths={[400, 700, 1000]} sizes="(max-width: 760px) 80vw, 40vw" alt={d.name} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+            <figcaption><button type="button" data-dish={d.id} aria-haspopup="dialog">{d.name}</button><span>{money(d.price)}</span></figcaption>
+          </figure>
+        ))}
+        <div class="zl-h3__nav">
+          <button type="button" class="zl-h3__arr" data-plate-prev aria-label="Предыдущее блюдо"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <p class="zl-h3__count" aria-live="polite"><b data-plate-n>01</b> <i></i> 0{slides.length}</p>
+          <button type="button" class="zl-h3__arr" data-plate-next aria-label="Следующее блюдо"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </div>
+      <p class="zl-h3__cap">Фото блюд — иллюстрации</p>
     </section>
 
-    <!-- стр. 02 — Подача -->
-    <section class="zl-plates zl-dark" aria-labelledby="plates-h">
-      <div class="zl-wrap">
-        <div class="zl-plates__head">
-          <p class="zl-folio"><span>стр. 02</span> Подача</p>
-          <h2 id="plates-h" class="zl-h2">С&nbsp;огня — на&nbsp;стол</h2>
+    <section class="zl-space" id="about" aria-labelledby="space-h">
+      <div class="zl-space__hall" data-reveal="wipe">
+        <Image src={img['warm-hall']} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 100vw, 50vw" alt="Вечерний зал ресторана с тёплым светом ламп" loading="lazy" />
+      </div>
+      <div class="zl-space__text">
+        <h2 id="space-h" class="zl-space__h">Гастрономическое пространство в&nbsp;сердце города</h2>
+        <p>Тёмное дерево, кирпич и живой огонь в глубине зала. Открытая кухня, бар у печи и каминный зал для праздников.</p>
+        <a class="zl-space__more" href={url('demos/restaurant/#fire')}>Узнать больше <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="zl-space__n" aria-hidden="true">01</p>
+      <div class="zl-space__fire" data-reveal="up">
+        <Image src={img['fireplace']} widths={[400, 700]} sizes="(max-width: 760px) 60vw, 22vw" alt="Камин с горящими дровами" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="zl-mtabs" id="menu" data-tabs aria-labelledby="menu-h">
+      <div class="zl-mtabs__head">
+        <h2 id="menu-h" class="zl-mtabs__h">Меню</h2>
+        <div class="zl-mtabs__pills" role="tablist" aria-label="Разделы меню">
+          {groups.map((g, i) => (
+            <button type="button" role="tab" id={`zl-tab-${g.id}`} aria-controls={`zl-panel-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.label}</button>
+          ))}
         </div>
-        <ul class="zl-plates__list" data-stagger>
-          {plates.map((d, i) => (
-            <li class:list={['zl-plate', i === 0 && 'zl-plate--lead']} data-reveal="up">
+        <a class="zl-mtabs__all" href={url('demos/restaurant/menu/')}>Смотреть всё меню <span aria-hidden="true">↗</span></a>
+      </div>
+      {groups.map((g, i) => (
+        <ul class="zl-mtabs__grid" role="tabpanel" id={`zl-panel-${g.id}`} aria-labelledby={`zl-tab-${g.id}`} hidden={i !== 0}>
+          {g.items.map((d) => (
+            <li class="zl-dcard">
               <button type="button" data-dish={d.id} aria-haspopup="dialog">
-                <span class="zl-plate__img"><Image src={img[d.image!]} widths={i === 0 ? [480, 800, 1200] : [360, 600, 900]} sizes={i === 0 ? '(max-width: 760px) 100vw, 42vw' : '(max-width: 760px) 50vw, 19vw'} alt={d.name} loading="lazy" /></span>
-                <span class="zl-plate__name">{d.name}</span>
-                <span class="zl-plate__meta">{d.desc}. <b>{money(d.price)}</b></span>
+                <span class="zl-dcard__img"><Image src={img[d.image!]} widths={[400, 700]} sizes="(max-width: 760px) 100vw, 30vw" alt="" loading="lazy" /></span>
+                <span class="zl-dcard__name">{d.name}</span>
+                <span class="zl-dcard__desc">{d.desc}</span>
+                <span class="zl-dcard__price">{money(d.price)}</span>
+                <span class="zl-dcard__arr" aria-hidden="true">↗</span>
               </button>
             </li>
           ))}
         </ul>
-        <p class="zl-plates__note">Нажмите на блюдо, чтобы увидеть состав и аллергены. Фото — иллюстрации, цены демонстрационные.</p>
-      </div>
-    </section>
-
-    <!-- стр. 04 — Меню (бумага) -->
-    <section class="zl-paper zl-spread zl-menu-spread" id="menu" aria-labelledby="menu-h">
-      <div class="zl-wrap zl-grid">
-        <header class="zl-spread__head">
-          <p class="zl-folio"><span>стр. 04</span> Меню</p>
-          <h2 id="menu-h" class="zl-h2">Сегодня у&nbsp;огня</h2>
-          <p class="zl-spread__lede">Карта меняется с сезоном. Здесь то, что заказывают чаще всего; полное меню — с поиском и составом каждого блюда.</p>
-          <ul class="zl-legend" aria-label="Условные обозначения">
-            {(Object.keys(tags) as TagKey[]).map((t) => <li><TagMark tag={t} title={false} /> {tags[t].label}</li>)}
-          </ul>
-          <a class="zl-btn zl-btn--coal" href={url('demos/restaurant/menu/')}>Всё меню, {dishes.length} позиций</a>
-        </header>
-        <div class="zl-card" data-reveal="mask" data-stagger-menu>
-          <p class="zl-card__title">Зола <span>избранное</span></p>
-          {featured.map((c) => (
-            <div class="zl-card__sec">
-              <h3 class="zl-card__cat">{c.name}</h3>
-              <ul class="zl-dishes">{c.items.map((d) => <DishRow dish={d} />)}</ul>
-            </div>
-          ))}
-          <p class="zl-card__foot">Цены демонстрационные. Нажмите на блюдо, чтобы увидеть состав и аллергены.</p>
-        </div>
-        <figure class="zl-menu-spread__fig">
-          <Image src={img['steak-cut']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 30vw" alt="Рибай средней прожарки нарезан на доске" loading="lazy" />
-          <figcaption>Рибай с углей, 350 г. Иллюстрация.</figcaption>
-        </figure>
-      </div>
+      ))}
+      <p class="zl-mtabs__note">Нажмите на блюдо — покажем состав и аллергены. Фото — иллюстрации, цены демонстрационные.</p>
     </section>
 
     <!-- стр. 08 — Огонь (уголь) -->
@@ -144,11 +143,12 @@ const featured = categories
     </section>
 
     <!-- стр. 12 — Афиша (бумага) -->
-    <section class="zl-paper zl-spread" id="events" aria-labelledby="events-h">
+    <section class="zl-olive zl-spread zl-evx" id="events" aria-labelledby="events-h">
+      <div class="zl-evx__ph" aria-hidden="true"><Image src={img['wine-pour']} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" alt="" loading="lazy" /></div>
       <div class="zl-wrap">
         <header class="zl-spread__head zl-spread__head--row">
-          <p class="zl-folio"><span>стр. 12</span> Афиша</p>
-          <h2 id="events-h" class="zl-h2">Гастрономические вечера</h2>
+          <p class="zl-folio"><span>Афиша</span></p>
+          <h2 id="events-h" class="zl-h2">Вечера в&nbsp;«Золе»</h2>
           <p class="zl-spread__lede">Один стол, одно меню, один вечер. Места ограничены, бронь — через форму стола: день и время подставятся сами.</p>
         </header>
         <Events />
@@ -217,3 +217,24 @@ const featured = categories
   </div>
   <DishDialog />
 </DemoLayout>
+
+<script>
+  import { initTabs } from '../../../scripts/tabs';
+  initTabs();
+  const stage = document.querySelector<HTMLElement>('[data-plates]');
+  if (stage) {
+    const figs = [...stage.querySelectorAll<HTMLElement>('[data-plate]')];
+    const n = stage.querySelector<HTMLElement>('[data-plate-n]')!;
+    let i = 0;
+    const show = (k: number) => {
+      i = (k + figs.length) % figs.length;
+      figs.forEach((f, j) => (f.hidden = j !== i));
+      n.textContent = String(i + 1).padStart(2, '0');
+    };
+    stage.querySelector('[data-plate-prev]')!.addEventListener('click', () => show(i - 1));
+    stage.querySelector('[data-plate-next]')!.addEventListener('click', () => show(i + 1));
+    let x0 = 0;
+    stage.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); });
+  }
+</script>

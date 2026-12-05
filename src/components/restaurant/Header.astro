@@ -8,6 +8,7 @@ const home = 'demos/restaurant/';
 const links = [
   { href: url('demos/restaurant/menu/'), label: 'Меню', no: '04', current: page === 'menu' },
   { href: url(`${home}#events`), label: 'Афиша', no: '12' },
+  { href: url(`${home}#about`), label: 'О ресторане', no: '02' },
   { href: url(`${home}#interior`), label: 'Интерьер', no: '16' },
   { href: url(`${home}#banquet`), label: 'Банкеты', no: '20' },
   { href: url(`${home}#contacts`), label: 'Контакты', no: '28' },
@@ -21,7 +22,7 @@ const links = [
         {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
     </nav>
-    <a class="zl-btn zl-btn--ember zl-header__cta" href={url(`${home}#reserve`)}>Забронировать стол</a>
+    <a class="zl-btn zl-btn--line zl-header__cta" href={url(`${home}#reserve`)}>Забронировать стол <span aria-hidden="true">→</span></a>
     <button class="zl-header__burger" type="button" data-nav-toggle aria-controls="zl-menu" aria-expanded="false">
       <span class="zl-burger" aria-hidden="true"><i></i><i></i></span>
       <span class="zl-sr">Открыть меню навигации</span>

@@ -1544,5 +1544,49 @@
   "h": 1440,
   "kb": 50,
   "edit": "отражено по горизонтали, номерной знак размыт"
+ },
+ {
+  "site": "restaurant",
+  "file": "src/assets/restaurant/disc-duck.webp",
+  "source": "https://images.unsplash.com/photo-1739660740431-68dbe10e999e",
+  "page": "https://unsplash.com/photos/a-white-plate-topped-with-a-piece-of-meat-covered-in-sauce-S8ZTfuHE0M8",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1000,
+  "h": 1000,
+  "kb": 69,
+  "edit": "круглое кадрирование"
+ },
+ {
+  "site": "restaurant",
+  "file": "src/assets/restaurant/disc-caprese.webp",
+  "source": "https://images.unsplash.com/photo-1769458313937-b5ad8f84942e",
+  "page": "https://unsplash.com/photos/caprese-salad-with-fresh-tomatoes-mozzarella-and-basil-vJ-qtXoD-V8",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1000,
+  "h": 1000,
+  "kb": 107,
+  "edit": "круглое кадрирование"
+ },
+ {
+  "site": "restaurant",
+  "file": "src/assets/restaurant/disc-cheesecake.webp",
+  "source": "https://images.unsplash.com/photo-1635327173758-85badf17f995",
+  "page": "https://unsplash.com/photos/a-piece-of-cheesecake-on-a-green-plate-z35wEXJ8kvA",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 1000,
+  "h": 1000,
+  "kb": 66,
+  "edit": "круглое кадрирование"
+ },
+ {
+  "site": "restaurant",
+  "file": "src/assets/restaurant/olive-cut.webp",
+  "source": "https://images.unsplash.com/photo-1682802247486-76fb26d6b0e1",
+  "page": "https://unsplash.com/photos/a-branch-of-an-olive-tree-with-green-leaves-g5B5HYZG9lc",
+  "license": "Unsplash License (https://unsplash.com/license)",
+  "w": 900,
+  "h": 1350,
+  "kb": 589,
+  "edit": "фон удалён"
  }
 ]

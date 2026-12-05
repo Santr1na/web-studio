@@ -32,6 +32,7 @@ test.describe('Зола — главная', () => {
 
   test('карточка блюда из подборки', async ({ page }) => {
     await page.goto(HOME);
+    await page.locator('#zl-tab-mains').click();
     await page.locator('#menu [data-dish="steak"]').click();
     const dlg = page.locator('dialog.zl-dialog');
     await expect(dlg).toBeVisible();
@@ -199,7 +200,7 @@ test.describe('Зола — меню', () => {
     const search = page.locator('[data-filter-search]');
     await search.fill('утин');
     await expect(count).toHaveText(String(filterDishes(dishes, 'утин').length));
-    await expect(page.locator('[data-filter-item]:visible')).toHaveCount(1);
+    await expect(page.locator('[data-filter-item]:visible')).toHaveCount(filterDishes(dishes, 'утин').length);
     await search.fill('');
     await page.locator('[data-filter-btn][data-value="veg"]').click();
     await expect(count).toHaveText(String(filterDishes(dishes, '', 'veg').length));

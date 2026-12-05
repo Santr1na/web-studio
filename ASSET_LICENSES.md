@@ -116,6 +116,10 @@
 | `src/assets/restaurant/caprese.webp` | https://images.unsplash.com/photo-1769458313937-b5ad8f84942e | 1400×2100 |
 | `src/assets/restaurant/cheesecake.webp` | https://images.unsplash.com/photo-1635327173758-85badf17f995 | 1920×1347 |
 | `src/assets/restaurant/wine-pour.webp` | https://images.unsplash.com/photo-1630369160823-64a072d91023 | 1920×2877 |
+| `src/assets/restaurant/disc-duck.webp` | https://images.unsplash.com/photo-1739660740431-68dbe10e999e | 1000×1000 |
+| `src/assets/restaurant/disc-caprese.webp` | https://images.unsplash.com/photo-1769458313937-b5ad8f84942e | 1000×1000 |
+| `src/assets/restaurant/disc-cheesecake.webp` | https://images.unsplash.com/photo-1635327173758-85badf17f995 | 1000×1000 |
+| `src/assets/restaurant/olive-cut.webp` | https://images.unsplash.com/photo-1682802247486-76fb26d6b0e1 | 900×1350 |
 
 ### beauty
 
