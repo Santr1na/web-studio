@@ -39,6 +39,24 @@ export const process = [
 ];
 
 /** Сопоставление проекта и фото, которое показывается, пока не сняты скриншоты */
+/** Фото-миниатюры проектов в витрине на главной — ключевой кадр первого экрана каждого демо */
+export const thumbShot: Record<string, string> = {
+  detailing: 'porsche-964-studio',
+  'tire-service': 'tread-macro',
+  'auto-service': 'bmw-hero',
+  restaurant: 'duck-plate',
+  beauty: 'portrait-red',
+  dental: 'patient-chair',
+  construction: 'villa-twilight',
+  fitness: 'athlete-tank',
+};
+
+/** Короткие подписи отраслей для миниатюр витрины */
+export const thumbLabel: Record<string, string> = {
+  detailing: 'Детейлинг', 'tire-service': 'Шиномонтаж', 'auto-service': 'Автосервис', restaurant: 'Ресторан',
+  beauty: 'Салон красоты', dental: 'Стоматология', construction: 'Строительство', fitness: 'Фитнес-клуб',
+};
+
 export const fallbackShot: Record<string, string> = {
   detailing: 'hero-challenger',
   'tire-service': 'wheel-wrench',

@@ -1,0 +1,133 @@
+---
+/**
+ * Витрина на главной: ноутбук и телефон показывают один и тот же демо-сайт.
+ * Стрелки, миниатюры, клавиатура и свайп переключают обе картинки, название, счётчик и ссылку синхронно.
+ * Скриншоты — статичные изображения настоящих страниц; сами сайты открываются по кнопке.
+ */
+import { Image } from 'astro:assets';
+import ProjectShot from './ProjectShot.astro';
+import { projects } from '../../data/projects';
+import { thumbShot, thumbLabel } from '../../data/portfolio';
+import { siteImages } from '../../utils/images';
+import { url } from '../../utils/url';
+const total = String(projects.length).padStart(2, '0');
+const thumbs = projects.map((p) => siteImages(p.slug)[thumbShot[p.slug]]);
+---
+<div class="pf-show" data-show data-view="both" data-index="0" aria-roledescription="витрина" aria-label="Демо-сайты: компьютер и телефон">
+  <div class="pf-show__stage" data-show-stage>
+    <div class="pf-show__laptop">
+      <div class="pf-show__lid">
+        <div class="pf-show__screen">
+          {projects.map((p, i) => (
+            <div class="pf-show__slide" data-slide={i} data-active={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'}>
+              <ProjectShot slug={p.slug} eager={i === 0} sizes="(max-width: 860px) 92vw, 46vw" widths={[640, 960, 1280]}
+                alt={`${p.name}: первый экран демо-сайта на компьютере, скриншот`} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="pf-show__base" aria-hidden="true"></div>
+    </div>
+    <div class="pf-show__phone">
+      <div class="pf-show__pscreen">
+        {projects.map((p, i) => (
+          <div class="pf-show__slide" data-slide={i} data-active={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'}>
+            <ProjectShot slug={p.slug} kind="mobile" eager={i === 0} sizes="(max-width: 860px) 40vw, 14vw" widths={[240, 390, 600]}
+              alt={`${p.name}: первый экран демо-сайта на телефоне, скриншот`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="pf-show__bar">
+    <div class="pf-show__arrows">
+      <button type="button" data-show-prev aria-label="Предыдущий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+      <button type="button" data-show-next aria-label="Следующий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+    </div>
+    <p class="pf-show__count" aria-live="polite"><span class="pf-visually-hidden">Проект </span><b data-show-n>01</b> / {total}<span class="pf-visually-hidden">: <span data-show-sr>{projects[0].name}</span></span></p>
+    <a class="pf-show__name" href={url(`demos/${projects[0].slug}/`)} data-show-name>
+      <span data-show-title>{projects[0].name}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+    </a>
+    <div class="pf-show__views" role="group" aria-label="Крупнее показать">
+      <button type="button" data-view-btn="desktop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4" /></svg>Десктоп</button>
+      <button type="button" data-view-btn="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2" /></svg>Мобайл</button>
+    </div>
+    <a class="pf-show__open" href={url(`demos/${projects[0].slug}/`)} data-show-open>Открыть проект <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg></a>
+  </div>
+
+  <div class="pf-show__thumbs">
+    <div class="pf-show__thead">
+      <h2 class="pf-show__th">Демо-проекты</h2>
+      <p>Восемь концептов сайтов для разных отраслей. Скриншоты — настоящие страницы демо.</p>
+    </div>
+    <ul class="pf-show__list">
+      {projects.map((p, i) => (
+        <li>
+          <button type="button" data-show-to={i} aria-pressed={i === 0 ? 'true' : 'false'} data-slug={p.slug} data-name={p.name} aria-label={`${p.name}, ${p.niche.toLowerCase()}: показать в витрине`}>
+            <Image src={thumbs[i]} alt="" widths={[240, 400]} sizes="(max-width: 860px) 40vw, 12vw" loading="lazy" format="webp" quality={72} />
+            <span>{thumbLabel[p.slug]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-show]');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-show-to]')];
+    const n = thumbs.length;
+    const num = root.querySelector('[data-show-n]')!;
+    const sr = root.querySelector('[data-show-sr]')!;
+    const title = root.querySelector('[data-show-title]')!;
+    const nameLink = root.querySelector<HTMLAnchorElement>('[data-show-name]')!;
+    const open = root.querySelector<HTMLAnchorElement>('[data-show-open]')!;
+    const base = open.getAttribute('href')!.replace(/demos\/[^/]+\/$/, '');
+    let cur = 0;
+    const go = (i: number) => {
+      cur = (i + n) % n;
+      root.dataset.index = String(cur);
+      slides.forEach((s) => {
+        const on = Number(s.dataset.slide) === cur;
+        s.dataset.active = String(on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      thumbs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === cur)));
+      const t = thumbs[cur];
+      num.textContent = String(cur + 1).padStart(2, '0');
+      title.textContent = sr.textContent = t.dataset.name!;
+      nameLink.href = open.href = `${base}demos/${t.dataset.slug}/`;
+    };
+    thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    root.querySelector('[data-show-prev]')!.addEventListener('click', () => go(cur - 1));
+    root.querySelector('[data-show-next]')!.addEventListener('click', () => go(cur + 1));
+    // Клавиатура: стрелки влево/вправо, когда фокус внутри витрины (кроме полей ввода)
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+      if ((e.target as HTMLElement).matches('[data-show-to]')) thumbs[cur].focus();
+    });
+    // Свайп по паре устройств
+    const stage = root.querySelector<HTMLElement>('[data-show-stage]')!;
+    let x0: number | null = null, y0 = 0;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+    // Десктоп / Мобайл: повторное нажатие возвращает обе версии
+    const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-view-btn]')];
+    viewBtns.forEach((b) => b.addEventListener('click', () => {
+      const v = root.dataset.view === b.dataset.viewBtn ? 'both' : b.dataset.viewBtn!;
+      root.dataset.view = v;
+      viewBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.viewBtn === v)));
+    }));
+  }
+</script>

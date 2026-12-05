@@ -16,20 +16,85 @@ for (const path of pages) {
   });
 }
 
-test('главная: индекс работ ведёт на кейсы, «Открыть сайт» — на демо', async ({ page }, info) => {
+test('витрина: компьютер и телефон показывают один проект и переключаются синхронно', async ({ page }) => {
   await page.goto('');
-  const items = page.locator('[data-index-item]');
-  await expect(items).toHaveCount(projects.length);
-  if (info.project.name === 'desktop') {
-    await items.nth(3).hover();
-    await expect(page.locator('[data-stage="3"]')).toHaveAttribute('data-active', 'true');
-    await expect(page.locator('[data-stage-link]')).toHaveAttribute('href', /demos\/restaurant\/$/);
-  }
-  await items.nth(1).click();
-  await expect(page).toHaveURL(/projects\/tire-service\/$/);
-  await page.getByRole('link', { name: 'Открыть сайт' }).first().click();
-  await expect(page).toHaveURL(/demos\/tire-service\/$/);
+  const show = page.locator('[data-show]');
+  const laptop = page.locator('.pf-show__screen [data-slide][data-active="true"]');
+  const phone = page.locator('.pf-show__pscreen [data-slide][data-active="true"]');
+  // по умолчанию видны оба устройства с первым проектом
+  await expect(show).toHaveAttribute('data-view', 'both');
+  await expect(page.locator('.pf-show__laptop')).toBeVisible();
+  await expect(page.locator('.pf-show__phone')).toBeVisible();
+  await expect(laptop).toHaveCount(1);
+  await expect(laptop).toHaveAttribute('data-slide', '0');
+  await expect(phone).toHaveAttribute('data-slide', '0');
+  await expect(page.locator('[data-show-n]')).toHaveText('01');
+  await expect(page.locator('[data-show-open]')).toHaveAttribute('href', /demos\/detailing\/$/);
+  // стрелка вперёд
+  await page.locator('[data-show-next]').click();
+  await expect(laptop).toHaveAttribute('data-slide', '1');
+  await expect(phone).toHaveAttribute('data-slide', '1');
+  await expect(page.locator('[data-show-n]')).toHaveText('02');
+  await expect(page.locator('[data-show-title]')).toHaveText(projects[1].name);
+  await expect(page.locator('[data-show-name]')).toHaveAttribute('href', /demos\/tire-service\/$/);
+  // назад с первого — на последний
+  await page.locator('[data-show-prev]').click();
+  await page.locator('[data-show-prev]').click();
+  await expect(page.locator('[data-show-n]')).toHaveText(String(projects.length).padStart(2, '0'));
+  await expect(phone).toHaveAttribute('data-slide', String(projects.length - 1));
+  // миниатюра
+  const thumbs = page.locator('[data-show-to]');
+  await expect(thumbs).toHaveCount(projects.length);
+  await thumbs.nth(3).click();
+  await expect(thumbs.nth(3)).toHaveAttribute('aria-pressed', 'true');
+  await expect(laptop).toHaveAttribute('data-slide', '3');
+  await expect(phone).toHaveAttribute('data-slide', '3');
+  await expect(page.locator('[data-show-open]')).toHaveAttribute('href', /demos\/restaurant\/$/);
+  // клавиатура: стрелка вправо на миниатюре
+  await thumbs.nth(3).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(laptop).toHaveAttribute('data-slide', '4');
+  await expect(thumbs.nth(4)).toBeFocused();
+  // «Открыть проект» ведёт на настоящий демо-сайт
+  await page.locator('[data-show-open]').click();
+  await expect(page).toHaveURL(/demos\/beauty\/$/);
   await expect(page.getByTestId('back-to-portfolio')).toBeVisible();
+});
+
+test('витрина: «Десктоп» и «Мобайл» увеличивают одно превью, повторное нажатие возвращает оба', async ({ page }) => {
+  await page.goto('');
+  const show = page.locator('[data-show]');
+  const desk = page.locator('[data-view-btn="desktop"]');
+  const mob = page.locator('[data-view-btn="mobile"]');
+  await mob.click();
+  await expect(show).toHaveAttribute('data-view', 'mobile');
+  await expect(mob).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.pf-show__phone')).toBeVisible();
+  await desk.click();
+  await expect(show).toHaveAttribute('data-view', 'desktop');
+  await expect(mob).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.pf-show__phone')).toBeHidden();
+  await desk.click();
+  await expect(show).toHaveAttribute('data-view', 'both');
+  await expect(page.locator('.pf-show__phone')).toBeVisible();
+  // переключение проекта в увеличенном режиме не сбрасывает режим и меняет обе картинки
+  await mob.click();
+  await page.locator('[data-show-next]').click();
+  await expect(show).toHaveAttribute('data-view', 'mobile');
+  await expect(page.locator('.pf-show__pscreen [data-slide][data-active="true"]')).toHaveAttribute('data-slide', '1');
+  await expect(page.locator('.pf-show__screen [data-slide][data-active="true"]')).toHaveAttribute('data-slide', '1');
+});
+
+test('витрина: свайп по устройствам на телефоне, без автопрокрутки', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'жест проверяется в мобильном профиле');
+  await page.goto('');
+  const n = page.locator('[data-show-n]');
+  await page.waitForTimeout(3000);
+  await expect(n).toHaveText('01');
+  const box = (await page.locator('[data-show-stage]').boundingBox())!;
+  await page.locator('[data-show-stage]').dispatchEvent('touchstart', { touches: [{ identifier: 1, clientX: box.x + box.width * 0.8, clientY: box.y + 40 }] });
+  await page.locator('[data-show-stage]').dispatchEvent('touchend', { changedTouches: [{ identifier: 1, clientX: box.x + box.width * 0.2, clientY: box.y + 46 }] });
+  await expect(n).toHaveText('02');
 });
 
 test('каталог: фильтр по отраслям', async ({ page }) => {

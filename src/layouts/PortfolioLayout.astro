@@ -3,6 +3,12 @@ import '@fontsource/unbounded/cyrillic-500.css';
 import '@fontsource/unbounded/latin-500.css';
 import '@fontsource/unbounded/cyrillic-600.css';
 import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/manrope/cyrillic-400.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/cyrillic-500.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/cyrillic-700.css';
+import '@fontsource/manrope/latin-700.css';
 import '@fontsource/onest/cyrillic-400.css';
 import '@fontsource/onest/latin-400.css';
 import '@fontsource/onest/cyrillic-500.css';
@@ -39,7 +45,7 @@ const year = new Date().getFullYear();
 <html lang="ru">
   <head>
     <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
-    <BaseHead title={fullTitle} description={description} ogImage={ogImage} themeColor="#F1F1ED" siteName={studio.name} />
+    <BaseHead title={fullTitle} description={description} ogImage={ogImage} themeColor="#F6EFE7" siteName={studio.name} />
   </head>
   <body class="site-portfolio">
     <a class="pf-skip" href="#main">Перейти к содержанию</a>
@@ -47,9 +53,7 @@ const year = new Date().getFullYear();
       <div class="pf-wrap pf-header__in">
         <a class="pf-logo" href={url('/')} aria-label={`${studio.name} — на главную`}>
           <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-            <rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
-            <path d="M27 12.5c-1.6-1.6-4-2.5-6.6-2.5-4 0-6.9 2.1-6.9 5.3 0 7 13.6 3.6 13.6 10.1 0 3.2-3 5.1-7 5.1-3 0-5.6-1.1-7.3-3" fill="none" stroke="currentColor" stroke-width="2.6" />
-            <rect x="29" y="27" width="5" height="5" fill="var(--pf-blue)" />
+            <path d="M31 9.5c-2-2.2-5-3.5-8.6-3.5C16.6 6 12.5 9 12.5 13.4c0 9.4 17.5 5 17.5 13.6 0 4.2-4 7-9.4 7-4 0-7.6-1.5-10-4" fill="none" stroke="var(--pf-bronze, #a87648)" stroke-width="5.2" stroke-linecap="round" transform="skewX(-12) translate(5 0)" />
           </svg>
           <span>{studio.shortName}<small>Studio</small></span>
         </a>
