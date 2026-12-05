@@ -31,6 +31,8 @@ export interface Project {
   /** Художественное направление в двух словах */
   direction: string;
   palette: { name: string; hex: string }[];
+  /** Цвета панели проекта в портфолио: фон, текст, акцент — из палитры самого демо */
+  brand: { bg: string; fg: string; accent: string };
   fonts: string[];
   /** Дополнительные страницы демо (кроме главной) */
   pages?: { title: string; path: string }[];
@@ -40,6 +42,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'detailing',
+    brand: { bg: '#0E1013', fg: '#F1EFE9', accent: '#F3A23A' },
     name: 'Lumen Garage',
     niche: 'Детейлинг и защита кузова',
     of: 'студии детейлинга Lumen Garage',
@@ -66,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tire-service',
+    brand: { bg: '#FFD21F', fg: '#1B1B1A', accent: '#1B1B1A' },
     name: 'Протектор',
     niche: 'Сеть шиномонтажей',
     of: 'сети шиномонтажей «Протектор»',
@@ -93,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'auto-service',
+    brand: { bg: '#EDEEE9', fg: '#15181A', accent: '#FF5A1A' },
     name: 'Кардан',
     niche: 'Технический центр',
     of: 'автосервиса «Кардан»',
@@ -120,6 +125,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'restaurant',
+    brand: { bg: '#1D1814', fg: '#F2E8D8', accent: '#E0754F' },
     name: 'Зола',
     niche: 'Ресторан открытого огня',
     of: 'ресторана «Зола»',
@@ -147,6 +153,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'beauty',
+    brand: { bg: '#5B1F1C', fg: '#F3EEE4', accent: '#BE863C' },
     name: 'Охра',
     niche: 'Салон красоты',
     of: 'салона красоты «Охра»',
@@ -173,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dental',
+    brand: { bg: '#1E3A33', fg: '#F7F4EE', accent: '#E8D9C8' },
     name: 'Тридцать два',
     niche: 'Стоматологическая клиника',
     of: 'стоматологической клиники «Тридцать два»',
@@ -198,6 +206,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'construction',
+    brand: { bg: '#E8E3D8', fg: '#23211E', accent: '#7E5833' },
     name: 'Рельеф',
     niche: 'Архитектура и строительство домов',
     of: 'архитектурно-строительного бюро «Рельеф»',
@@ -224,6 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fitness',
+    brand: { bg: '#0C0C0C', fg: '#F5F5F2', accent: '#C6FF1A' },
     name: 'Темп',
     niche: 'Фитнес-клуб',
     of: 'фитнес-клуба «Темп»',

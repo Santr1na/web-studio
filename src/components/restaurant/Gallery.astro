@@ -11,7 +11,7 @@ const items = [
 ];
 const big = await Promise.all(items.map((i) => getImage({ src: img[i.key], width: 1920, format: 'webp' })));
 ---
-<div class="zl-gallery">
+<div class="zl-gallery" tabindex="0" role="region" aria-label="Галерея зала, прокручивается горизонтально">
   {items.map((it, i) => (
     <figure class:list={['zl-gallery__item', it.cls]}>
       <a href={big[i].src} data-lightbox="interior" data-caption={`Рис. ${i + 1}. ${it.cap}. Иллюстрация.`}>

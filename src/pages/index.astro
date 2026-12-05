@@ -8,14 +8,12 @@ import { studio, generalMessage } from '../data/site';
 import ContactLinks from '../components/portfolio/ContactLinks.astro';
 import Prices from '../components/portfolio/Prices.astro';
 import { url } from '../utils/url';
-const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
 ---
 <PortfolioLayout>
   <section class="pf-hero" aria-labelledby="hero-title">
     <div class="pf-wrap pf-hero__grid">
       <div>
-        <h1 id="hero-title" class="pf-display">Сайты, через которые записываются</h1>
+        <h1 id="hero-title" class="pf-display pf-hero__h1" data-lines><span><span>Сайты,</span></span> <span><span>через которые</span></span> <span><span>записываются</span></span></h1>
         <p class="pf-lede">
           Я {studio.author}, независимый веб-разработчик. Делаю сайты для автосервисов, ресторанов, салонов, клиник
           и строительных компаний: с онлайн-записью, калькуляторами стоимости и мобильной версией, которой удобно
@@ -54,53 +52,39 @@ const rest = projects.filter((p) => !p.featured);
     </div>
   </section>
 
-  <section class="pf-section" id="work" aria-labelledby="work-title">
-    <div class="pf-wrap">
-      <div class="pf-section__head">
-        <h2 id="work-title" class="pf-h2">Избранные работы</h2>
-        <p class="pf-lede">
-          Каждый сайт — отдельный бренд со своей типографикой, палитрой и сценарием. Калькуляторы считают,
-          фильтры фильтруют, запись проходит до конца — только без настоящей отправки данных.
-        </p>
-      </div>
-      <div class="pf-works">
-        {featured.map((p) => (
-          <article class="pf-work" aria-labelledby={`w-${p.slug}`}>
-            <a class="pf-work__media" href={url(`demos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
-              <div class="pf-work__desk"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 60vw" widths={[640, 960, 1280, 1600]} alt="" /></div>
-              <div class="pf-work__phone"><ProjectShot slug={p.slug} kind="mobile" sizes="(max-width: 860px) 24vw, 15vw" widths={[200, 320, 480]} alt="" /></div>
-            </a>
-            <div class="pf-work__body">
-              <p class="pf-work__cat">{categories[p.category]}</p>
-              <h3 class="pf-h3" id={`w-${p.slug}`}>{p.name}</h3>
-              <p class="pf-work__niche">{p.niche}</p>
-              <p>{p.summary}</p>
-              <ul class="pf-work__features">{p.features.slice(0, 4).map((f) => <li>{f}</li>)}</ul>
-              <div class="pf-actions">
-                <a class="pf-btn" href={url(`demos/${p.slug}/`)}>Открыть сайт</a>
-                <a class="pf-link" href={url(`projects/${p.slug}/`)}>Подробнее о проекте</a>
+  <section class="pf-reel" id="work" aria-labelledby="work-title">
+    <div class="pf-wrap pf-reel__head">
+      <h2 id="work-title" class="pf-reel__title" data-lines><span><span>Восемь</span></span> <span><span>сайтов,</span></span> <span><span>восемь характеров</span></span></h2>
+      <p class="pf-lede" data-reveal="up">
+        Каждый сайт — отдельный бренд со своей типографикой, палитрой и сценарием. Калькуляторы считают,
+        фильтры фильтруют, запись проходит до конца — только без настоящей отправки данных.
+      </p>
+    </div>
+    <ol class="pf-reel__list">
+      {projects.map((p, i) => (
+        <li class={`pf-panel pf-panel--${i % 2 ? 'r' : 'l'}`} style={`--b-bg:${p.brand.bg};--b-fg:${p.brand.fg};--b-ac:${p.brand.accent}`}>
+          <article class="pf-panel__in" aria-labelledby={`w-${p.slug}`}>
+            <div class="pf-panel__text">
+              <p class="pf-panel__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}<span>/{String(projects.length).padStart(2, '0')}</span></p>
+              <h3 class="pf-panel__name" id={`w-${p.slug}`}>{p.name}</h3>
+              <p class="pf-panel__niche">{p.niche} · {categories[p.category]}</p>
+              <p class="pf-panel__sum">{p.summary}</p>
+              <ul class="pf-panel__feat">{p.features.slice(0, 3).map((f) => <li>{f}</li>)}</ul>
+              <div class="pf-panel__act">
+                <a class="pf-panel__btn" href={url(`demos/${p.slug}/`)}>Открыть сайт</a>
+                <a class="pf-panel__more" href={url(`projects/${p.slug}/`)}>Как устроен</a>
               </div>
             </div>
+            <a class="pf-panel__media" href={url(`demos/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+              <span class="pf-panel__desk" data-reveal="iris"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 62vw" widths={[640, 960, 1280, 1600]} alt="" /></span>
+              <span class="pf-panel__phone" data-reveal="up"><ProjectShot slug={p.slug} kind="mobile" sizes="(max-width: 860px) 30vw, 14vw" widths={[200, 320, 480]} alt="" /></span>
+            </a>
           </article>
-        ))}
-      </div>
-
-      <div class="pf-more">
-        <h3 class="pf-h3">И ещё {rest.length} сайта</h3>
-        <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы по отраслям</a>
-      </div>
-      <div class="pf-grid" style="margin-top: 32px">
-        {rest.map((p) => (
-          <article class="pf-tile">
-            <a class="pf-tile__shot" href={url(`demos/${p.slug}/`)} tabindex="-1" aria-hidden="true"><ProjectShot slug={p.slug} sizes="(max-width: 860px) 92vw, 30vw" widths={[480, 800]} alt="" /></a>
-            <div class="pf-tile__row">
-              <h3 class="pf-h3"><a href={url(`projects/${p.slug}/`)}>{p.name}</a></h3>
-              <a class="pf-link" href={url(`demos/${p.slug}/`)} aria-label={`Открыть сайт ${p.name}`}>Открыть</a>
-            </div>
-            <p>{p.niche}. {p.summary}</p>
-          </article>
-        ))}
-      </div>
+        </li>
+      ))}
+    </ol>
+    <div class="pf-wrap pf-reel__foot">
+      <a class="pf-btn pf-btn--ghost" href={url('projects/')}>Все работы по отраслям</a>
     </div>
   </section>
 

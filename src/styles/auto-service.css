@@ -613,3 +613,52 @@ html.as-lock { overflow: hidden; }
   .site-auto-service .as-pal__st { grid-area: s; }
   .site-auto-service .as-pal__foot { display: none; }
 }
+
+/* ════════════ Кардан 2.0 — «прецизионная лаборатория»: графит, макро, сигнальный оранжевый ════════════ */
+.site-auto-service { --m-dur: .65s; --m-ease: cubic-bezier(.3,.8,.2,1); --m-dist: 16px; --m-stagger: 45ms; }
+.site-auto-service .as-hero, .site-auto-service .as-menu { background-image: none; }
+.site-auto-service .as-hero { background: #121517; color: #ECEDE8; border-bottom: 0; position: relative; isolation: isolate; overflow: hidden; }
+.site-auto-service .as-hero::before { content: ''; position: absolute; inset: auto -10% -40% 30%; height: 80%; z-index: -1; background: radial-gradient(closest-side, rgb(255 90 26 / .16), transparent); }
+.site-auto-service .as-hero__sheet { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); padding-top: clamp(40px, 6vw, 88px); }
+.site-auto-service .as-hero h1 { color: #F4F4F0; font-size: clamp(44px, 5.4vw, 88px); font-weight: 600; letter-spacing: -0.045em; }
+.site-auto-service .as-hero__lead { color: #B9BDB8; }
+.site-auto-service .as-hero .as-btn--line { color: #F4F4F0; border-color: rgb(244 244 240 / .45); }
+.site-auto-service .as-hero .as-btn--line:hover { background: #F4F4F0; color: var(--ink); }
+.site-auto-service .as-hero__facts { background: transparent; border-color: rgb(244 244 240 / .22); }
+.site-auto-service .as-hero__facts div { border-left-color: rgb(244 244 240 / .22); }
+.site-auto-service .as-hero__facts dt { color: #8D928C; }
+.site-auto-service .as-hero__facts dd { color: #fff; }
+.site-auto-service .as-hero__frame { border: 0; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; }
+.site-auto-service .as-hero__img { filter: grayscale(.85) contrast(1.18) brightness(.82); transform: scale(1.02); }
+.site-auto-service .as-hero__dot { border-color: #121517; box-shadow: 0 0 0 4px rgb(255 90 26 / .28); }
+.motion .site-auto-service .as-hero__dot { animation: as-ping 2.4s ease-out infinite; }
+.site-auto-service .as-hero__dot:nth-child(odd) { animation-delay: 1.2s; }
+@keyframes as-ping { 0% { box-shadow: 0 0 0 0 rgb(255 90 26 / .6); } 70%, 100% { box-shadow: 0 0 0 14px rgb(255 90 26 / 0); } }
+.motion .site-auto-service .as-hero__leaders line { stroke-dasharray: 200; stroke-dashoffset: 200; animation: as-draw 1.2s cubic-bezier(.6,0,.2,1) .4s forwards; }
+@keyframes as-draw { to { stroke-dashoffset: 0; } }
+.site-auto-service .as-hero__pos { background: #121517; color: #fff; border-color: var(--sig); }
+.site-auto-service .as-hero__pos:hover, .site-auto-service .as-hero__pos:focus-visible { background: var(--sig); color: var(--ink); }
+.site-auto-service .as-hero__spec { background: transparent; border: 0; border-top: 1px solid rgb(244 244 240 / .2); }
+.site-auto-service .as-hero__spec-h { border-bottom-color: rgb(244 244 240 / .2); color: #ECEDE8; padding-inline: 0; }
+.site-auto-service .as-hero__spec-h span, .site-auto-service .as-hero__spec code { color: #8D928C; }
+.site-auto-service .as-hero__spec li { border-color: rgb(244 244 240 / .1); }
+.site-auto-service .as-hero__spec a { color: #ECEDE8; transition: background-color .2s, color .2s; }
+.site-auto-service .as-hero__spec a:hover { background: rgb(255 90 26 / .12); }
+.site-auto-service .as-hero__spec-n { border-color: var(--sig); color: var(--sig); }
+.site-auto-service .as-stamp { background: #0D0F10; color: #ECEDE8; border-color: rgb(244 244 240 / .2); }
+.site-auto-service .as-stamp > div { border-left-color: rgb(244 244 240 / .2); }
+.site-auto-service .as-stamp span { color: #8D928C; }
+
+/* Виды работ: подборщик неисправности — большой макрокадр меняется вместе со строкой */
+.site-auto-service .as-cat__photo { position: sticky; top: calc(var(--head) + 24px); align-self: start; border-radius: 4px; overflow: hidden; background: #121517; }
+.site-auto-service .as-cat__ph img { filter: grayscale(.7) contrast(1.12); transition: transform 1.2s var(--m-ease), filter .6s; }
+.site-auto-service .as-cat__ph[data-active='true'] img { filter: grayscale(.2) contrast(1.08); transform: scale(1.04); }
+.site-auto-service .as-cat__row { transition: background-color .25s, padding .3s var(--m-ease); }
+.site-auto-service .as-cat__row:hover, .site-auto-service .as-cat__row:focus-within { background: var(--sheet); padding-left: 14px; }
+.site-auto-service .as-cat__code { transition: color .2s; }
+.site-auto-service .as-cat__row:hover .as-cat__code { color: var(--sig); }
+@media (max-width: 1023px) { .site-auto-service .as-hero__sheet { grid-template-columns: 1fr; } .site-auto-service .as-cat__photo { position: relative; top: 0; } }
+.site-auto-service .as-head { background: #121517; color: #ECEDE8; border-bottom-color: rgb(244 244 240 / .14); }
+.site-auto-service .as-head .as-logo__text small, .site-auto-service .as-head__phone small { color: #8D928C; }
+.site-auto-service .as-head__search { background: transparent; border-color: rgb(244 244 240 / .2); color: #B9BDB8; }
+.site-auto-service .as-head__burger { border-color: rgb(244 244 240 / .5); color: #ECEDE8; }

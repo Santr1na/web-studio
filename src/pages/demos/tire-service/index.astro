@@ -24,7 +24,7 @@ import SizeDiagram from '../../../components/tire-service/SizeDiagram.astro';
 import { siteImages } from '../../../utils/images';
 import { url } from '../../../utils/url';
 import { money } from '../../../utils/format';
-import { services, serviceGroups, unitPrice, diameters, storageSetPrice, storageSteps, storageTerms, fleetPoints, faq, formatDuration } from '../../../data/tire-service';
+import { services, serviceGroups, unitPrice, diameters, carTypes, seasonSetPrice, storageSetPrice, storageSteps, storageTerms, fleetPoints, faq, formatDuration } from '../../../data/tire-service';
 const img = siteImages('tire-service');
 const calc = 'demos/tire-service/calculator/';
 const unitLabel = { wheel: 'за колесо', once: 'за прокол', season: 'колесо / сезон' } as const;
@@ -33,10 +33,14 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
   <Header page="home" />
   <main id="main">
     <section class="ts-hero" aria-labelledby="ts-h1">
+      <div class="ts-hero__bg" aria-hidden="true">
+        <Picture fallbackFormat="webp" src={img['gloves-tire']} widths={[640, 960, 1440, 1920]} sizes="100vw" formats={['avif', 'webp']} alt="" loading="eager" fetchpriority="high" />
+      </div>
+      <span class="ts-hero__stripe" aria-hidden="true"></span>
       <div class="ts-hero__sign">
-        <p class="ts-hero__kicker">Шиномонтаж в четырёх районах города, ежедневно с 8:00</p>
-        <h1 id="ts-h1" class="ts-hero__title">Шиномонтаж с&nbsp;ценой до&nbsp;приезда</h1>
-        <p class="ts-hero__lead">Выберите диаметр и услуги — калькулятор покажет итог и время работы. Потом займите свободный пост в ближайшем филиале.</p>
+        <p class="ts-hero__kicker">Четыре мастерские в городе · ежедневно с 8:00</p>
+        <h1 id="ts-h1" class="ts-hero__title" data-lines><span><span>Шиномонтаж</span></span> <span><span>с&nbsp;ценой</span></span> <span><span>до&nbsp;приезда</span></span></h1>
+        <p class="ts-hero__lead">Выберите тип машины и диаметр — цена сезонной переобувки видна сразу. Потом займите свободный пост в ближайшем филиале.</p>
         <div class="ts-slot" data-hero-slot>
           <div class="ts-slot__time" data-slot-time>--:--</div>
           <div class="ts-slot__txt">
@@ -46,11 +50,31 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
           <a class="ts-btn ts-btn--yellow ts-slot__btn" data-slot-link href={url(`${calc}#booking`)}>Занять окно <Icon name="arrow" /></a>
         </div>
       </div>
-      <div class="ts-hero__photo">
-        <Picture fallbackFormat="webp" src={img['gloves-tire']} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" formats={['avif', 'webp']} alt="Руки мастера в рабочих перчатках на шине, чёрно-белое фото" loading="eager" fetchpriority="high" />
-        <Tread tone="yellow" class="ts-hero__tread" />
-        <p class="ts-hero__cap">Фото — иллюстрация</p>
-      </div>
+
+      <form class="ts-quote" data-quote aria-labelledby="ts-quote-h" onsubmit="return false">
+        <h2 id="ts-quote-h" class="ts-quote__h">Переобувка, 4&nbsp;колеса</h2>
+        <fieldset class="ts-quote__types">
+          <legend>Тип машины</legend>
+          {carTypes.map((t, i) => (
+            <label><input type="radio" name="q-type" value={t.id} checked={i === 0} /><span>{t.short}</span></label>
+          ))}
+        </fieldset>
+        <fieldset class="ts-quote__dia">
+          <legend>Диаметр колеса</legend>
+          <div class="ts-quote__track">
+            {diameters.map((d) => (
+              <label><input type="radio" name="q-d" value={d} checked={d === 16} /><span>R{d}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="ts-quote__out" aria-live="polite">
+          <p class="ts-quote__sum"><span data-q-sum>{money(seasonSetPrice('car', 16))}</span></p>
+          <p class="ts-quote__note">снятие и установка, шиномонтаж, балансировка</p>
+        </div>
+        <a class="ts-btn ts-btn--yellow ts-quote__go" data-q-link href={url(calc) + '?type=car&diameter=16'}>Точный расчёт и запись <Icon name="arrow" /></a>
+        <p class="ts-hero__cap">Фото — иллюстрация. Цены демо-сайта</p>
+      </form>
+
       <nav class="ts-quick" aria-label="Быстрые действия">
         <a href={url(calc)}><Icon name="calc" /><span><b>Рассчитать</b><small>цена за 1 минуту</small></span></a>
         <a href={url(`${calc}#booking`)}><Icon name="calendar" /><span><b>Записаться</b><small>дата и свободный пост</small></span></a>
@@ -207,7 +231,8 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
 <script>
   import { initNav } from '../../../scripts/nav';
   import { initFilters } from '../../../scripts/filter';
-  import { nearestSlot, dayWord } from '../../../data/tire-service';
+  import { nearestSlot, dayWord, seasonSetPrice, type CarTypeId, type Diameter } from '../../../data/tire-service';
+  import { money } from '../../../utils/format';
   import { url } from '../../../utils/url';
   initNav();
   initFilters();
@@ -218,5 +243,19 @@ const unitLabel = { wheel: 'за колесо', once: 'за прокол', seaso
     box.querySelector('[data-slot-day]')!.textContent = dayWord(n.dayOffset);
     box.querySelector('[data-slot-branch]')!.textContent = n.branch.name;
     box.querySelector<HTMLAnchorElement>('[data-slot-link]')!.href = url(`demos/tire-service/calculator/`) + `?branch=${n.branch.id}&date=${n.date}&time=${n.time}#booking`;
+  }
+  // Быстрая цена на первом экране
+  const q = document.querySelector<HTMLFormElement>('[data-quote]');
+  if (q) {
+    const sum = q.querySelector<HTMLElement>('[data-q-sum]')!;
+    const link = q.querySelector<HTMLAnchorElement>('[data-q-link]')!;
+    const upd = () => {
+      const t = (q.querySelector<HTMLInputElement>('[name="q-type"]:checked')!.value) as CarTypeId;
+      const d = Number(q.querySelector<HTMLInputElement>('[name="q-d"]:checked')!.value) as Diameter;
+      sum.textContent = money(seasonSetPrice(t, d));
+      link.href = url('demos/tire-service/calculator/') + `?type=${t}&diameter=${d}`;
+      sum.animate?.([{ transform: 'translateY(30%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    q.addEventListener('change', upd);
   }
 </script>

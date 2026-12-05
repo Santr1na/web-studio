@@ -9,6 +9,7 @@ import '@fontsource/onest/cyrillic-500.css';
 import '@fontsource/onest/latin-500.css';
 import '@fontsource/onest/cyrillic-600.css';
 import '@fontsource/onest/latin-600.css';
+import '../styles/motion.css';
 import '../styles/portfolio.css';
 import BaseHead from '../components/shared/BaseHead.astro';
 import { studio } from '../data/site';
@@ -37,6 +38,7 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="ru">
   <head>
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
     <BaseHead title={fullTitle} description={description} ogImage={ogImage} themeColor="#F1F1ED" siteName={studio.name} />
   </head>
   <body class="site-portfolio">
@@ -118,7 +120,9 @@ const year = new Date().getFullYear();
     </footer>
     <script>
       import { initNav } from '../scripts/nav';
+      import { initMotion } from '../scripts/motion';
       initNav();
+      initMotion();
     </script>
   </body>
 </html>

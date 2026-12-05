@@ -1,0 +1,46 @@
+/*
+ * Общая система появления элементов. Включается только когда скрипт поставил класс .motion на <html>
+ * (и пользователь не просил уменьшить движение) — без JS и при reduce всё видно сразу.
+ * Характер задаёт каждый сайт: --m-dur, --m-ease, --m-dist, --m-stagger.
+ */
+.motion [data-reveal] {
+  --_d: calc(var(--m-delay, 0ms) + var(--i, 0) * var(--m-stagger, 70ms));
+  transition:
+    opacity var(--m-dur, 0.9s) var(--m-ease, cubic-bezier(0.2, 0.7, 0.1, 1)) var(--_d),
+    transform var(--m-dur, 0.9s) var(--m-ease, cubic-bezier(0.2, 0.7, 0.1, 1)) var(--_d),
+    clip-path calc(var(--m-dur, 0.9s) * 1.25) var(--m-ease, cubic-bezier(0.2, 0.7, 0.1, 1)) var(--_d),
+    filter var(--m-dur, 0.9s) ease var(--_d);
+}
+.motion [data-reveal='up']:not(.is-in) { opacity: 0; transform: translate3d(0, var(--m-dist, 28px), 0); }
+.motion [data-reveal='fade']:not(.is-in) { opacity: 0; }
+.motion [data-reveal='left']:not(.is-in) { opacity: 0; transform: translate3d(calc(var(--m-dist, 28px) * -1.4), 0, 0); }
+.motion [data-reveal='mask']:not(.is-in) { clip-path: inset(100% 0 0 0); }
+.motion [data-reveal='wipe']:not(.is-in) { clip-path: inset(0 100% 0 0); }
+.motion [data-reveal='iris']:not(.is-in) { clip-path: inset(18% 22% 18% 22%); }
+.motion [data-reveal='zoom']:not(.is-in) { opacity: 0; transform: scale(1.06); filter: brightness(0.4); }
+.motion [data-reveal='mask'], .motion [data-reveal='wipe'], .motion [data-reveal='iris'] { clip-path: inset(0 0 0 0); }
+
+/* Построчное появление заголовков: <span data-lines><span>строка</span>…</span> */
+[data-lines] > span { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+[data-lines] > span > span { display: block; }
+.motion [data-lines] > span > span {
+  transition: transform calc(var(--m-dur, 0.9s) * 1.1) var(--m-ease, cubic-bezier(0.2, 0.7, 0.1, 1));
+  transition-delay: calc(var(--m-delay, 0ms) + var(--l, 0) * 90ms);
+}
+.motion [data-lines]:not(.is-in) > span > span { transform: translate3d(0, 105%, 0); }
+
+/* Параллакс на прокрутке — только где браузер умеет scroll-driven animations */
+@supports (animation-timeline: view()) {
+  .motion [data-parallax] {
+    animation: m-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+  @keyframes m-parallax {
+    from { transform: translate3d(0, calc(var(--px, 8%) * -1), 0) scale(var(--ps, 1.12)); }
+    to { transform: translate3d(0, var(--px, 8%), 0) scale(var(--ps, 1.12)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion [data-reveal], .motion [data-lines] > span > span { transition: none !important; }
+}

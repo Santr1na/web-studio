@@ -44,19 +44,18 @@ const featured = categories
   <Header page="home" />
   <main id="main">
     <!-- стр. 01 — мастхед -->
-    <section class="zl-hero zl-dark" aria-labelledby="zl-h1">
-      <div class="zl-hero__meta zl-wrap">
+    <section class="zl-hero2" aria-labelledby="zl-h1">
+      <div class="zl-hero2__img" aria-hidden="true">
+        <Image src={img['hero-fire']} widths={[640, 960, 1280, 1920]} sizes="100vw" alt="" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="zl-hero2__top zl-wrap">
         <p>Кухня открытого огня</p>
         <p>{info.address}</p>
         <p>{info.hoursShort}</p>
       </div>
-      <div class="zl-hero__grid zl-wrap">
-        <div class="zl-hero__photo">
-          <Image src={img['hero-fire']} widths={[640, 960, 1280, 1920]} sizes="(max-width: 760px) 100vw, 58vw" alt="Повар готовит на открытом огне, пламя поднимается над сковородой" loading="eager" fetchpriority="high" />
-          <p class="zl-hero__photocap">Иллюстрация</p>
-        </div>
-        <div class="zl-hero__lede">
-          <p class="zl-folio"><span>стр. 01</span> Зимний выпуск</p>
+      <div class="zl-hero2__body zl-wrap">
+        <h1 id="zl-h1" class="zl-hero2__word"><span class="zl-hero2__w" aria-hidden="true">Зола</span><span class="zl-sr">Зола — ресторан кухни открытого огня</span></h1>
+        <div class="zl-hero2__lede">
           <p class="zl-hero__intro">Всё, что попадает на тарелку, сначала побывало на огне: в печи, на решётке или прямо в углях.</p>
           <p class="zl-hero__sub">Ресторан на Кузнечной: обеды, ужины, гастрономические вечера и банкеты. Стол бронируется онлайн — без звонка.</p>
           <div class="zl-hero__actions">
@@ -64,8 +63,8 @@ const featured = categories
             <a class="zl-link" href={url('demos/restaurant/menu/')}>Открыть меню</a>
           </div>
         </div>
-        <h1 id="zl-h1" class="zl-hero__word"><span class="zl-hero__word-in" aria-hidden="true">Зола<i>.</i></span><span class="zl-sr">Зола — ресторан кухни открытого огня</span></h1>
       </div>
+      <p class="zl-hero2__cap">Повар у огня. Иллюстрация</p>
     </section>
 
     <!-- стр. 02 — Подача -->
@@ -75,9 +74,9 @@ const featured = categories
           <p class="zl-folio"><span>стр. 02</span> Подача</p>
           <h2 id="plates-h" class="zl-h2">С&nbsp;огня — на&nbsp;стол</h2>
         </div>
-        <ul class="zl-plates__list">
+        <ul class="zl-plates__list" data-stagger>
           {plates.map((d, i) => (
-            <li class:list={['zl-plate', i === 0 && 'zl-plate--lead']}>
+            <li class:list={['zl-plate', i === 0 && 'zl-plate--lead']} data-reveal="up">
               <button type="button" data-dish={d.id} aria-haspopup="dialog">
                 <span class="zl-plate__img"><Image src={img[d.image!]} widths={i === 0 ? [480, 800, 1200] : [360, 600, 900]} sizes={i === 0 ? '(max-width: 760px) 100vw, 42vw' : '(max-width: 760px) 50vw, 19vw'} alt={d.name} loading="lazy" /></span>
                 <span class="zl-plate__name">{d.name}</span>
@@ -102,7 +101,7 @@ const featured = categories
           </ul>
           <a class="zl-btn zl-btn--coal" href={url('demos/restaurant/menu/')}>Всё меню, {dishes.length} позиций</a>
         </header>
-        <div class="zl-card">
+        <div class="zl-card" data-reveal="mask" data-stagger-menu>
           <p class="zl-card__title">Зола <span>избранное</span></p>
           {featured.map((c) => (
             <div class="zl-card__sec">

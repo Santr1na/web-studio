@@ -1,0 +1,16 @@
+---
+/** Кинематографическая пауза между услугами и примерами: полноэкранный кадр мойки с параллаксом. */
+import { Image } from 'astro:assets';
+import { siteImages } from '../../utils/images';
+const img = siteImages('detailing');
+---
+<section class="lg-inter" aria-labelledby="lg-inter-h">
+  <div class="lg-inter__img" aria-hidden="true">
+    <Image src={img['foam-wash']} alt="" widths={[800, 1280, 1920]} sizes="100vw" loading="lazy" data-parallax style="--px: 7%; --ps: 1.16" />
+  </div>
+  <div class="lg-inter__text">
+    <h2 id="lg-inter-h" data-lines><span><span>Половина работы —</span></span> <span><span>до плёнки</span></span></h2>
+    <p data-reveal="up">Кузов моют в два этапа, обезжиривают и осматривают под светом 5600&nbsp;K. Только после этого на лак ложится плёнка или керамика — без пыли и пузырей.</p>
+  </div>
+  <p class="lg-inter__cap">Кадр мойки, иллюстрация</p>
+</section>

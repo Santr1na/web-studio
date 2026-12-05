@@ -8,7 +8,7 @@ const tagLabel = Object.fromEntries(workTags.map((t) => [t.id, t.label]));
 const bodyLabel = Object.fromEntries(bodyTypes.map((t) => [t.id, t.label]));
 ---
 <section class="lg-section lg-works" id="works" aria-labelledby="lg-works-h" data-filter-root>
-  <div class="lg-sec-head">
+  <div class="lg-sec-head" data-reveal="up">
     <span class="lg-sec-head__i" aria-hidden="true">02</span>
     <h2 id="lg-works-h">Работы</h2>
     <p>Подборка по типу кузова и виду работ. Фотографии — стоковые иллюстрации для демо-версии сайта.</p>
@@ -30,7 +30,7 @@ const bodyLabel = Object.fromEntries(bodyTypes.map((t) => [t.id, t.label]));
 
   <ul class="lg-works__grid">
     {works.map((w, i) => (
-      <li class={`lg-work lg-work--${w.shape}`} data-filter-item data-body={w.body} data-service={w.tags.join(' ')} data-search={`${w.car} ${w.work}`}>
+      <li class={`lg-work lg-work--${w.shape}`} data-reveal="iris" data-filter-item data-body={w.body} data-service={w.tags.join(' ')} data-search={`${w.car} ${w.work}`}>
         <a
           class="lg-work__link lg-sheen"
           href={big[i].src}

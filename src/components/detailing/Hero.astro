@@ -6,55 +6,48 @@ import { studioInfo, services } from '../../data/detailing';
 const img = siteImages('detailing');
 ---
 <section class="lg-hero" aria-labelledby="lg-h1">
-  <div class="lg-hero__frame">
-    <p class="lg-cap lg-cap--top" aria-hidden="true">
-      <span>Кадр 001</span><span>Бокс 2</span><span class="lg-cap__amber">5600 K</span><span class="lg-cap__end">2.39 : 1</span>
-    </p>
-    <div class="lg-hero__shot lg-sheen">
+  <div class="lg-hero__media" aria-hidden="true">
+    <div class="lg-hero__img">
       <Image
         src={img['hero-challenger']}
-        alt="Тёмное купе в закрытом боксе, свет ламп отражается на капоте и крыше"
+        alt=""
         widths={[640, 960, 1280, 1600, 1920]}
-        sizes="(min-width: 1100px) calc(100vw - 380px), 100vw"
+        sizes="100vw"
         loading="eager"
         fetchpriority="high"
       />
-      <span class="lg-hero__sweep" aria-hidden="true"></span>
-      <div class="lg-hero__title">
-        <p class="lg-hero__kicker">Детейлинг-студия: защитная плёнка, полировка, керамика</p>
-        <h1 id="lg-h1">Свет ложится<br />ровно</h1>
+    </div>
+    <span class="lg-hero__sweep"></span>
+  </div>
+
+  <div class="lg-hero__content">
+    <p class="lg-hero__kicker">Студия детейлинга на Литейном</p>
+    <h1 id="lg-h1" class="lg-hero__title" data-lines>
+      <span><span>Свет</span></span> <span><span>ложится</span></span> <span><span>ровно</span></span>
+    </h1>
+    <div class="lg-hero__under">
+      <p class="lg-hero__lead">
+        Защитная плёнка, полировка и керамика для машин, которые хочется сохранить. Смета по классу автомобиля — за минуту.
+      </p>
+      <div class="lg-hero__act">
+        <a class="lg-btn lg-btn--amber" href={url('#calc')}>Рассчитать стоимость</a>
+        <a class="lg-link" href={url('#booking')}>Записаться на осмотр</a>
       </div>
     </div>
-    <p class="lg-cap lg-cap--bottom">
-      <span>Иллюстрация, стоковое фото</span><span class="lg-cap__end" aria-hidden="true">00:00:01:12</span>
-    </p>
   </div>
 
-  <aside class="lg-spec" aria-labelledby="lg-spec-h">
-    <h2 class="lg-spec__h" id="lg-spec-h">Спецификация студии</h2>
-    <dl class="lg-spec__dl">
-      <div><dt>Профиль</dt><dd>Плёнка, полировка, керамика, салон</dd></div>
-      <div><dt>Бокс</dt><dd>Три закрытых поста, свет 5600 K</dd></div>
-      <div><dt>Приёмка</dt><dd>Осмотр кузова вместе с вами</dd></div>
-      <div><dt>Режим</dt><dd>{studioInfo.hours}</dd></div>
-      <div><dt>Адрес</dt><dd>{studioInfo.address}</dd></div>
-      <div><dt>Телефон</dt><dd><a href={studioInfo.phoneHref}>{studioInfo.phone}</a><small>демо-номер</small></dd></div>
-    </dl>
-    <div class="lg-spec__act">
-      <a class="lg-btn lg-btn--amber" href={url('#calc')}>Рассчитать стоимость</a>
-      <a class="lg-link" href={url('#booking')}>Записаться на осмотр</a>
-    </div>
-  </aside>
+  <nav class="lg-hero__svc" aria-label="Услуги коротко">
+    <p class="lg-hero__svc-h">Услуги студии</p>
+    <ul>
+      {services.map((s) => <li><a href={url('#services')} data-open-svc={s.id}>{s.title}</a></li>)}
+    </ul>
+  </nav>
 
-  <div class="lg-hero__foot">
-    <p class="lg-hero__lead">
-      Защитная плёнка, полировка и керамика для машин, которые хочется сохранить. Предварительная смета по классу
-      автомобиля — за минуту, запись — в пару касаний.
-    </p>
-    <nav class="lg-hero__svc" aria-label="Услуги коротко">
-      <ul>
-        {services.map((s) => <li><a href={url('#services')} data-open-svc={s.id}>{s.title}</a></li>)}
-      </ul>
-    </nav>
-  </div>
+  <dl class="lg-hero__spec">
+    <div><dt>Бокс</dt><dd>Три закрытых поста, свет 5600 K</dd></div>
+    <div><dt>Приёмка</dt><dd>Осмотр кузова вместе с вами</dd></div>
+    <div><dt>Режим</dt><dd>{studioInfo.hours}</dd></div>
+    <div><dt>Телефон</dt><dd><a href={studioInfo.phoneHref}>{studioInfo.phone}</a> <small>демо-номер</small></dd></div>
+  </dl>
+  <p class="lg-hero__credit">Иллюстрация, стоковое фото</p>
 </section>

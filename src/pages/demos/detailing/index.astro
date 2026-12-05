@@ -1,12 +1,14 @@
 ---
-import '@fontsource/tektur/cyrillic-500.css';
-import '@fontsource/tektur/latin-500.css';
-import '@fontsource/tektur/cyrillic-600.css';
-import '@fontsource/tektur/latin-600.css';
+import '@fontsource/manrope/cyrillic-200.css';
+import '@fontsource/manrope/latin-200.css';
+import '@fontsource/manrope/cyrillic-300.css';
+import '@fontsource/manrope/latin-300.css';
 import '@fontsource/manrope/cyrillic-400.css';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/cyrillic-500.css';
 import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/cyrillic-600.css';
+import '@fontsource/manrope/latin-600.css';
 import '@fontsource/manrope/cyrillic-700.css';
 import '@fontsource/manrope/latin-700.css';
 import '../../../styles/detailing.css';
@@ -14,6 +16,7 @@ import DemoLayout from '../../../layouts/DemoLayout.astro';
 import Header from '../../../components/detailing/Header.astro';
 import Hero from '../../../components/detailing/Hero.astro';
 import Services from '../../../components/detailing/Services.astro';
+import Interlude from '../../../components/detailing/Interlude.astro';
 import BeforeAfter from '../../../components/detailing/BeforeAfter.astro';
 import Works from '../../../components/detailing/Works.astro';
 import Process from '../../../components/detailing/Process.astro';
@@ -36,6 +39,7 @@ import { url } from '../../../utils/url';
   <main id="main">
     <Hero />
     <Services />
+    <Interlude />
     <BeforeAfter />
     <Works />
     <Process />
@@ -63,6 +67,11 @@ import { url } from '../../../utils/url';
   initFilters();
   initLightbox();
   initBeforeAfter();
+
+  // Шапка прозрачная над первым экраном и плотная после него
+  const head = document.querySelector<HTMLElement>('.lg-header');
+  const hero = document.querySelector('.lg-hero');
+  if (head && hero) new IntersectionObserver(([e]) => head.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
 
   // Ссылки на услуги из первого экрана открывают нужную вкладку
   document.querySelectorAll<HTMLAnchorElement>('[data-open-svc]').forEach((a) =>

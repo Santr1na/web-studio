@@ -620,3 +620,51 @@ html:has(body.site-restaurant) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .site-restaurant .zl-plate__img img { transition: none; } }
 @media (max-width: 1000px) { .site-restaurant .zl-plates__list { grid-template-columns: repeat(3, 1fr); } .site-restaurant .zl-plate--lead { grid-column: 1 / -1; } .site-restaurant .zl-plate--lead .zl-plate__img { aspect-ratio: 16 / 10; } }
 @media (max-width: 600px) { .site-restaurant .zl-plates__list { grid-template-columns: 1fr; } .site-restaurant .zl-plate .zl-plate__img { aspect-ratio: 16 / 10; } }
+
+/* ════════════ Зола 2.0 — кинематографичная гастрономия ════════════ */
+.site-restaurant { --m-dur: 1.3s; --m-ease: cubic-bezier(.19,.8,.22,1); --m-dist: 30px; --m-stagger: 110ms; }
+.site-restaurant .zl-hero2 { position: relative; isolation: isolate; overflow: hidden; min-height: max(640px, calc(100svh - 40px - var(--head-h))); display: grid; grid-template-rows: auto 1fr; color: var(--cream-hi); background: #0f0c0a; }
+.site-restaurant .zl-hero2__img { position: absolute; inset: 0; z-index: -1; }
+.site-restaurant .zl-hero2__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.site-restaurant .zl-hero2::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 50% 55% at 88% 82%, rgb(15 12 10 / .78), transparent), linear-gradient(to top, rgb(15 12 10 / .96) 0%, rgb(15 12 10 / .55) 34%, rgb(15 12 10 / .05) 62%), linear-gradient(to bottom, rgb(15 12 10 / .6), transparent 18%); }
+.site-restaurant .zl-hero2__top { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; padding-top: 18px; font: 500 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgb(250 244 233 / .78); }
+.site-restaurant .zl-hero2__top p:nth-child(2) { text-align: center; }
+.site-restaurant .zl-hero2__top p:last-child { text-align: right; }
+.site-restaurant .zl-hero2__body { align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 430px); align-items: end; gap: 24px clamp(32px, 5vw, 80px); padding-bottom: clamp(36px, 6vh, 64px); }
+.site-restaurant .zl-hero2__word { margin: 0; font: 300 clamp(120px, 25vw, 420px)/.74 var(--serif); letter-spacing: -.045em; color: var(--cream-hi); }
+.site-restaurant .zl-hero2__w { display: block; padding-bottom: .06em; }
+.site-restaurant .zl-hero2__lede .zl-hero__intro { font-size: clamp(24px, 2.1vw, 32px); }
+.site-restaurant .zl-hero2__lede .zl-hero__sub { color: rgb(242 232 216 / .8); }
+.site-restaurant .zl-hero2__cap { position: absolute; right: var(--pad); top: 50%; writing-mode: vertical-rl; font: 400 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgb(250 244 233 / .5); }
+.motion .site-restaurant .zl-hero2__img img { animation: zl-push 6s cubic-bezier(.2,.6,.2,1) both; }
+@keyframes zl-push { from { transform: scale(1.14); filter: brightness(.3) saturate(.6); } 35% { filter: brightness(1) saturate(1); } to { transform: scale(1); } }
+.motion .site-restaurant .zl-hero2__w { animation: zl-word 1.6s cubic-bezier(.19,.8,.22,1) .3s both; }
+@keyframes zl-word { from { opacity: 0; letter-spacing: .08em; filter: blur(14px); } to { opacity: 1; letter-spacing: -.045em; filter: none; } }
+.motion .site-restaurant .zl-hero2__lede, .motion .site-restaurant .zl-hero2__top { animation: zl-fade 1.2s ease .9s both; }
+@keyframes zl-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .site-restaurant .zl-hero2 { min-height: calc(100svh - 40px - var(--head-h)); }
+  .site-restaurant .zl-hero2__top { grid-template-columns: 1fr 1fr; font-size: 11px; }
+  .site-restaurant .zl-hero2__top p:first-child { grid-column: 1 / -1; color: var(--ember-lite); }
+  .site-restaurant .zl-hero2__top p:nth-child(2) { text-align: left; }
+  .site-restaurant .zl-hero2__body { grid-template-columns: 1fr; }
+  .site-restaurant .zl-hero2__word { font-size: 38vw; }
+  .site-restaurant .zl-hero2__img img { object-position: 22% 40%; }
+  .site-restaurant .zl-hero2__cap { display: none; }
+  .site-restaurant .zl-hero2__lede .zl-hero__sub { display: none; }
+  .site-restaurant .zl-hero2__lede .zl-btn { flex: 1 1 auto; }
+}
+
+/* галерея — горизонтальная плёнка с привязкой кадров */
+.site-restaurant .zl-gallery { display: flex; grid-template-columns: none; gap: clamp(14px, 1.6vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: thin; scrollbar-color: var(--ember) transparent; }
+.site-restaurant .zl-gallery:focus-visible { outline: 2px solid var(--ember-lite); outline-offset: 4px; }
+.site-restaurant .zl-gallery__item { flex: 0 0 clamp(260px, 30vw, 440px); height: clamp(380px, 46vw, 640px); scroll-snap-align: start; grid-column: auto !important; grid-row: auto !important; }
+.site-restaurant .zl-gallery__item:first-child { flex-basis: clamp(300px, 52vw, 820px); }
+.site-restaurant .zl-gallery__item:nth-child(3) { flex-basis: clamp(300px, 44vw, 680px); }
+@media (max-width: 760px) { .site-restaurant .zl-gallery__item, .site-restaurant .zl-gallery__item:first-child, .site-restaurant .zl-gallery__item:nth-child(3) { flex-basis: 78vw; height: 104vw; } }
+
+/* меню «проявляется» как карта на столе: лист раскрывается, строки появляются по очереди */
+.motion .site-restaurant .zl-card[data-reveal='mask']:not(.is-in) { clip-path: inset(0 0 100% 0); }
+.motion .site-restaurant .zl-card .zl-card__sec { transition: opacity .9s ease, transform .9s var(--m-ease); }
+.motion .site-restaurant .zl-card .zl-card__sec:nth-of-type(2) { transition-delay: .35s; } .motion .site-restaurant .zl-card .zl-card__sec:nth-of-type(3) { transition-delay: .5s; } .motion .site-restaurant .zl-card .zl-card__sec:nth-of-type(4) { transition-delay: .65s; } .motion .site-restaurant .zl-card .zl-card__sec:nth-of-type(5) { transition-delay: .8s; } .motion .site-restaurant .zl-card .zl-card__sec:nth-of-type(6) { transition-delay: .95s; }
+.motion .site-restaurant .zl-card:not(.is-in) .zl-card__sec { opacity: 0; transform: translateY(12px); }

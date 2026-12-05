@@ -5,6 +5,7 @@
  */
 import BaseHead from '../components/shared/BaseHead.astro';
 import DemoBar from '../components/shared/DemoBar.astro';
+import '../styles/motion.css';
 interface Props {
   slug: string;
   title: string;
@@ -28,9 +29,14 @@ const { slug, title, description, themeColor, bodyClass } = Astro.props;
       siteName={title.split('—')[0].trim()}
     />
     <slot name="head" />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
   </head>
   <body class={bodyClass}>
     <DemoBar slug={slug} />
     <slot />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      initMotion();
+    </script>
   </body>
 </html>
